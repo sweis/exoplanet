@@ -187,6 +187,55 @@ def test_secondary(v: dict, period, t0, dur, depth_primary):
                 ratio_to_primary=float(d05 / depth_primary) if depth_primary else None)
 
 
+def refine_ephemeris(v: dict, period, t0, dur, n_grid=61):
+    """Local (P, T0) refinement by matched filter with a trapezoid template.
+
+    The TLS period grid is coarse enough that the first and last transits of a
+    multi-year baseline can be misaligned by a good fraction of the duration,
+    which smears the folded transit into a V shape and biases the shape /
+    stellar-density test. The reference epoch is moved to the middle of the
+    data so that P and T0 decouple.
+    """
+    t, f, sg = v["t"], v["f"], v["sigma"]
+    n_mid = np.round((0.5 * (t[0] + t[-1]) - t0) / period)
+    tm = t0 + n_mid * period
+    x0 = (t - tm + 0.5 * period) % period - 0.5 * period
+    near = np.abs(x0) < 2.0 * dur
+    if near.sum() < 30:
+        return period, t0, dict(refined=False, reason="too few points near transit")
+    tt, y, w = t[near], 1.0 - f[near], 1.0 / sg[near] ** 2
+    cyc = np.round((tt - tm) / period)
+    half_span = max(np.max(np.abs(cyc)), 1.0)
+    dps = np.linspace(-0.75, 0.75, n_grid) * dur / half_span     # ends move by up to 0.75 dur
+    dts = np.linspace(-0.5, 0.5, n_grid) * dur
+
+    def template(x):
+        a = np.abs(x) / dur
+        return np.clip((0.5 - a) / 0.2, 0.0, 1.0)                # flat for |x| < 0.3 dur, zero beyond 0.5 dur
+
+    best, grid = (-np.inf, 0.0, 0.0), np.zeros((n_grid, n_grid))
+    for i, dp in enumerate(dps):
+        base = tt - tm - cyc * (period + dp)
+        for j, d0 in enumerate(dts):
+            m = template(base - d0)
+            den = np.sum(w * m * m)
+            snr = np.sum(w * m * y) / np.sqrt(den) if den > 0 else -np.inf
+            grid[i, j] = snr
+            if snr > best[0]:
+                best = (snr, dp, d0)
+    snr0 = grid[n_grid // 2, n_grid // 2]
+    snr1, dp, d0 = best
+    edge = (abs(dp) >= abs(dps[0]) * 0.999) or (abs(d0) >= abs(dts[0]) * 0.999)
+    info = dict(refined=False, snr_before=float(snr0), snr_after=float(snr1), dP=float(dp), dT0=float(d0),
+                end_shift_in_durations=float(abs(dp) * half_span / dur), at_grid_edge=bool(edge))
+    if not np.isfinite(snr1) or edge or snr1 < snr0 + 0.3:
+        return period, t0, info                   # no meaningful improvement: keep the TLS ephemeris
+    p_new = period + dp
+    t_new = tm + d0 - n_mid * p_new               # same epoch number as the input t0
+    info["refined"] = True
+    return float(p_new), float(t_new), info
+
+
 def folded_profile(v: dict, period, t0, dur, half_width=3.0, nbins=None):
     """Binned phase-folded profile within +-half_width*dur (x in days)."""
     if np.isfinite(period) and period > 0:
@@ -224,12 +273,19 @@ def _batman_model(x, period, rp, b, rho, u, dt0=0.0, supersample_d=None):
     return m.light_curve(p)
 
 
+RHO_TOLERANCE = 2.0             # TIC density is trusted to this factor (M, R errors + eccentricity)
+
+
 def test_shape(v: dict, period, t0, dur, depth, star: dict):
     """Transit-shape test via limb-darkened fits to the folded profile.
 
     * free fit (rp, b, rho*, dt0, baseline)
-    * fit with rho* fixed to the TIC value  -> is the TIC density acceptable?
-    * fit restricted to b <= 0.8            -> is a grazing (V-shaped) fit needed?
+    * fit restricted to b <= 0.8                      -> is a grazing (V-shaped) fit needed?
+    * fit with rho* within a factor 2 of the TIC value -> is the duration plausible for this star?
+
+    The free fit is degenerate between b and rho*, so the density quoted is
+    that of the best non-grazing fit, and the density test asks only whether
+    a solution compatible with the TIC density exists.
     """
     if not (np.isfinite(period) and period > 0):
         return _res("n/a", "shape/density test needs a period")
@@ -240,30 +296,29 @@ def test_shape(v: dict, period, t0, dur, depth, star: dict):
     binw = np.median(np.diff(xb)) if len(xb) > 1 else None
     u = star["u"]
     rho_tic = star.get("rho_tic")
+    rho_tic = float(rho_tic) if rho_tic and np.isfinite(rho_tic) and rho_tic > 0 else None
     rp0 = float(np.sqrt(max(depth, 1e-6)))
     rho0 = rho_tic or 1.0
 
-    def resid(theta, rho_fixed=None):
+    def resid(theta):
         rp, b, lrho, dt0, base = theta
-        rho = rho_fixed if rho_fixed is not None else 10 ** lrho
         try:
-            m = _batman_model(xb, period, abs(rp), b, rho, u, dt0, binw)
+            m = _batman_model(xb, period, abs(rp), b, 10 ** lrho, u, dt0, binw)
         except Exception:  # noqa: BLE001
             return np.full(len(xb), 1e3)
         return (yb - base * m) / eb
 
-    def fit(bmax, rho_fixed=None):
+    def fit(bmax, lrho_lim=(-3.0, 2.5)):
         best = None
+        mid = float(np.clip(np.log10(rho0), lrho_lim[0], lrho_lim[1]))
         for b0 in (0.1, 0.5, min(0.9, bmax)):
-            for lr in ((np.log10(rho0),) if rho_fixed else (np.log10(rho0), np.log10(rho0) - 0.7,
-                                                            np.log10(rho0) + 0.7)):
+            for lr in (mid, lrho_lim[0] + 0.25 * (mid - lrho_lim[0]), lrho_lim[1] - 0.25 * (lrho_lim[1] - mid)):
                 x0 = [rp0, min(b0, bmax - 1e-3), lr, 0.0, 1.0]
-                lo = [0.2 * rp0, 0.0, -3.0, -0.5 * dur, 0.99]
-                hi = [min(5 * rp0 + 0.05, 1.0), bmax, 2.5, 0.5 * dur, 1.01]
+                lo = [0.2 * rp0, 0.0, lrho_lim[0], -0.5 * dur, 0.99]
+                hi = [min(5 * rp0 + 0.05, 1.0), bmax, lrho_lim[1], 0.5 * dur, 1.01]
                 x0 = list(np.clip(x0, np.array(lo) + 1e-9, np.array(hi) - 1e-9))
                 try:
-                    r = least_squares(resid, x0, bounds=(lo, hi), kwargs=dict(rho_fixed=rho_fixed),
-                                      x_scale=[rp0, 0.3, 0.3, 0.1 * dur, 1e-4])
+                    r = least_squares(resid, x0, bounds=(lo, hi), x_scale=[rp0, 0.3, 0.3, 0.1 * dur, 1e-4])
                 except Exception:  # noqa: BLE001
                     continue
                 c = float(np.sum(r.fun ** 2))
@@ -276,9 +331,11 @@ def test_shape(v: dict, period, t0, dur, depth, star: dict):
         return _res("n/a", "shape fit did not converge")
     ubox = fit(0.8)
     chi_free, th = free
-    rp, b, lrho = abs(th[0]), th[1], th[2]
-    rho_fit = 10 ** lrho
-    out = dict(rp_rs_fit=float(rp), b_fit=float(b), rho_fit=float(rho_fit), rho_tic=rho_tic,
+    rp, b = abs(th[0]), th[1]
+    ref = ubox[1] if ubox is not None else th            # quote the non-grazing solution
+    rho_fit = 10 ** ref[2]
+    out = dict(rp_rs_fit=float(abs(ref[0])), b_fit=float(ref[1]), rho_fit=float(rho_fit), rho_tic=rho_tic,
+               rp_rs_free=float(rp), b_free=float(b), rho_free=float(10 ** th[2]),
                chi2_free=chi_free, n_bins=int(len(xb)),
                chi2_nongrazing=float(ubox[0]) if ubox else None)
     notes, status = [], "pass"
@@ -288,26 +345,29 @@ def test_shape(v: dict, period, t0, dur, depth, star: dict):
         status = "fail"
         notes.append(f"V-shaped: grazing fit (b={b:.2f}) preferred by dchi2={ubox[0] - chi_free:.1f}")
     else:
-        notes.append(f"U/V indistinguishable or U-shaped (b={b:.2f}, Rp/Rs={rp:.3f})")
-    if rp > 0.25:
+        notes.append(f"not V-shaped: a non-grazing fit (b={ref[1]:.2f}, Rp/Rs={abs(ref[0]):.3f}) is as good as "
+                     f"any (dchi2={(ubox[0] - chi_free) if ubox else float('nan'):.1f})")
+    if rp > 0.25 and abs(ref[0]) > 0.25:
         status = "fail"
         notes.append(f"Rp/Rs={rp:.2f} too large for a planet")
     if rho_tic:
-        fixed = fit(1.5, rho_fixed=rho_tic)
-        if fixed is not None:
-            dchi = fixed[0] - chi_free
-            out.update(chi2_tic_density=float(fixed[0]), dchi2_tic_density=float(dchi))
-            # duration ratio vs a central transit on a circular orbit at TIC density
-            tmax = inject.duration_d(period, rho_tic, rp, 0.0)
-            out["dur_over_central_circular"] = float(dur / tmax)
+        lim = (np.log10(rho_tic / RHO_TOLERANCE), np.log10(rho_tic * RHO_TOLERANCE))
+        comp = fit(1.5, lim)
+        tmax = inject.duration_d(period, rho_tic, abs(ref[0]), 0.0)
+        out["dur_over_central_circular"] = float(dur / tmax)
+        if comp is not None:
+            dchi = comp[0] - chi_free
+            out.update(chi2_tic_density=float(comp[0]), dchi2_tic_density=float(dchi),
+                       rho_tic_compatible=float(10 ** comp[1][2]), b_tic_compatible=float(comp[1][1]))
             if dchi > SHAPE_DCHI2:
                 if status == "pass":
                     status = "warn"
-                notes.append(f"stellar density from transit {rho_fit:.2f} vs TIC {rho_tic:.2f} rho_sun "
-                             f"(TIC density disfavoured, dchi2={dchi:.1f}; eccentricity or a "
-                             f"different host star could explain it)")
+                notes.append(f"no fit with stellar density within x{RHO_TOLERANCE:.0f} of TIC ({rho_tic:.2f} rho_sun) "
+                             f"is acceptable (dchi2={dchi:.1f}; non-grazing fit wants {rho_fit:.2f}): large "
+                             f"eccentricity, or the transit is on a different star")
             else:
-                notes.append(f"shape consistent with TIC density {rho_tic:.2f} rho_sun (dchi2={dchi:.1f})")
+                notes.append(f"duration consistent with the TIC stellar density ({rho_tic:.2f} rho_sun; fit with "
+                             f"rho={10 ** comp[1][2]:.2f}, b={comp[1][1]:.2f} within dchi2={dchi:.1f} of the best)")
     else:
         notes.append("no TIC density available")
     return _res(status, "; ".join(notes), **out)
@@ -414,10 +474,13 @@ def test_systematics(ev: dict, lc: dict, v: dict, period, dur):
     exp_any = float(np.mean(near_dump | near_edge))
     harm = None
     if np.isfinite(period) and period > 0:
-        for base, name in ((13.7, "TESS orbit"), (27.4, "sector"), (1.0, "1 day")):
+        # 365.25 d: a CVZ field is re-observed on a yearly cycle, so scattered
+        # light and pointing systematics recur at (sub)multiples of a year
+        for base, name, tol in ((13.7, "TESS orbit", 0.01), (27.4, "sector", 0.01), (1.0, "1 day", 0.01),
+                                (365.25, "1 year", 0.02)):
             for n in (1, 2, 3, 4):
                 for m in (1, 2, 3):
-                    if abs(period / (base * m / n) - 1) < 0.01:
+                    if abs(period / (base * m / n) - 1) < tol:
                         harm = f"{m}/{n} x {name} ({base} d)"
     status, notes = "pass", []
     if f_any > SYSTEMATIC_FRAC_MAX and len(tc) >= 3:
@@ -489,8 +552,8 @@ def test_centroid_moments(lc: dict, v: dict, cand: dict, depth):
     note = (f"in-transit centroid shift dx={dx * 1e3:+.3f}+-{ex * 1e3:.3f}, dy={dy * 1e3:+.3f}+-{ey * 1e3:.3f} mpx "
             f"({sig:.1f} sigma); implied source offset {off * TESS_PIX_ARCSEC:.0f}+-{off_err * TESS_PIX_ARCSEC:.0f} arcsec")
     if status == "pass" and not constraining:
-        status = "warn"
-        note += " -- not constraining (cannot exclude a source 2 px away)"
+        status = "n/a"
+        note += " -- consistent with no shift but not constraining (cannot exclude a source 2 px away)"
     return _res(status, note, dx_mpx=float(dx * 1e3), dx_err_mpx=float(ex * 1e3), dy_mpx=float(dy * 1e3),
                 dy_err_mpx=float(ey * 1e3), sigma=float(sig),
                 implied_offset_arcsec=float(off * TESS_PIX_ARCSEC),

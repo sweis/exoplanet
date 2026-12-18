@@ -28,41 +28,45 @@ def robust_sigma(x):
 
 
 def detrend(time, flux, sector, mask=None, window=WINDOW_D, edge_cut=EDGE_CUT_D):
-    """Biweight detrend sector by sector.
+    """Biweight detrend, one continuous data segment at a time.
+
+    Segments are delimited by REAL gaps (> BREAK_D) in the full time array.
+    wotan's own gap splitting is disabled on purpose: it would see a masked
+    transit wider than BREAK_D as a gap and its edge cut would then throw away
+    the data either side of every such transit.
 
     mask: boolean array, True = cadence excluded from the trend estimate (known
-    transits). The trend is interpolated across masked cadences so the
-    transits themselves are preserved in the flattened flux.
+    or candidate transits). The trend is interpolated linearly across masked
+    cadences, so the transits themselves are preserved in the flattened flux.
 
-    Returns (flat, trend); cadences in the edge-cut zones are NaN.
+    Returns (flat, trend); cadences within edge_cut of a real gap are NaN.
     """
     flat = np.full_like(flux, np.nan)
     trend = np.full_like(flux, np.nan)
     if mask is None:
         mask = np.zeros(len(time), bool)
     for s in np.unique(sector):
-        i = np.where(sector == s)[0]
-        t, f, m = time[i], flux[i], mask[i]
-        use = ~m
-        if use.sum() < 100:
-            continue
-        _, tr = flatten(t[use], f[use], method="biweight", window_length=window,
-                        edge_cutoff=edge_cut, break_tolerance=BREAK_D,
-                        return_trend=True, cval=5.0)
-        ok = np.isfinite(tr)
-        if ok.sum() < 50:
-            continue
-        full = np.interp(t, t[use][ok], tr[ok], left=np.nan, right=np.nan)
-        # do not interpolate across real gaps / the edge-cut zones
-        tu = t[use][ok]
-        idx = np.clip(np.searchsorted(tu, t), 1, len(tu) - 1)
-        nearest = np.minimum(np.abs(t - tu[idx - 1]), np.abs(tu[idx] - t))
-        span = tu[idx] - tu[idx - 1]
-        bad = (span > BREAK_D) & (nearest > 0.02) & ~m   # unmasked point inside a gap
-        bad |= (span > 3.0)                              # masked stretch too long to bridge
-        full[bad] = np.nan
-        trend[i] = full
-        flat[i] = f / full
+        isec = np.where(sector == s)[0]
+        breaks = np.where(np.diff(time[isec]) > BREAK_D)[0] + 1
+        for i in np.split(isec, breaks):
+            t, f, m = time[i], flux[i], mask[i]
+            use = ~m
+            if use.sum() < 60 or (t[-1] - t[0]) < 2 * edge_cut + 0.2:
+                continue
+            _, tr = flatten(t[use], f[use], method="biweight", window_length=window,
+                            edge_cutoff=0.0, break_tolerance=0.0, return_trend=True, cval=5.0)
+            ok = np.isfinite(tr)
+            if ok.sum() < 30:
+                continue
+            full = np.interp(t, t[use][ok], tr[ok], left=np.nan, right=np.nan)
+            # edge cut at the real segment boundaries
+            full[(t < t[0] + edge_cut) | (t > t[-1] - edge_cut)] = np.nan
+            # a masked stretch longer than the biweight window cannot be bridged reliably
+            tu = t[use][ok]
+            idx = np.clip(np.searchsorted(tu, t), 1, len(tu) - 1)
+            full[(tu[idx] - tu[idx - 1]) > 2.0 * window] = np.nan
+            trend[i] = full
+            flat[i] = f / full
     return flat, trend
 
 

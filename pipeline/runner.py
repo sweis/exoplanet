@@ -94,6 +94,10 @@ def process_target(tic: int, row, force=False, verbose=True) -> dict:
         s["known_alias"] = search.known_alias(s["period"], kref["period"])
     k = ~removed
     singles = search.single_event_search(p["tb"][k], p["fb"][k], p["sb"][k])
+    # flattened, known-masked, binned light curve: reused by plots and by the
+    # common-mode check of single events on other targets
+    np.savez_compressed(pdir / "flat_binned.npz", tb=p["tb"], fb=p["fb"].astype(np.float32),
+                        sb=p["sb"], removed=removed)
     out = dict(
         tic=int(tic), toi=float(row.toi), star=star, known=kref, masks=masks,
         n_sectors=int(len(lc["sectors"])), sectors=[int(x) for x in lc["sectors"]],

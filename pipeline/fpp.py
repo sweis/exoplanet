@@ -4,6 +4,7 @@ from __future__ import annotations
 import contextlib
 import io
 import os
+import time
 import warnings
 
 import numpy as np
@@ -74,8 +75,17 @@ def run(tic: int, sectors: list[int], v: dict, period, t0, dur, depth, n_runs=3,
         tfile = work / f"{tic}_TRILEGAL.csv"
         with warnings.catch_warnings(), contextlib.redirect_stdout(buf if not verbose else os.sys.stdout):
             warnings.simplefilter("ignore")
-            target = tr.target(ID=int(tic), sectors=np.array(used),
-                               trilegal_fname=str(tfile) if tfile.exists() else None)
+            target = None
+            for attempt in range(3):          # MAST/TESScut requests fail transiently
+                try:
+                    target = tr.target(ID=int(tic), sectors=np.array(used),
+                                       trilegal_fname=str(tfile) if tfile.exists() else None)
+                    break
+                except Exception as e:  # noqa: BLE001
+                    last = e
+                    time.sleep(20 * (attempt + 1))
+            if target is None:
+                raise last
             target.calc_depths(tdepth=float(depth), all_ap_pixels=aps)
             # Background-star scenarios need a TRILEGAL population file. If the
             # TRILEGAL service could not be reached and no file was supplied,

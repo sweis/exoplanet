@@ -166,7 +166,7 @@ def phase_folded(outdir, tic, v, cand, shape=None, star=None):
             model = None
     _fold_ax(a1, v, P, t0, dur, model=model)
     a1.set_ylabel("flux - 1 (ppm)")
-    a1.set_title("Folded on the candidate ephemeris (blue: binned, orange: limb-darkened fit)")
+    a1.set_title("Folded (blue: binned, orange: fit)")
     # full orbit, binned
     ph = ((v["t"] - t0) / P + 0.25) % 1.0 - 0.25
     nb = int(np.clip(P / (dur / 2), 40, 400))

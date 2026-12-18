@@ -45,12 +45,21 @@ def _gauss_fit(img, err, x0, y0, box=2):
     return r.x
 
 
+NULL_OFFSETS = (3.5, 5.0, 6.5, 8.0, 9.5, 11.0)      # in units of the transit duration, both signs
+
+
 def difference_image(tic: int, sector: int, cand: dict, masks: list[dict], ra: float, dec: float,
-                     n_mc=200, seed=0) -> dict | None:
+                     inject: dict | None = None) -> dict | None:
     """Mean out-of-transit minus mean in-transit image for one sector.
 
     Out-of-transit frames are taken symmetrically on both sides of each
     transit (1-2.5 durations from mid-transit) so slow trends cancel.
+
+    The per-pixel noise is measured, not assumed: the same stacking is
+    repeated at control epochs shifted by +-3.5 ... +-11 durations from every
+    transit ("null" difference images). Their pixel-wise scatter includes the
+    pointing-jitter dipoles that dominate the difference images of bright
+    stars and that a white-noise estimate misses entirely.
     """
     import lightkurve as lk
 
@@ -63,160 +72,255 @@ def difference_image(tic: int, sector: int, cand: dict, masks: list[dict], ra: f
     t = np.asarray(tpf.time.value, float)
     flux = np.asarray(tpf.flux.value, float)
     good = np.isfinite(t) & np.isfinite(flux).any(axis=(1, 2))
+    # use only cadences that survive in the PDCSAP light curve: SPOC drops scattered-light
+    # stretches there that the TPF quality mask keeps, and those put large background
+    # gradients into a difference image
+    lc = lcio.load_stitched(tic)
+    lt = np.sort(lc["time"][lc["sector"] == sector])
+    if len(lt):
+        k = np.clip(np.searchsorted(lt, t), 1, len(lt) - 1)
+        good &= np.minimum(np.abs(t - lt[k - 1]), np.abs(t - lt[k])) < 0.5 / 1440.0
+    dumps = np.asarray(lc.get("dump_times", []), float)
     t, flux = t[good], flux[good]
     period, t0, dur = cand.get("period", np.nan), cand["t0"], cand["duration_d"]
+    periodic = bool(np.isfinite(period) and period > 0)
+    if inject is not None:
+        # validation only: add a PRF-shaped dimming of `depth` x (target flux) at a
+        # sky offset (east, north) from the target during the candidate's transits
+        px0, py0 = tpf.wcs.all_world2pix([[ra, dec]], 0)[0]
+        cdm = tpf.wcs.pixel_scale_matrix * 3600.0
+        dx, dy = np.linalg.inv(cdm) @ np.array([inject["east"], inject["north"]])
+        yy0, xx0 = np.mgrid[: flux.shape[1], : flux.shape[2]]
+        g = np.exp(-0.5 * ((xx0 - px0 - dx) ** 2 + (yy0 - py0 - dy) ** 2) / 0.75 ** 2)
+        g /= g.sum()
+        ftot = float(np.nansum(np.nanmedian(flux, axis=0)[np.asarray(tpf.pipeline_mask, bool)]))
+        intr = dt.transit_mask(t, period, t0, dur, 1.0)
+        flux = flux.copy()
+        flux[intr] -= inject["depth"] * ftot * g
     known = np.zeros(len(t), bool)
     for k in masks:
         known |= dt.transit_mask(t, k["period"], k["t0"], k["duration_d"], 1.5)
-    if np.isfinite(period) and period > 0:
-        n = np.round((t - t0) / period).astype(int)
-        x = t - t0 - n * period
+    if periodic:
+        n0 = np.arange(np.floor((t[0] - t0) / period) - 1, np.ceil((t[-1] - t0) / period) + 2)
+        centres = t0 + n0 * period
+        out_hi = min(2.5 * dur, 0.45 * period)
     else:
-        n, x = np.zeros(len(t), int), t - t0
-    out_hi = 2.5 * dur if not np.isfinite(period) else min(2.5 * dur, 0.45 * period)
-    inn = (np.abs(x) < 0.4 * dur) & ~known
-    out = (np.abs(x) > min(1.0 * dur, 0.6 * out_hi)) & (np.abs(x) < out_hi) & ~known
+        centres = np.array([t0])
+        out_hi = 2.5 * dur
+    out_lo = min(1.0 * dur, 0.6 * out_hi)
     expect = 0.8 * dur / (2.0 / 1440.0)
-    diffs, oots, used = [], [], []
-    for k in np.unique(n[inn]):
-        i, o = inn & (n == k), out & (n == k)
-        left, right = o & (x < 0), o & (x > 0)
+    usable = ~known
+
+    def one(tc):
+        """(oot, diff, n_in, n_out) for an event centred at tc, or None."""
+        x = t - tc
+        # the pointing settles at a slightly different place after a momentum dump: a window
+        # that straddles one gives a dipole on the star, so such events are not used
+        if len(dumps) and np.any(np.abs(dumps - tc) < out_hi + 0.01):
+            return None
+        i = (np.abs(x) < 0.4 * dur) & usable
+        left = (x < -out_lo) & (x > -out_hi) & usable
+        right = (x > out_lo) & (x < out_hi) & usable
         if i.sum() < 0.6 * expect or left.sum() < 0.3 * expect or right.sum() < 0.3 * expect:
-            continue
+            return None
         # equal weight to both sides so that a linear trend cancels
         oot = 0.5 * (np.nanmean(flux[left], axis=0) + np.nanmean(flux[right], axis=0))
-        diffs.append(oot - np.nanmean(flux[i], axis=0))
-        oots.append(oot)
-        used.append(int(k))
-    if not diffs:
+        return oot, oot - np.nanmean(flux[i], axis=0), int(i.sum()), int(left.sum() + right.sum())
+
+    real = [(tc, one(tc)) for tc in centres if t[0] < tc < t[-1]]
+    real = [(tc, r) for tc, r in real if r is not None]
+    if not real:
         return None
-    diff = np.nanmean(diffs, axis=0)
-    oot = np.nanmean(oots, axis=0)
-    # per-pixel noise of the difference image from the temporal scatter of each pixel
-    # (first differences -> insensitive to slow trends)
+    stack = (lambda a: np.nanmedian(a, axis=0)) if len(real) >= 5 else (lambda a: np.nanmean(a, axis=0))
+    diff = stack([r[1] for _, r in real])
+    oot = np.nanmean([r[0] for _, r in real], axis=0)
+    n_in, n_out = sum(r[2] for _, r in real), sum(r[3] for _, r in real)
+    tcs = np.array([tc for tc, _ in real])
+    # white-noise floor from first differences of each pixel
     d1 = np.diff(flux, axis=0)
     sig_pix = 1.4826 * np.nanmedian(np.abs(d1 - np.nanmedian(d1, axis=0)), axis=0) / np.sqrt(2)
-    n_in = max(int(np.sum(inn & np.isin(n, used))), 1)
-    n_out = max(int(np.sum(out & np.isin(n, used))), 1)
-    err = sig_pix * np.sqrt(1.0 / n_in + 1.0 / n_out)
-    err[~np.isfinite(err) | (err <= 0)] = np.nanmedian(err[np.isfinite(err) & (err > 0)])
+    err_white = sig_pix * np.sqrt(1.0 / n_in + 1.0 / n_out)
+    bad = ~np.isfinite(err_white) | (err_white <= 0)
+    if bad.any():
+        err_white[bad] = np.nanmedian(err_white[~bad])
+    # null stacks: same number of events, shifted epochs that avoid every real transit
+    nulls = []
+    for q in NULL_OFFSETS:
+        for sgn in (-1, 1):
+            st = []
+            for tc in tcs:
+                tn = tc + sgn * q * dur
+                if periodic:
+                    dist = np.min(np.abs((tn - t0 + 0.5 * period) % period - 0.5 * period))
+                    if dist < 3.4 * dur:
+                        continue
+                r = one(tn)
+                if r is not None:
+                    st.append(r[1])
+            if len(st) >= max(1, int(np.ceil(0.5 * len(tcs)))):
+                # scale to the same number of stacked events as the real image
+                nulls.append(stack(st) * np.sqrt(len(st) / len(tcs)))
+    n_null = len(nulls)
+    if n_null >= 5:
+        err_null = np.nanstd(np.array(nulls), axis=0, ddof=1)
+        err = np.sqrt(np.maximum(err_white ** 2, err_null ** 2))
+        noise_model = f"empirical ({n_null} null images)"
+    else:
+        err = err_white * 2.0           # no room for nulls: inflate the white-noise estimate
+        noise_model = "white noise x2 (too few null epochs)"
     snr_img = diff / err
 
-    # catalogue position of the target in pixel indices
     try:
         px, py = tpf.wcs.all_world2pix([[ra, dec]], 0)[0]
     except Exception:  # noqa: BLE001
         py, px = np.unravel_index(np.nanargmax(oot), oot.shape)
-    ap = np.asarray(tpf.pipeline_mask, bool)
-    ap_snr = float(np.nansum(diff[ap]) / np.sqrt(np.nansum(err[ap] ** 2))) if ap.any() else np.nan
-
-    f_oot = _gauss_fit(oot, np.full_like(oot, np.nanmedian(err)), px, py)
     try:
         cd = tpf.wcs.pixel_scale_matrix * 3600.0          # arcsec / px: (east, north) = cd @ (dx, dy)
     except Exception:  # noqa: BLE001
         cd = np.array([[-TESS_PIX_ARCSEC, 0], [0, TESS_PIX_ARCSEC]])
-    # start the difference-image fit at its brightest pixel near the target
+    ap = np.asarray(tpf.pipeline_mask, bool)
+    ap_snr = float(np.nansum(diff[ap]) / np.sqrt(np.nansum(err[ap] ** 2))) if ap.any() else np.nan
     yy, xx = np.mgrid[: diff.shape[0], : diff.shape[1]]
     near = (np.hypot(xx - px, yy - py) < 4.5) & np.isfinite(snr_img)
-    res = dict(sector=int(sector), n_transits=len(used), n_in=n_in, n_out=n_out,
+    ftot = float(np.nansum((oot - np.nanpercentile(oot, 10))[ap])) if ap.any() else float(np.nansum(oot))
+    res = dict(sector=int(sector), n_transits=len(real), n_in=n_in, n_out=n_out, n_null=n_null,
+               nulls=np.array(nulls) if n_null else np.zeros((0,) + diff.shape), ftot=ftot,
+               noise_model=noise_model, noise_inflation=float(np.nanmedian(err / err_white)),
                diff=diff, oot=oot, err=err, snr_img=snr_img, target_px=(float(px), float(py)),
-               aperture=ap, aperture_snr=ap_snr, cd=cd.tolist(),
+               aperture=ap, aperture_snr=ap_snr, cd=np.asarray(cd).tolist(),
                peak_snr=float(np.nanmax(snr_img[near])) if near.any() else np.nan)
+    f_oot = _gauss_fit(oot, np.full_like(oot, np.nanmedian(err)), px, py)
     if f_oot is not None:
         res.update(oot_xy=(float(f_oot[0]), float(f_oot[1])), oot_sigma=float(f_oot[3]))
-    if not near.any():
-        return res
-    jy, jx = np.unravel_index(np.nanargmax(np.where(near, snr_img, -np.inf)), diff.shape)
-    f_diff = _gauss_fit(diff, err, jx, jy)
-    if f_diff is None or f_oot is None:
-        return res
-    rng = np.random.default_rng(seed + sector)
-    mc = []
-    for _ in range(n_mc):
-        f = _gauss_fit(diff + rng.normal(0, err), err, jx, jy)
-        if f is not None:
-            mc.append(f[:2])
-    mc = np.array(mc) if mc else np.zeros((0, 2))
-    ex = float(np.hypot(np.std(mc[:, 0]), SYS_FLOOR_PX)) if len(mc) > 10 else np.nan
-    ey = float(np.hypot(np.std(mc[:, 1]), SYS_FLOOR_PX)) if len(mc) > 10 else np.nan
-
-    def sky(dx, dy):
-        v = cd @ np.array([dx, dy])
-        return float(v[0]), float(v[1])       # (east, north) arcsec
-
-    res.update(
-        oot_sigma=float(f_oot[3]),
-        diff_xy=(float(f_diff[0]), float(f_diff[1])), oot_xy=(float(f_oot[0]), float(f_oot[1])),
-        xy_err=(ex, ey),
-        off_oot_px=(float(f_diff[0] - f_oot[0]), float(f_diff[1] - f_oot[1])),
-        off_cat_px=(float(f_diff[0] - px), float(f_diff[1] - py)),
-        off_oot_sky=sky(f_diff[0] - f_oot[0], f_diff[1] - f_oot[1]),
-        off_cat_sky=sky(f_diff[0] - px, f_diff[1] - py),
-        err_sky=tuple(float(abs(v)) for v in (np.abs(cd) @ np.array([ex, ey]))),
-        cd=cd.tolist(),
-    )
     return res
 
 
-def joint_localisation(imgs: list[dict], half_width_arcsec=84.0, step_arcsec=3.0, box_px=4.5) -> dict | None:
-    """Fit ONE sky offset (east, north) of the dimming source to the difference
-    images of all sectors simultaneously.
+def _sector_terms(r, E, N, box_px, dipole=True):
+    """Per-sector sufficient statistics for the common-depth fit on the grid.
 
-    Per sector the model is amp * Gaussian(PRF width from that sector's
-    out-of-transit image) + constant, with amp and constant solved linearly;
-    the only non-linear parameters are the common sky offsets, which are
-    mapped on a grid. Returns the chi2 map and derived quantities.
+    Nuisance terms profiled out per sector: a background plane (const, x, y)
+    and, with dipole=True, the two first derivatives of the PRF at the target,
+    which is what a sub-millipixel pointing difference between the in- and
+    out-of-transit frames looks like on a bright star.
+    """
+    diff, err = r["diff"], r["err"]
+    px, py = r["target_px"]
+    ox, oy = r.get("oot_xy", (px, py))
+    if np.hypot(ox - px, oy - py) > 1.0:        # OOT fit wandered (crowding): trust the WCS
+        ox, oy = px, py
+    sig = float(np.clip(r.get("oot_sigma", 0.8), 0.5, 1.5))
+    inv = np.linalg.inv(np.array(r["cd"]))
+    yy, xx = np.mgrid[: diff.shape[0], : diff.shape[1]]
+    sel = (np.hypot(xx - ox, yy - oy) < box_px) & np.isfinite(diff) & np.isfinite(err) & (err > 0)
+    if sel.sum() < 16 or not np.isfinite(r["ftot"]) or r["ftot"] <= 0:
+        return None
+    e, x, y = err[sel], xx[sel] - ox, yy[sel] - oy
+    w = 1 / e ** 2
+    cols = [np.ones_like(x, float), x, y]
+    if dipole:
+        g0 = np.exp(-0.5 * (x ** 2 + y ** 2) / sig ** 2)
+        cols += [x * g0, y * g0]
+    B = np.array(cols).T                                   # (npix, nnuis)
+    BW = B.T * w
+    proj = np.linalg.solve(BW @ B, BW)                     # nuisance coefficients = proj @ vector
+    dx = inv[0, 0] * E + inv[0, 1] * N
+    dy = inv[1, 0] * E + inv[1, 1] * N
+    g = np.exp(-0.5 * ((x[None, None, :] - dx[..., None]) ** 2
+                       + (y[None, None, :] - dy[..., None]) ** 2) / sig ** 2)
+    g *= r["ftot"] / (2 * np.pi * sig ** 2)          # flux deficit per unit fractional depth
+    g = g - (g @ proj.T) @ B.T                        # profile out the nuisance terms
+    return dict(sel=sel, w=w, g=g, Sgg=(w * g * g).sum(-1), B=B, proj=proj)
+
+
+def _centred(img, t):
+    d = img[t["sel"]]
+    return d - t["B"] @ (t["proj"] @ d)
+
+
+def _gain(terms, key, k=None):
+    """chi2 improvement map of the one-source model; key='diff' or the k-th null."""
+    Sgg = Sgd = 0.0
+    for r, t in terms:
+        if k is None:
+            img = r[key]
+        elif k < len(r["nulls"]):
+            img = r["nulls"][k]
+        else:
+            continue
+        Sgg = Sgg + t["Sgg"]
+        Sgd = Sgd + (t["w"] * t["g"] * _centred(img, t)).sum(-1)
+    if np.isscalar(Sgg):
+        return None
+    with np.errstate(invalid="ignore", divide="ignore"):
+        A = np.where(Sgg > 0, Sgd / Sgg, 0.0)
+        gain = np.where(A > 0, Sgd ** 2 / np.where(Sgg > 0, Sgg, np.inf), 0.0)
+    return A, gain, Sgg
+
+
+def joint_localisation(imgs: list[dict], half_width_arcsec=63.0, step_arcsec=3.0, box_px=4.5,
+                       dipole=True) -> dict | None:
+    """Fit ONE dimming source to the difference images of all sectors.
+
+    Model per sector: depth * F_s * PRF(sky offset) + nuisance terms, where
+    F_s is the target's flux in that sector and `depth` (fractional, common to
+    all sectors) and the sky offset (east, north) are shared. A single shared
+    depth matters: with a free non-negative amplitude per sector, noise alone
+    adds up to a spurious "detection".
+
+    Calibration: the same fit is applied to the control (null) difference
+    images, which contain no transit. They give (1) the true uncertainty of
+    the depth at the target position, (2) the largest "detection" and (3) the
+    largest preference for an off-target position that noise alone produces.
     """
     g = np.arange(-half_width_arcsec, half_width_arcsec + 0.5 * step_arcsec, step_arcsec)
     E, N = np.meshgrid(g, g)
-    chi = np.zeros_like(E)
-    chi_null = 0.0
-    used = 0
-    for r in imgs:
-        diff, err = r["diff"], r["err"]
-        px, py = r["target_px"]
-        ox, oy = r.get("oot_xy", (px, py))
-        if np.hypot(ox - px, oy - py) > 1.0:        # OOT fit wandered (crowding): trust the WCS
-            ox, oy = px, py
-        sig = float(np.clip(r.get("oot_sigma", 0.8), 0.5, 1.5))
-        cd = np.array(r.get("cd", [[-TESS_PIX_ARCSEC, 0], [0, TESS_PIX_ARCSEC]]))
-        inv = np.linalg.inv(cd)
-        yy, xx = np.mgrid[: diff.shape[0], : diff.shape[1]]
-        sel = (np.hypot(xx - ox, yy - oy) < box_px) & np.isfinite(diff) & np.isfinite(err) & (err > 0)
-        if sel.sum() < 12:
-            continue
-        used += 1
-        d, e, x, y = diff[sel], err[sel], xx[sel], yy[sel]
-        w = 1 / e ** 2
-        dx = inv[0, 0] * E + inv[0, 1] * N
-        dy = inv[1, 0] * E + inv[1, 1] * N
-        gm = np.exp(-0.5 * ((x[None, None, :] - ox - dx[..., None]) ** 2
-                            + (y[None, None, :] - oy - dy[..., None]) ** 2) / sig ** 2)
-        # weighted linear least squares for d = a*g + b at every grid point
-        Sw, Sd = w.sum(), (w * d).sum()
-        Sg, Sgg, Sgd = (w * gm).sum(-1), (w * gm * gm).sum(-1), (w * gm * d).sum(-1)
-        det = Sgg * Sw - Sg ** 2
-        with np.errstate(invalid="ignore", divide="ignore"):
-            a = (Sgd * Sw - Sg * Sd) / det
-        b0 = Sd / Sw
-        c0 = float((w * (d - b0) ** 2).sum())
-        a = np.where(np.isfinite(a) & (a > 0), a, 0.0)       # a dimming source only
-        b = (Sd - a * Sg) / Sw
-        c = (w * d * d).sum() - 2 * a * Sgd - 2 * b * Sd + a * a * Sgg + 2 * a * b * Sg + b * b * Sw
-        chi += np.where(a > 0, c, c0)
-        chi_null += c0
-    if used == 0:
+    terms = [(r, _sector_terms(r, E, N, box_px, dipole)) for r in imgs]
+    terms = [(r, t) for r, t in terms if t is not None]
+    if not terms:
         return None
-    j = np.unravel_index(np.argmin(chi), chi.shape)
-    cmin = float(chi[j])
+    A, gain, Sgg = _gain(terms, "diff")
     i0 = (len(g) // 2, len(g) // 2)
-    dchi = chi - cmin
+    sig_formal = 1 / np.sqrt(Sgg[i0])
+    a_null, g_null, t_null = [], [], []
+    for k in range(max(len(r["nulls"]) for r, _ in terms)):
+        out = _gain(terms, None, k)
+        if out is None:
+            continue
+        Ak, gk, Sk = out
+        f = Sk[i0] / Sgg[i0]                     # fraction of the full weight in this realisation
+        if f < 0.5:
+            continue
+        a_null.append(float(Ak[i0] if Ak[i0] != 0 else 0.0) * np.sqrt(f))
+        # signed depth for the scatter estimate
+        a_null[-1] = float(sum((t["w"] * t["g"][i0] * _centred(r["nulls"][k], t)).sum()
+                               for r, t in terms if k < len(r["nulls"])) / Sk[i0] * np.sqrt(f))
+        g_null.append(float(gk.max()))
+        t_null.append(float(gk.max() - gk[i0]))
+    if len(a_null) >= 5:
+        sig_emp = float(np.sqrt(np.mean(np.square(a_null))))
+        infl = max(1.0, sig_emp / sig_formal)
+        calib = f"{len(a_null)} null realisations"
+    else:
+        infl, calib = 3.0, "no nulls: errors inflated x3"
+    gain = gain / infl ** 2
+    g_null = [x / infl ** 2 for x in g_null]
+    t_null = [x / infl ** 2 for x in t_null]
+    j = np.unravel_index(np.argmax(gain), gain.shape)
+    dchi = gain[j] - gain
     one = dchi < 2.30
-    r1 = float(np.sqrt(one.sum() * step_arcsec ** 2 / np.pi))        # equivalent 1-sigma radius
     return dict(grid=g, dchi2=dchi, best_east=float(E[j]), best_north=float(N[j]),
-                best_offset_arcsec=float(np.hypot(E[j], N[j])), radius_1sigma_arcsec=r1,
-                dchi2_at_target=float(dchi[i0]), detection_sigma=float(np.sqrt(max(chi_null - cmin, 0.0))),
-                n_sectors=used)
+                best_offset_arcsec=float(np.hypot(E[j], N[j])),
+                radius_1sigma_arcsec=float(np.sqrt(one.sum() * step_arcsec ** 2 / np.pi)),
+                dchi2_at_target=float(dchi[i0]),
+                gain_max=float(gain[j]),
+                detection_sigma=float(np.sqrt(max(gain[j], 0.0))),
+                depth_at_target_ppm=float(A[i0] * 1e6),
+                depth_at_target_err_ppm=float(sig_formal * infl * 1e6),
+                depth_best_ppm=float(A[j] * 1e6),
+                null_max_gain=float(max(g_null)) if g_null else float("nan"),
+                null_max_dchi2_at_target=float(max(t_null)) if t_null else float("nan"),
+                n_null=len(g_null),
+                noise_inflation=float(infl), calibration=calib, n_sectors=len(terms))
 
 
 def dchi2_at(loc: dict, east, north):
@@ -248,30 +352,73 @@ def test_difference_images(tic, sectors, cand, masks, ra, dec, neighbours=None,
             r = None
         if r is not None:
             imgs.append(r)
-    summary = dict(sectors_tried=[int(s) for s in sectors], n_images=len(imgs),
-                   n_transits=int(sum(r["n_transits"] for r in imgs)))
+    summary, loc = verdict(imgs, neighbours, min_detection_sigma)
+    summary["sectors_tried"] = [int(s) for s in sectors]
+    return summary, imgs, loc
+
+
+def verdict(imgs: list[dict], neighbours=None, min_detection_sigma=4.0) -> tuple[dict, dict | None]:
+    """Joint localisation of a list of difference images -> (summary with status/note, map)."""
+    summary = dict(n_images=len(imgs), n_transits=int(sum(r["n_transits"] for r in imgs)))
     loc = joint_localisation(imgs) if imgs else None
     if loc is None:
         summary.update(status="n/a", note="no usable difference images")
-        return summary, imgs, None
+        return summary, None
     summary.update({k: v for k, v in loc.items() if k not in ("grid", "dchi2")})
+    # thresholds: the formal 3-sigma values, raised to whatever the control images of this
+    # very star reach by chance (largest "detection" / largest off-target preference)
+    nmax = lambda v: v if np.isfinite(v) else 0.0   # noqa: E731
+    off_thr = max(DCHI2_3SIGMA_2D, nmax(loc["null_max_dchi2_at_target"]))
+    det_thr = max(min_detection_sigma ** 2, nmax(loc["null_max_gain"]))
+    summary.update(offset_threshold_dchi2=float(off_thr), detection_threshold_gain=float(det_thr),
+                   n_events_used=int(sum(r["n_transits"] for r in imgs)))
     not_excluded = []
     for nb in neighbours or []:
         dc = dchi2_at(loc, nb["d_east_arcsec"], nb["d_north_arcsec"])
-        if dc < DCHI2_3SIGMA_2D:
+        if dc < off_thr:
             not_excluded.append(dict(tic=nb["tic"], sep_arcsec=nb["sep_arcsec"], tmag=nb["tmag"],
                                      dchi2=round(dc, 1)))
     summary["neighbours_not_excluded"] = not_excluded
-    if loc["detection_sigma"] < min_detection_sigma:
+    if loc["gain_max"] < det_thr:
+        summary["neighbours_not_excluded"] = []      # no localisation -> nothing is excluded or not
+        summary["n_neighbours_tested"] = len(neighbours or [])
         summary.update(status="n/a", note=(
-            f"signal too weak at pixel level even with {loc['n_sectors']} sectors combined "
-            f"(difference-image detection {loc['detection_sigma']:.1f} sigma); no localisation"))
-        return summary, imgs, loc
-    on_target = loc["dchi2_at_target"] < DCHI2_3SIGMA_2D
-    note = (f"difference images ({loc['n_sectors']} sectors, {summary['n_transits']} transits, "
+            f"signal too weak at pixel level with {loc['n_sectors']} sectors / "
+            f"{summary['n_events_used']} dump-free events combined "
+            f"(difference-image detection {loc['detection_sigma']:.1f} sigma, needs "
+            f"{np.sqrt(det_thr):.1f}; depth at target "
+            f"{loc['depth_at_target_ppm']:.0f}+-{loc['depth_at_target_err_ppm']:.0f} ppm); no localisation"))
+        return summary, loc
+    on_target = loc["dchi2_at_target"] < off_thr
+    # leave-one-sector-out: an off-target verdict must not hinge on one sector
+    jack = []
+    if len(imgs) >= 3:
+        for k in range(len(imgs)):
+            lk_ = joint_localisation(imgs[:k] + imgs[k + 1:])
+            if lk_ is not None:
+                jack.append(dict(dropped=imgs[k]["sector"], offset=lk_["best_offset_arcsec"],
+                                 east=lk_["best_east"], north=lk_["best_north"],
+                                 dchi2_at_target=lk_["dchi2_at_target"]))
+    summary["jackknife"] = jack
+    if jack:
+        e_, n_ = np.array([j["east"] for j in jack]), np.array([j["north"] for j in jack])
+        nj = len(jack)
+        summary["jackknife_err_arcsec"] = float(np.sqrt((nj - 1) / nj * (np.sum((e_ - e_.mean()) ** 2)
+                                                                        + np.sum((n_ - n_.mean()) ** 2))))
+        robust_off = all(j["dchi2_at_target"] >= off_thr for j in jack)
+        if not on_target and not robust_off:
+            on_target = True
+            summary["offset_not_robust"] = True
+    note = (f"difference images ({loc['n_sectors']} sectors, {summary['n_transits']} dump-free transits, "
             f"{loc['detection_sigma']:.1f} sigma): best source position {loc['best_offset_arcsec']:.0f} arcsec "
             f"from target (1-sigma radius ~{loc['radius_1sigma_arcsec']:.0f} arcsec); "
-            f"target position dchi2={loc['dchi2_at_target']:.1f}")
+            f"target position dchi2={loc['dchi2_at_target']:.1f} (off-target threshold {off_thr:.1f}); depth at target "
+            f"{loc['depth_at_target_ppm']:.0f}+-{loc['depth_at_target_err_ppm']:.0f} ppm "
+            f"(correlated-noise inflation x{loc['noise_inflation']:.1f})")
+    if jack:
+        note += f"; leave-one-sector-out scatter of the position {summary['jackknife_err_arcsec']:.0f} arcsec"
+    if summary.get("offset_not_robust"):
+        note += " (formal offset from the target is not robust: it disappears when one sector is left out)"
     if not on_target:
         status = "fail"
         note += " -> source is NOT on the target"
@@ -283,4 +430,4 @@ def test_difference_images(tic, sectors, cand, masks, ra, dec, neighbours=None,
         status = "pass"
         note += "; consistent with the target, all capable neighbours excluded at 3 sigma"
     summary.update(status=status, note=note)
-    return summary, imgs, loc
+    return summary, loc
