@@ -1,0 +1,149 @@
+#!/usr/bin/env python
+"""Phase 3c: assemble REPORT.md from the search products, the vetting records
+and the hand-written verdicts in results/verdicts.json.
+
+results/verdicts.json maps "<TIC>/<label>" to a short verdict written after
+looking at the plots; signals without an entry get the automatic disposition.
+"""
+import argparse
+import json
+import sys
+from pathlib import Path
+
+import numpy as np
+import pandas as pd
+
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
+from pipeline import config as cfg  # noqa: E402
+
+TESTS_P = ["known_alias", "odd_even", "secondary", "shape", "sectors", "systematics", "centroid_moments",
+           "crossmatch", "difference_image", "triceratops"]
+TESTS_S = ["periodic_overlap", "known_alias", "systematics", "coverage", "sap", "background", "centroid_moments",
+           "common_mode", "sector_noise", "duration", "difference_image"]
+MARK = {"pass": "pass", "fail": "**FAIL**", "warn": "warn", "n/a": "-", None: "-", "done": "done"}
+
+
+def f(x, fmt=".1f", dash="-"):
+    try:
+        return format(float(x), fmt) if x is not None and np.isfinite(float(x)) else dash
+    except (TypeError, ValueError):
+        return dash
+
+
+def load_records(tics):
+    recs = []
+    for tic in tics:
+        for cj in sorted((cfg.RESULTS / str(tic)).glob("*/candidate.json")):
+            recs.append(json.loads(cj.read_text()))
+    return recs
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--targets", default=str(cfg.ROOT / "targets.csv"))
+    ap.add_argument("-o", default=str(cfg.ROOT / "REPORT.md"))
+    a = ap.parse_args()
+    T = pd.read_csv(a.targets).set_index("tic")
+    vpath = cfg.RESULTS / "verdicts.json"
+    verdicts = json.loads(vpath.read_text()) if vpath.exists() else {}
+    head = cfg.RESULTS / "report_head.md"
+    md = [head.read_text().rstrip() + "\n"] if head.exists() else ["# TESS residual planet search: report\n"]
+
+    # ---------------- per-target search summary
+    md.append("## Search summary per target\n")
+    md.append("| TIC | known | P_known (d) | sectors | span (d) | 10-min scatter (ppm) | TLS peaks SDE>9 | "
+              "above threshold | single dips S/N>=7 | brightenings S/N>=7 |")
+    md.append("|---|---|---|---|---|---|---|---|---|---|")
+    searched = []
+    for tic in T.index:
+        sp = cfg.PRODUCTS / str(tic) / "search.json"
+        if not sp.exists():
+            md.append(f"| {tic} | TOI-{T.loc[tic].toi:g} | {T.loc[tic].period_d:.3f} | not searched | | | | | | |")
+            continue
+        o = json.loads(sp.read_text())
+        searched.append(tic)
+        det = [s for s in o["signals"] if s.get("detected")]
+        md.append(f"| {tic} | TOI-{o['toi']:g} | {o['known']['period']:.4f} | {o['n_sectors']} | {o['span_d']:.0f} | "
+                  f"{o['sigma_10min_ppm']:.0f} | {len(det)} | {sum(bool(s.get('above_threshold')) for s in det)} | "
+                  f"{sum(e['sign'] < 0 and e['snr'] >= 7 for e in o['singles'])} | "
+                  f"{sum(e['sign'] > 0 and e['snr'] >= 7 for e in o['singles'])} |")
+    md.append("")
+    recs = load_records(searched)
+    per = [r for r in recs if r["kind"] == "periodic"]
+    sing = [r for r in recs if r["kind"] == "single"]
+
+    # ---------------- periodic signals
+    md.append("## Periodic signals above threshold: vetting table\n")
+    md.append("`pass` / `warn` / **FAIL** per test; `-` = not applicable or not run (pixel files and TRICERATOPS "
+              "are only used for signals that fail none of the light-curve tests).\n")
+    md.append("| TIC | signal | P (d) | depth (ppm) | Rp (Re) | N tr | SDE | S/N | " + " | ".join(
+        t.replace("_", " ") for t in TESTS_P) + " | FPP | outcome |")
+    md.append("|" + "---|" * (10 + len(TESTS_P)))
+    for r in sorted(per, key=lambda r: (r["tic"], r["period"])):
+        t = r["tests"]
+        tri = t.get("triceratops", {})
+        md.append(f"| {r['tic']} | [{r['label']}](results/{r['tic']}/{r['label']}/) | {r['period']:.4f} | "
+                  f"{f(r['depth_ppm'], '.0f')}+-{f(r['depth_err_ppm'], '.0f')} | {f(r['rp_rearth'])} | "
+                  f"{r['n_transits']} | {f(r['sde'])} | {f(r['snr_tls'])} | "
+                  + " | ".join(MARK.get(t.get(k, {}).get("status"), str(t.get(k, {}).get("status"))) for k in TESTS_P)
+                  + f" | {f(tri.get('fpp'), '.3f')} | {r['disposition']} |")
+    if not per:
+        md.append("| (none) |" + " |" * (9 + len(TESTS_P)))
+    md.append("")
+
+    # ---------------- single events
+    md.append("## Single dips (S/N >= 7): vetting table\n")
+    md.append("| TIC | event | sector | t_mid (BTJD) | dur (h) | depth (ppm) | S/N | " + " | ".join(
+        t.replace("_", " ") for t in TESTS_S) + " | outcome |")
+    md.append("|" + "---|" * (8 + len(TESTS_S)))
+    for r in sorted(sing, key=lambda r: (r["tic"], r["t0"])):
+        t = r["tests"]
+        md.append(f"| {r['tic']} | [{r['label']}](results/{r['tic']}/{r['label']}/) | {r.get('sector', '')} | "
+                  f"{r['t0']:.3f} | {f(r['duration_h'])} | {f(r['depth_ppm'], '.0f')} | {f(r.get('snr'))} | "
+                  + " | ".join(MARK.get(t.get(k, {}).get("status"), str(t.get(k, {}).get("status"))) for k in TESTS_S)
+                  + f" | {r['disposition']} |")
+    if not sing:
+        md.append("| (none) |" + " |" * (7 + len(TESTS_S)))
+    md.append("")
+
+    # ---------------- listed-only signals
+    sig_csv = cfg.RESULTS / "signals.csv"
+    if sig_csv.exists():
+        s = pd.read_csv(sig_csv)
+        low = s[s.disposition.isin(["below candidate threshold", "not vetted", "vetting crashed"])]
+        if len(low):
+            md.append("## Signals listed but not vetted\n")
+            md.append("| TIC | signal | P (d) | depth (ppm) | SDE | S/N | transits | why |")
+            md.append("|---|---|---|---|---|---|---|---|")
+            for _, r in low.iterrows():
+                md.append(f"| {r.tic} | {r.label} | {f(r.get('period_d'), '.4f')} | {f(r.get('depth_ppm'), '.0f')} | "
+                          f"{f(r.get('sde'))} | {f(r.get('snr'))} | {f(r.get('n_transits'), '.0f')} | "
+                          f"{r.disposition}: {r.reasons} |")
+            md.append("")
+
+    # ---------------- details
+    md.append("## Signal by signal\n")
+    for r in sorted(recs, key=lambda r: (r["tic"], r["kind"], r.get("period") or 0, r["t0"])):
+        key = f"{r['tic']}/{r['label']}"
+        md.append(f"### TIC {r['tic']} - {r['label']}\n")
+        if r["kind"] == "periodic":
+            md.append(f"P = {r['period']:.5f} d, T0 = {r['t0']:.4f} BTJD, duration {r['duration_h']:.1f} h, depth "
+                      f"{f(r['depth_ppm'], '.0f')} +- {f(r['depth_err_ppm'], '.0f')} ppm, {r['n_transits']} transits, "
+                      f"SDE {f(r['sde'])}, TLS S/N {f(r['snr_tls'])}; host of TOI-{r['toi_known']:g}.\n")
+        else:
+            md.append(f"Single dip at {r['t0']:.3f} BTJD (sector {r.get('sector', '?')}), duration "
+                      f"{f(r['duration_h'])} h, depth {f(r['depth_ppm'], '.0f')} ppm, S/N {f(r.get('snr'))}; host of "
+                      f"TOI-{r['toi_known']:g}.\n")
+        md.append(f"**Verdict:** {verdicts.get(key, 'Automatic outcome: ' + r['disposition'] + '.')}\n")
+        for k, v in r["tests"].items():
+            md.append(f"- `{k}`: {MARK.get(v.get('status'), v.get('status'))} - {v.get('note', '')}")
+        md.append(f"\nPlots and parameters: `results/{r['tic']}/{r['label']}/`\n")
+    tail = cfg.RESULTS / "report_tail.md"
+    if tail.exists():
+        md.append(tail.read_text().rstrip() + "\n")
+    Path(a.o).write_text("\n".join(md) + "\n")
+    print(f"wrote {a.o}: {len(per)} periodic, {len(sing)} single records")
+
+
+if __name__ == "__main__":
+    main()

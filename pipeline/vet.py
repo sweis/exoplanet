@@ -330,6 +330,8 @@ def test_shape(v: dict, period, t0, dur, depth, star: dict):
     if free is None:
         return _res("n/a", "shape fit did not converge")
     ubox = fit(0.8)
+    if ubox is not None and ubox[0] < free[0]:      # the free fit contains the non-grazing one
+        free = ubox
     chi_free, th = free
     rp, b = abs(th[0]), th[1]
     ref = ubox[1] if ubox is not None else th            # quote the non-grazing solution
@@ -353,6 +355,9 @@ def test_shape(v: dict, period, t0, dur, depth, star: dict):
     if rho_tic:
         lim = (np.log10(rho_tic / RHO_TOLERANCE), np.log10(rho_tic * RHO_TOLERANCE))
         comp = fit(1.5, lim)
+        for alt in (ubox, free):                     # a solution already found may satisfy the density bounds
+            if alt is not None and lim[0] <= alt[1][2] <= lim[1] and (comp is None or alt[0] < comp[0]):
+                comp = alt
         tmax = inject.duration_d(period, rho_tic, abs(ref[0]), 0.0)
         out["dur_over_central_circular"] = float(dur / tmax)
         if comp is not None:

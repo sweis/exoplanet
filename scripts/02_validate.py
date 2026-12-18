@@ -97,8 +97,12 @@ def classify(sig, P, t0, dur):
         off = abs(phase_offset_d(sig["t0"], t0, P))
         return "exact" if off < max(dur, 0.05) else "none"
     for a in (0.5, 2.0, 1 / 3, 3.0):
+        # an alias must also share the injected epoch (every injected transit, or every
+        # 2nd/3rd one, coincides with a recovered one); a period ratio alone can be a
+        # coincidence with an unrelated peak
         if abs(r / a - 1) < 0.01:
-            return "alias"
+            off = abs(phase_offset_d(sig["t0"], t0, min(sig["period"], P)))
+            return "alias" if off < max(dur, 0.05) else "none"
     return "none"
 
 

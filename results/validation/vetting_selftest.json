@@ -45,7 +45,7 @@
    "notes": {
     "odd_even": "odd 155+-14 ppm, even 439+-13 ppm (14.8 sigma)",
     "secondary": "phase 0.5: -17 ppm (-1.7 sigma); deepest other dip 14 ppm at phase -0.09 (1.5 sigma, expected max from noise ~2.9)",
-    "shape": "not V-shaped: a non-grazing fit (b=0.66, Rp/Rs=0.017) is as good as any (dchi2=-0.0); duration consistent with the TIC stellar density (5.42 rho_sun; fit with rho=2.71, b=0.32 within dchi2=0.2 of the best)",
+    "shape": "not V-shaped: a non-grazing fit (b=0.66, Rp/Rs=0.017) is as good as any (dchi2=0.0); duration consistent with the TIC stellar density (5.42 rho_sun; fit with rho=2.71, b=0.32 within dchi2=0.2 of the best)",
     "sectors": "44/44 sectors show a dip; chi2_red=0.90; max sector share 5%; S/N 33.5 -> 32.6 without the strongest sector",
     "systematics": "3% of signal near dumps, 11% near gap edges (unweighted share of epochs near either: 13%)"
    }

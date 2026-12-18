@@ -120,7 +120,9 @@ def passes(sig: dict) -> bool:
             and sig["n_good_transits"] >= cfg.MIN_TRANSITS)
 
 
-HARMONICS = (1 / 5, 1 / 4, 1 / 3, 1 / 2, 2 / 3, 1.0, 3 / 2, 2.0, 3.0, 4.0, 5.0)
+# period ratios treated as the same signal as the strongest peak: 1/n, n and n/2 up to 12
+# (a short-period signal folds onto itself at every integer multiple of its period)
+HARMONICS = tuple(sorted({1 / n for n in range(1, 13)} | {n / 2 for n in range(2, 25)} | {2 / 3}))
 
 
 def split_period(tb, min_transits=8.0, cadence_d=10 / 1440.0):
