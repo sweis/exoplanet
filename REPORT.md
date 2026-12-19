@@ -7,6 +7,9 @@ for single transit-like dips. Data: every SPOC 2-min sector public on
 Tmag 8.2 to 11.7).
 Nothing was submitted, uploaded or sent anywhere.
 
+A second list of 25 less-searched stars, searched in full-frame data, is in
+[`REPORT_FFI.md`](REPORT_FFI.md); it has two further candidates.
+
 ## Bottom line
 
 **One signal is worth your attention as a possible CTOI. Everything else is a
@@ -1363,6 +1366,7 @@ What is solid:
 - The star dims by 548 +- 49 ppm (11 sigma) for 8.2 h at every one of the five predicted epochs that has data: sectors 20, 49, 57, 78 complete (528, 493, 528, 679 ppm) and sector 86 partial (36 % coverage, 690 +- 150 ppm). No predicted epoch with data lacks a dip. Events n = 0, 4, 5, 8, 9 fix the period uniquely at 198.31 d.
 - The ephemeris was set by the first three events (SPOC's sectors 14-60 run already had P = 198.31 d), so the sector 78 and 86 dips are successful predictions. This light curve produces a 5-sigma, 8-h dip about twice in 2200 independent windows, so chance is not a serious explanation.
 - Depths are consistent (chi2_red 0.6), the duration matches the TIC stellar density, there is no secondary, the flux-weighted centroid in the light-curve files does not move (0.9 sigma), and none of the other northern-CVZ stars in this project dims at those times.
+- Added with the full-frame work: the TESS-SPOC full-frame light curves of this star (same images, separate reduction) show the same events: 575 +- 73, 375 +- 81 and 433 +- 83 ppm in sectors 20, 49, 57, against 491 +- 86, 442 +- 81 and 514 +- 94 ppm measured the same way in the 2-min data, and 662 +- 165 ppm for the partial sector-86 event. They have no data at the sector-78 event. On their own they give a peak at 198.314 d with SDE 7.8, below the detection threshold, so they support the signal but would not have found it.
 
 What I checked because it looked too good:
 

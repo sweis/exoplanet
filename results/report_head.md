@@ -7,6 +7,9 @@ for single transit-like dips. Data: every SPOC 2-min sector public on
 Tmag 8.2 to 11.7).
 Nothing was submitted, uploaded or sent anywhere.
 
+A second list of 25 less-searched stars, searched in full-frame data, is in
+[`REPORT_FFI.md`](REPORT_FFI.md); it has two further candidates.
+
 ## Bottom line
 
 **One signal is worth your attention as a possible CTOI. Everything else is a

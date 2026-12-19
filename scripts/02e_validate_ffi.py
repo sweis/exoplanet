@@ -205,6 +205,9 @@ def report():
             md.append(f"| {r['period']:.4f} | {r['regime']} | {r['iteration']} | {r['sde']:.1f} | {r['snr']:.1f} | "
                       f"{r['depth_ppm']:.0f} | {r['n_good_transits']} | {'yes' if r['above_threshold'] else 'no'} | {ref} |")
         md.append("")
+        notes = OUT / "ffi_notes.md"          # hand-checked interpretation of this test
+        if notes.exists():
+            md.append(notes.read_text())
     k = _rows("ffi_known_recovery.jsonl")
     if k:
         md.append("## Blind recovery of the known TOIs of FFI-list targets (no mask)\n")

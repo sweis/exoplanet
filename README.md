@@ -1,17 +1,20 @@
 # TESS residual planet search
 
-Search public TESS 2-min / 20-s SPOC light curves of stars with exactly one
-known planet or TOI for (a) additional periodic transit signals after masking
-the known planet and (b) single transit-like dips, then vet every signal.
+Search public TESS light curves of stars with exactly one known planet or TOI
+for (a) additional periodic transit signals after masking the known planet and
+(b) single transit-like dips, then vet every signal. Two kinds of light curve
+are supported: SPOC 2-min and TESS-SPOC full-frame-image (FFI) light curves.
 
 **Nothing here submits or uploads anything.** All output is local files.
-The findings are in [`REPORT.md`](REPORT.md).
+The findings are in [`REPORT.md`](REPORT.md) (25 heavily observed stars, 2-min
+data) and [`REPORT_FFI.md`](REPORT_FFI.md) (25 less-searched stars, FFI data).
 
 ## Layout
 
 ```
 requirements.txt        pinned environment (Python 3.11)
-targets.csv             target list (Phase 1 output)
+targets.csv             target list (Phase 1 output): 2-min data
+targets_ffi.csv         second target list: little 2-min data, FFI light curves
 pipeline/               library code
   config.py             paths and thresholds (SDE, S/N, mask padding, ...)
   catalogs.py           ExoFOP TOI/CTOI, NASA Exoplanet Archive, MAST queries (cached)
@@ -29,17 +32,21 @@ pipeline/               library code
   plots.py, style.py    diagnostic plots
 scripts/
   01_build_targets.py   Phase 1: build targets.csv
-  01b_build_targets_ffi.py   proposal: hosts with little 2-min data but FFI light curves
-                             (targets_ffi.csv; NOT searched yet, needs FFI support in lcio.py)
+  01b_build_targets_ffi.py   hosts with little 2-min data but FFI light curves (targets_ffi.csv)
   02_validate.py        Phase 2: known-planet recovery + injection-recovery
   02b_validation_report.py   -> results/validation/VALIDATION.md
   02c_vetting_selftest.py    synthetic planet / EB signals through the vetting tests
   02d_pixel_selftest.py      pixel-level injections through the difference-image test
+  02e_validate_ffi.py        FFI mode: same-star test, known-planet recovery, injections
+                             -> results/validation/VALIDATION_FFI.md
   03_run_search.py      Phase 3a: search every target
+  03b_refresh_singles.py     redo the single-dip search of finished targets (no TLS rerun)
   04_vet.py             Phase 3b: vet every signal
   04b_spoc_tces.py      were the survivors already flagged by SPOC's own multi-sector search?
-  05_report.py          Phase 3c: build REPORT.md (uses results/report_head.md, results/verdicts.json)
-  06_followup_198206613.py   manual follow-up checks of the one credible signal
+  05_report.py          Phase 3c: build the report (uses results/report_head*.md, results/verdicts.json)
+  06_followup_198206613.py   manual follow-up checks of the 198.31 d signal (2-min list)
+  07_followup_ffi.py         manual follow-up of a full-frame signal: other reductions (SAP, QLP,
+                             2-min), detrending windows, early-sectors-predict-late-sectors test
 data/                   download cache and intermediate products (git-ignored)
 results/                validation results, per-candidate plots + JSON, signals.csv
 ```
@@ -71,6 +78,13 @@ A target list is a CSV with at least these columns:
 | `tic` | TIC ID |
 | `toi` | TOI number of the known planet (any number if none) |
 | `period_d`, `epoch_btjd`, `duration_h`, `depth_ppm` | ephemeris of the known planet to mask (BTJD = BJD - 2457000) |
+| `lc_source` (optional) | `SPOC` (2-min light curves, the default) or `TESS-SPOC` (FFI light curves) |
+
+Output files are named after the target list: `targets.csv` writes
+`results/signals.csv` and `REPORT.md`; `targets_ffi.csv` writes
+`results/signals_ffi.csv` and `REPORT_FFI.md`; any other `<name>.csv` writes
+`results/signals_<name>.csv` and `REPORT_<name>.md` (and reads
+`results/report_head_<name>.md` if it exists).
 
 Either build one from the catalogs:
 
@@ -90,7 +104,7 @@ python -W ignore scripts/04_vet.py --targets my_targets.csv
 ```
 
 ```bash
-python -W ignore scripts/04b_spoc_tces.py
+python -W ignore scripts/04b_spoc_tces.py --targets my_targets.csv
 ```
 
 ```bash
@@ -110,8 +124,8 @@ files ~45 MB per sector and only for signals that survive the light-curve
 tests). Downloads are sequential with a pause between files.
 
 Cost: one TLS pass over a 5-7 year baseline takes 2-7 minutes on 4 cores
-(longest for M dwarfs), and a target gets up to three passes, so allow
-~10-25 minutes per target for the search.
+(longest for M dwarfs), and a target gets up to three passes (up to six in
+FFI mode), so allow ~10-25 minutes per target for the search.
 
 To re-validate after changing the pipeline:
 
@@ -131,23 +145,37 @@ python -W ignore scripts/02d_pixel_selftest.py
 python scripts/02b_validation_report.py
 ```
 
+```bash
+python -W ignore scripts/02e_validate_ffi.py all
+```
+
 ## What the pipeline does
 
-1. **Light curves**: all SPOC PDCSAP sectors (120-s, plus 200-s where that is
-   all there is... see `lcio.py`), default quality mask, per-sector
-   normalisation, stitched.
+1. **Light curves**: all PDCSAP sectors of the target's source (SPOC 2-min,
+   or TESS-SPOC FFI light curves, which are 30 min in sectors 1-26, 10 min in
+   27-55 and 200 s from 56 on), default quality mask, per-sector
+   normalisation, stitched. The native cadence of every sector is carried
+   through binning, search and vetting.
 2. **Detrending**: wotan biweight, window 1.5 d (3 x the longest duration
    searched, 12 h), applied per continuous segment; 0.25 d cut at real gaps;
    the known planet's transits (1.5 x duration) are masked and interpolated
-   over; upward-only 4-sigma clipping; 10-min bins for the search.
+   over; upward-only 4-sigma clipping; 10-min bins for the search (30-min and
+   10-min FFI points pass through as their own bins). FFI light curves get
+   wider gap handling: gaps > 0.2 d split the data, 0.5 d is cut next to
+   each, segments under 1.5 d are dropped (PDC ramps next to scattered-light
+   gaps otherwise leave fake dips of 1000-2600 ppm).
 3. **Periodic search**: TLS from 0.5 d to half the baseline. In each pass the
    best peak is taken separately below and above the period at which a signal
    has ~8 transits in the data (`search.split_period`), because few-transit
    chance alignments at long periods otherwise out-rank real many-transit
    signals. Every peak with SDE > 9 is masked and the search repeated, up to
-   three passes.
+   three passes. In FFI mode a long-period peak with one or two events does
+   not use up a pass: only its individually significant events are masked
+   (at most three such extra passes).
 4. **Single events**: box matched filter, durations 1-12 h, noise from the
-   scatter of the filter output in the same sector.
+   scatter of the filter output in the same sector. It runs on everything
+   except the transits of periodic detections with three or more events, so
+   one- and two-event "periodic" peaks are vetted as single dips.
 5. **Vetting** (`vetting.py`): known-planet alias (period *and* epoch),
    transit-by-transit depth significance, odd/even depth, secondary at phase
    0.5, transit shape and stellar density vs TIC, per-sector and per-transit
@@ -178,5 +206,13 @@ python scripts/02b_validation_report.py
 - The difference-image test is confounded by bright variable neighbours
   inside the pixel stamp (see the TIC 198206613 follow-up, where a red giant
   93 arcsec away dominates few-event difference images).
-- Only SPOC 2-min / 20-s light curves are read. FFI light curves (TESS-SPOC,
-  QLP) are not supported yet.
+- FFI mode reads TESS-SPOC light curves only (not QLP). It loses about 13 % more of the data
+  to gap handling than the 2-min mode, smears transits shorter
+  than about an hour in 30-min sectors, and is weak for long-period signals
+  with three events near S/N 7-10 (see `results/validation/VALIDATION_FFI.md`:
+  the 198.31 d signal of TIC 198206613 is below threshold in FFI data).
+- In the 2-min run a one-event long-period peak still uses up one of the
+  three search passes (13 of 74 long-period slots, all three on TIC 30037565).
+  The FFI rule above could be switched on for 2-min data
+  (`extra_passes` in `runner.process_target`); the 2-min results were not
+  rerun with it.

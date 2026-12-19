@@ -83,6 +83,7 @@ def main():
               "above threshold | single dips S/N>=7 | brightenings S/N>=7 |")
     md.append("|---|---|---|---|---|---|---|---|---|---|")
     searched = []
+    ffi_list = False
     for tic in T.index:
         sp = cfg.PRODUCTS / str(tic) / "search.json"
         if not sp.exists():
@@ -91,11 +92,18 @@ def main():
         o = json.loads(sp.read_text())
         searched.append(tic)
         det = [s for s in o["signals"] if s.get("detected")]
-        md.append(f"| {tic} | TOI-{o['toi']:g} | {o['known']['period']:.4f} | {o['n_sectors']} | {o['span_d']:.0f} | "
+        nsec = str(o["n_sectors"])
+        if o.get("lc_source") == "TESS-SPOC":      # sectors by cadence: 30 / 10 / 3.3 min
+            cm = list(o.get("cadence_min_by_sector", {}).values())
+            nsec += f" ({sum(c > 20 for c in cm)}/{sum(5 < c <= 20 for c in cm)}/{sum(c <= 5 for c in cm)})"
+            ffi_list = True
+        md.append(f"| {tic} | TOI-{o['toi']:g} | {o['known']['period']:.4f} | {nsec} | {o['span_d']:.0f} | "
                   f"{o['sigma_10min_ppm']:.0f} | {len(det)} | {sum(bool(s.get('above_threshold')) for s in det)} | "
                   f"{sum(e['sign'] < 0 and e['snr'] >= 7 for e in o['singles'])} | "
                   f"{sum(e['sign'] > 0 and e['snr'] >= 7 for e in o['singles'])} |")
     md.append("")
+    if ffi_list:
+        md.append("Sectors: total (30-min / 10-min / 200-s full-frame sectors).\n")
     listed = None
     if (cfg.RESULTS / f"signals{tag}.csv").exists():
         _s = pd.read_csv(cfg.RESULTS / f"signals{tag}.csv")
