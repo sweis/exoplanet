@@ -12,7 +12,9 @@ from . import config as cfg, crossmatch as xm, detrend as dt, fpp, lcio, pixel, 
 MAX_TPF_SECTORS = 10          # pixel files downloaded per candidate for difference imaging
 TRICERATOPS_SECTORS = 3
 SINGLE_SNR_MIN = 7.0
-CHEAP_TESTS = ("known_alias", "odd_even", "secondary", "shape", "sectors", "systematics",
+DEPTH_SNR_FAIL, DEPTH_SNR_WARN = 5.0, 7.0   # independent depth S/N from individual transits
+
+CHEAP_TESTS = ("known_alias", "depth_snr", "odd_even", "secondary", "shape", "sectors", "systematics",
                "centroid_moments", "crossmatch")
 
 
@@ -94,6 +96,77 @@ def _overall(tests: dict) -> tuple[str, list[str]]:
     return "survives automated vetting", []
 
 
+def test_known_alias(P, t0, dur, known) -> dict:
+    """Is the signal the known planet again (a residual, or the same transits at a harmonic)?
+
+    A commensurate period alone is not enough: the transit epochs must also
+    coincide with the known planet's. For period ratio n:m the two share
+    epochs only if the offset between the reference epochs is a multiple of
+    P_known / m.
+    """
+    alias = search.known_alias(P, known["period"])
+    ratio = P / known["period"]
+    if not alias:
+        return dict(status="pass", note=f"period ratio to the known planet {ratio:.4f}: not a low-order alias")
+    m = int(alias.split(":")[1])
+    base = known["period"] / m
+    off = abs((t0 - known["t0"] + 0.5 * base) % base - 0.5 * base)
+    tol = 1.5 * max(dur, known["duration_d"])
+    if off < tol:
+        return dict(status="fail", alias=alias, epoch_offset_d=float(off),
+                    note=f"period is {alias} x the known planet's period ({known['period']:.5f} d) and the "
+                         f"transit epochs coincide (offset {off * 24:.1f} h): the known signal again (residual, "
+                         f"or the known planet's true period is a sub-multiple of the catalog value)")
+    return dict(status="pass", alias=alias, epoch_offset_d=float(off),
+                note=f"period is within 1% of {alias} x the known planet's period, but the transit epochs do "
+                     f"not coincide (offset {off:.1f} d, tolerance {tol:.1f} d): not the known signal")
+
+
+def inverted_control(tic: int, star: dict, verbose=True) -> dict:
+    """Best 'transit' in each period regime of the INVERTED residual light curve.
+
+    Brightenings cannot be transits, so whatever TLS finds in the flipped
+    light curve is what noise and systematics of this particular star produce.
+    A candidate that is no stronger than that is not distinguishable from
+    noise. Cached per target.
+    """
+    path = cfg.PRODUCTS / str(tic) / "inverted_search.json"
+    if path.exists():
+        return json.loads(path.read_text())
+    z = np.load(cfg.PRODUCTS / str(tic) / "flat_binned.npz")
+    tb, fb, sb = z["tb"], z["fb"].astype(float), z["sb"]
+    eb = np.empty_like(fb)
+    for s_ in np.unique(sb):
+        j = sb == s_
+        eb[j] = dt.robust_sigma(fb[j])
+    if verbose:
+        print("      inverted-light-curve control search ...", flush=True)
+    sigs, _, _ = search.search_once(tb, 2.0 - fb, eb, star, search.split_period(tb), it=1, verbose=False)
+    out = {s_["regime"]: dict(period=s_["period"], sde=s_["sde"], snr=s_["snr"], depth_ppm=s_["depth_ppm"],
+                              n_good_transits=s_["n_good_transits"]) for s_ in sigs if s_.get("period")}
+    path.write_text(json.dumps(out, indent=1, cls=_Enc))
+    return out
+
+
+def test_inverted(tic, star, sig) -> dict:
+    try:
+        inv = inverted_control(tic, star)
+    except Exception as e:  # noqa: BLE001
+        return dict(status="n/a", note=f"inverted control failed: {e!r}"[:200])
+    regime = sig.get("regime") or "long"
+    c = inv.get(regime)
+    if c is None:
+        return dict(status="pass", control=inv, note=f"no brightening 'signal' with SDE > 9 in the {regime}-period "
+                    "regime of the inverted light curve")
+    weaker = sig["snr"] < 1.2 * c["snr"] or sig["sde"] < c["sde"]
+    note = (f"strongest fake 'transit' in the inverted light curve ({regime}-period regime): P={c['period']:.2f} d, "
+            f"SDE {c['sde']:.1f}, S/N {c['snr']:.1f}, {c['n_good_transits']} events; this signal: SDE "
+            f"{sig['sde']:.1f}, S/N {sig['snr']:.1f}")
+    note += (" -> NOT clearly stronger than what noise alone produces in this light curve" if weaker
+             else " -> stronger than the noise peaks of this light curve")
+    return dict(status="warn" if weaker else "pass", control=inv, note=note)
+
+
 def vet_periodic(tic: int, row, out: dict, sig: dict, label: str, lc=None, deep=True, verbose=True) -> dict:
     """Full vetting of one periodic signal. `out` is the target's search.json."""
     star, masks, known = out["star"], out["masks"], out["known"]
@@ -115,13 +188,18 @@ def vet_periodic(tic: int, row, out: dict, sig: dict, label: str, lc=None, deep=
     ev = vet.transit_events(v, P, t0, dur)
     depth, depth_err, chi2r = vet.wmean(ev["depth"], ev["err"])
     tests = {}
-    alias = search.known_alias(P, known["period"])
-    if alias:
-        tests["known_alias"] = dict(status="fail", note=f"period is {alias} x the known planet's period "
-                                    f"({known['period']:.5f} d): residual or alias of the known signal")
-    else:
-        tests["known_alias"] = dict(status="pass", note=f"period ratio to the known planet "
-                                    f"{P / known['period']:.4f}: not a low-order alias")
+    tests["known_alias"] = test_known_alias(P, t0, dur, known)
+    # independent significance: weighted mean of the individual transit depths measured on
+    # the 2-min data, its error inflated by the transit-to-transit scatter
+    snr_v = depth / depth_err if depth_err and np.isfinite(depth_err) and depth_err > 0 else np.nan
+    note = (f"depth from {len(ev['tc'])} individual transits {depth * 1e6:.0f}+-{depth_err * 1e6:.0f} ppm "
+            f"(error includes transit-to-transit scatter, chi2_red={chi2r:.1f}): {snr_v:.1f} sigma; "
+            f"TLS S/N {sig['snr']:.1f}")
+    tests["depth_snr"] = dict(
+        status="fail" if not np.isfinite(snr_v) or snr_v < DEPTH_SNR_FAIL else
+        ("warn" if snr_v < DEPTH_SNR_WARN else "pass"), snr=float(snr_v) if np.isfinite(snr_v) else None,
+        note=note + (" -> not a significant dimming once the scatter between transits is accounted for"
+                     if not np.isfinite(snr_v) or snr_v < DEPTH_SNR_FAIL else ""))
     tests["odd_even"] = vet.test_odd_even(ev)
     tests["secondary"] = vet.test_secondary(v, P, t0, dur, depth)
     tests["shape"] = vet.test_shape(v, P, t0, dur, max(depth, 1e-6), star)
@@ -134,6 +212,8 @@ def vet_periodic(tic: int, row, out: dict, sig: dict, label: str, lc=None, deep=
     except Exception as e:  # noqa: BLE001
         contam = dict(n_capable=None, capable=[], error=repr(e)[:150])
     cheap_fail = [k for k in CHEAP_TESTS if tests[k]["status"] == "fail"]
+    tests["inverted_control"] = (test_inverted(tic, star, sig) if deep and not cheap_fail else
+                                 dict(status="n/a", note="not run"))
 
     imgs, loc = None, None
     if deep and not cheap_fail:

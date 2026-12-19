@@ -16,8 +16,8 @@ import pandas as pd
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 from pipeline import config as cfg  # noqa: E402
 
-TESTS_P = ["known_alias", "odd_even", "secondary", "shape", "sectors", "systematics", "centroid_moments",
-           "crossmatch", "difference_image", "triceratops"]
+TESTS_P = ["known_alias", "depth_snr", "odd_even", "secondary", "shape", "sectors", "systematics", "centroid_moments",
+           "crossmatch", "inverted_control", "difference_image", "triceratops"]
 TESTS_S = ["periodic_overlap", "known_alias", "systematics", "coverage", "sap", "background", "centroid_moments",
            "common_mode", "sector_noise", "duration", "difference_image"]
 MARK = {"pass": "pass", "fail": "**FAIL**", "warn": "warn", "n/a": "-", None: "-", "done": "done"}

@@ -1,0 +1,399 @@
+{
+ "tic": 38571020,
+ "label": "periodic_it1_long_P463.266d",
+ "kind": "periodic",
+ "toi_known": 721.01,
+ "period": 463.33466736247584,
+ "period_unc": 0.12476061352899137,
+ "t0": 1685.8479600354367,
+ "duration_h": 15.28035550148235,
+ "ephemeris_refinement": {
+  "refined": true,
+  "snr_before": 20.080674928393346,
+  "snr_after": 20.448571372273225,
+  "dP": 0.06897382691641336,
+  "dT0": -0.16978172779424833,
+  "end_shift_in_durations": 0.32499999999999996,
+  "at_grid_edge": false,
+  "period_tls": 463.2656935355594,
+  "t0_tls": 1686.1556894170635
+ },
+ "depth_ppm": 688.8746381816403,
+ "depth_err_ppm": 312.7917121003829,
+ "snr_vet": 2.2023430018521806,
+ "depth_tls_ppm": 486.5420214975602,
+ "sde": 16.999741422269913,
+ "snr_tls": 11.466881686358898,
+ "regime": "long",
+ "iteration": 1,
+ "n_transits": 3,
+ "n_good_transits_tls": 3,
+ "rp_rs": 0.026246421435724154,
+ "rp_rearth": 3.71496478869981,
+ "transit_chi2_red": 56.558705247517736,
+ "transits": {
+  "tc": [
+   2149.1826273979127,
+   3075.8519621228643,
+   4002.521296847816
+  ],
+  "depth_ppm": [
+   21.2666853378618,
+   823.2965381932411,
+   1097.9288840632373
+  ],
+  "err_ppm": [
+   77.19608093828528,
+   70.15789024761911,
+   69.48625852625995
+  ],
+  "sector": [
+   31,
+   65,
+   98
+  ]
+ },
+ "star": {
+  "u": [
+   0.3345,
+   0.2282
+  ],
+  "R": 1.29617,
+  "M": 1.11,
+  "source": "TIC via TLS catalog_info",
+  "rho_tic": 0.509729,
+  "teff": 6008.62,
+  "logg": 4.25807,
+  "tmag": 10.1805,
+  "contratio": 0.0896555558,
+  "ra": 63.1991443666998,
+  "dec": -64.3475713510065
+ },
+ "known_planet": {
+  "period": 12.28759895605527,
+  "t0": 1325.9918242378155,
+  "duration_d": 0.184685394143348,
+  "depth_ppm": 295.5,
+  "toi": 721.01,
+  "refined": true,
+  "refine_sde": 6.217184565986058,
+  "refine_snr": 26.9636870930987,
+  "refine_offset_mid_h": 0.10069297015434131,
+  "depth_ppm_fit": 340.5372900138204,
+  "catalog": {
+   "period": 12.287712239813688,
+   "t0": 3980.1208979999647,
+   "duration_d": 0.18207916666666668
+  },
+  "catalog_drift_start_h": 0.4051997127871658,
+  "catalog_drift_end_h": -0.19837615206579073
+ },
+ "contaminants": {
+  "n_tic_sources": 64,
+  "n_capable": 27,
+  "n_capable_within_1px": 1,
+  "n_capable_within_3px": 6
+ },
+ "capable_neighbours": [
+  {
+   "tic": 38571018,
+   "sep_arcsec": 18.1,
+   "tmag": 17.08,
+   "d_east_arcsec": 2.9,
+   "d_north_arcsec": 17.9,
+   "max_depth_ppm": 1741.0,
+   "required_eclipse_depth": 0.3957
+  },
+  {
+   "tic": 38571017,
+   "sep_arcsec": 22.8,
+   "tmag": 12.61,
+   "d_east_arcsec": 10.4,
+   "d_north_arcsec": 20.3,
+   "max_depth_ppm": 96613.0,
+   "required_eclipse_depth": 0.0071
+  },
+  {
+   "tic": 38571023,
+   "sep_arcsec": 44.9,
+   "tmag": 17.35,
+   "d_east_arcsec": 40.5,
+   "d_north_arcsec": -19.4,
+   "max_depth_ppm": 1353.0,
+   "required_eclipse_depth": 0.5093
+  },
+  {
+   "tic": 38571011,
+   "sep_arcsec": 46.6,
+   "tmag": 15.38,
+   "d_east_arcsec": 12.2,
+   "d_north_arcsec": 45.0,
+   "max_depth_ppm": 8235.0,
+   "required_eclipse_depth": 0.0836
+  },
+  {
+   "tic": 38571013,
+   "sep_arcsec": 46.7,
+   "tmag": 16.13,
+   "d_east_arcsec": 29.1,
+   "d_north_arcsec": 36.6,
+   "max_depth_ppm": 4142.0,
+   "required_eclipse_depth": 0.1663
+  },
+  {
+   "tic": 38571014,
+   "sep_arcsec": 60.7,
+   "tmag": 17.42,
+   "d_east_arcsec": 49.8,
+   "d_north_arcsec": 34.7,
+   "max_depth_ppm": 1272.0,
+   "required_eclipse_depth": 0.5416
+  },
+  {
+   "tic": 38571015,
+   "sep_arcsec": 75.2,
+   "tmag": 15.82,
+   "d_east_arcsec": -67.9,
+   "d_north_arcsec": 32.4,
+   "max_depth_ppm": 5516.0,
+   "required_eclipse_depth": 0.1249
+  },
+  {
+   "tic": 38571021,
+   "sep_arcsec": 78.0,
+   "tmag": 15.71,
+   "d_east_arcsec": -77.8,
+   "d_north_arcsec": -4.3,
+   "max_depth_ppm": 6084.0,
+   "required_eclipse_depth": 0.1132
+  },
+  {
+   "tic": 38571024,
+   "sep_arcsec": 89.3,
+   "tmag": 15.44,
+   "d_east_arcsec": -78.8,
+   "d_north_arcsec": -42.2,
+   "max_depth_ppm": 7789.0,
+   "required_eclipse_depth": 0.0884
+  },
+  {
+   "tic": 38571019,
+   "sep_arcsec": 102.9,
+   "tmag": 17.31,
+   "d_east_arcsec": -102.0,
+   "d_north_arcsec": 13.6,
+   "max_depth_ppm": 1404.0,
+   "required_eclipse_depth": 0.4906
+  },
+  {
+   "tic": 38571026,
+   "sep_arcsec": 106.3,
+   "tmag": 13.96,
+   "d_east_arcsec": -93.3,
+   "d_north_arcsec": -51.0,
+   "max_depth_ppm": 29987.0,
+   "required_eclipse_depth": 0.023
+  },
+  {
+   "tic": 38571004,
+   "sep_arcsec": 124.2,
+   "tmag": 17.54,
+   "d_east_arcsec": 42.2,
+   "d_north_arcsec": 116.8,
+   "max_depth_ppm": 1140.0,
+   "required_eclipse_depth": 0.6041
+  },
+  {
+   "tic": 38571001,
+   "sep_arcsec": 132.4,
+   "tmag": 15.1,
+   "d_east_arcsec": -25.6,
+   "d_north_arcsec": 129.9,
+   "max_depth_ppm": 10645.0,
+   "required_eclipse_depth": 0.0647
+  },
+  {
+   "tic": 38572052,
+   "sep_arcsec": 134.6,
+   "tmag": 12.51,
+   "d_east_arcsec": 111.8,
+   "d_north_arcsec": -74.9,
+   "max_depth_ppm": 104463.0,
+   "required_eclipse_depth": 0.0066
+  },
+  {
+   "tic": 38571000,
+   "sep_arcsec": 141.6,
+   "tmag": 17.3,
+   "d_east_arcsec": 26.1,
+   "d_north_arcsec": 139.2,
+   "max_depth_ppm": 1416.0,
+   "required_eclipse_depth": 0.4865
+  }
+ ],
+ "tests": {
+  "known_alias": {
+   "status": "pass",
+   "note": "period ratio to the known planet 37.7075: not a low-order alias"
+  },
+  "depth_snr": {
+   "status": "fail",
+   "snr": 2.2023430018521806,
+   "note": "depth from 3 individual transits 689+-313 ppm (error includes transit-to-transit scatter, chi2_red=56.6): 2.2 sigma; TLS S/N 11.5 -> not a significant dimming once the scatter between transits is accounted for"
+  },
+  "odd_even": {
+   "status": "n/a",
+   "note": "too few transits for odd/even (3 odd, 0 even)",
+   "n_odd": 3,
+   "n_even": 0,
+   "depth_odd_ppm": 688.8746381816403,
+   "depth_even_ppm": null
+  },
+  "secondary": {
+   "status": "pass",
+   "note": "phase 0.5: -23 ppm (-0.7 sigma); deepest other dip 133 ppm at phase -0.37 (3.8 sigma, expected max from noise ~3.6)",
+   "depth_05_ppm": -22.907002536555748,
+   "sigma_05": -0.6501507847030376,
+   "deepest_other_ppm": 132.75990303777573,
+   "deepest_other_phase": -0.37147766323024056,
+   "deepest_other_sigma": 3.768016133903439,
+   "scan_sigma_ppm": 35.233369051486626,
+   "ratio_to_primary": -0.0332527883404465
+  },
+  "shape": {
+   "status": "fail",
+   "note": "V-shaped: grazing fit (b=1.15) preferred by dchi2=20.0; no fit with stellar density within x2 of TIC (0.51 rho_sun) is acceptable (dchi2=19.9; non-grazing fit wants 0.61): large eccentricity, or the transit is on a different star",
+   "rp_rs_fit": 0.0267630903111969,
+   "b_fit": 0.38355989373116095,
+   "rho_fit": 0.6124138093352193,
+   "rho_tic": 0.509729,
+   "rp_rs_free": 0.18123209853786273,
+   "b_free": 1.1458910226613386,
+   "rho_free": 0.005983321775090726,
+   "chi2_free": 108.84163646130645,
+   "n_bins": 72,
+   "chi2_nongrazing": 128.79634776843224,
+   "grazing_preferred": true,
+   "dur_over_central_circular": 0.8459525859467475,
+   "chi2_tic_density": 128.75763132654765,
+   "dchi2_tic_density": 19.915994865241203,
+   "rho_tic_compatible": 0.5082793481419301,
+   "b_tic_compatible": 0.4962510080944462
+  },
+  "sectors": {
+   "status": "fail",
+   "note": "sector 98 carries 57% of the signal; one transit (t=4002.52) carries 57% of the signal",
+   "per_sector": [
+    {
+     "sector": 31,
+     "n_transits": 1,
+     "depth_ppm": 21.2666853378618,
+     "err_ppm": 77.19608093828528,
+     "snr": 0.275489183898643
+    },
+    {
+     "sector": 65,
+     "n_transits": 1,
+     "depth_ppm": 823.2965381932411,
+     "err_ppm": 70.15789024761911,
+     "snr": 11.734910147489513
+    },
+    {
+     "sector": 98,
+     "n_transits": 1,
+     "depth_ppm": 1097.9288840632373,
+     "err_ppm": 69.48625852625995,
+     "snr": 15.800661992015483
+    }
+   ],
+   "chi2_red": 56.55870524751775,
+   "n_sectors": 3,
+   "n_sectors_positive": 3,
+   "top_sector": 98,
+   "top_sector_share": 0.5710145498674365,
+   "snr_all": 16.562835486443277,
+   "snr_without_top": 8.869555133570419,
+   "top_transit_share": 0.5710145498674364
+  },
+  "systematics": {
+   "status": "fail",
+   "note": "99% of the signal comes from transits next to momentum dumps (42%) or gap edges (57%)",
+   "frac_signal_near_dump": 0.42002396230350825,
+   "frac_signal_near_edge": 0.5710145498674365,
+   "frac_signal_near_either": 0.9910385121709447,
+   "frac_epochs_near_either": 0.6666666666666666,
+   "min_dist_dump_d": 0.3277008870568352,
+   "min_dist_edge_d": 0.5955042069317642,
+   "harmonic": null,
+   "n_transits": 3
+  },
+  "centroid_moments": {
+   "status": "n/a",
+   "note": "in-transit centroid shift dx=-8.883+-9.321, dy=+2.218+-2.409 mpx (1.3 sigma); implied source offset 279+-293 arcsec -- consistent with no shift but not constraining (cannot exclude a source 2 px away)",
+   "dx_mpx": -8.882544174266815,
+   "dx_err_mpx": 9.321386774393318,
+   "dy_mpx": 2.218415958816701,
+   "dy_err_mpx": 2.4092418302010152,
+   "sigma": 1.325111399893777,
+   "implied_offset_arcsec": 279.0971585518257,
+   "implied_offset_err_arcsec": 293.49577888326627,
+   "n_transits": 3
+  },
+  "crossmatch": {
+   "status": "pass",
+   "note": "no ExoFOP TOI/CTOI and no catalogued variable (VSX, TESS-EB, Gaia DR3 EB) with a matching period within 3 arcmin; 0 other ExoFOP object(s) and 0 catalogued variable(s) in the cone",
+   "exofop_same_star": [
+    {
+     "kind": "TOI",
+     "id": "721.01",
+     "tic": 38571020,
+     "sep_arcsec": 0.9,
+     "period": 12.287712239813688,
+     "disposition": "PC",
+     "match": null,
+     "is_known_planet": true
+    }
+   ],
+   "exofop_neighbours": [],
+   "variables_in_cone": [],
+   "catalog_status": {
+    "VSX": "ok (vizier.cfa.harvard.edu)",
+    "TESS-EB": "ok (vizier.cfa.harvard.edu)",
+    "Gaia-DR3-EB": "ok (vizier.cfa.harvard.edu)"
+   }
+  },
+  "inverted_control": {
+   "status": "n/a",
+   "note": "not run"
+  },
+  "difference_image": {
+   "status": "n/a",
+   "note": "not run: failed depth_snr, shape, sectors, systematics"
+  },
+  "triceratops": {
+   "status": "n/a",
+   "note": "not run: failed depth_snr, shape, sectors, systematics"
+  }
+ },
+ "status": {
+  "known_alias": "pass",
+  "depth_snr": "fail",
+  "odd_even": "n/a",
+  "secondary": "pass",
+  "shape": "fail",
+  "sectors": "fail",
+  "systematics": "fail",
+  "centroid_moments": "n/a",
+  "crossmatch": "pass",
+  "inverted_control": "n/a",
+  "difference_image": "n/a",
+  "triceratops": "n/a"
+ },
+ "disposition": "false positive / not credible",
+ "disposition_reasons": [
+  "depth_snr",
+  "shape",
+  "sectors",
+  "systematics"
+ ]
+}
