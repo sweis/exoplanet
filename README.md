@@ -22,19 +22,24 @@ pipeline/               library code
   runner.py             per-target search driver
   vet.py                light-curve vetting tests
   pixel.py              difference-image localisation
-  crossmatch.py         ExoFOP / VSX / TESS-EB / Gaia EB / TIC neighbours
+  crossmatch.py         ExoFOP / VSX / TESS-EB / Gaia EB / TIC neighbours / SPOC TCEs
+  selection.py          target-pool cuts shared by the two target-list builders
   fpp.py                TRICERATOPS wrapper
   vetting.py            runs all tests on one signal, writes results/<TIC>/<label>/
   plots.py, style.py    diagnostic plots
 scripts/
   01_build_targets.py   Phase 1: build targets.csv
+  01b_build_targets_ffi.py   proposal: hosts with little 2-min data but FFI light curves
+                             (targets_ffi.csv; NOT searched yet, needs FFI support in lcio.py)
   02_validate.py        Phase 2: known-planet recovery + injection-recovery
   02b_validation_report.py   -> results/validation/VALIDATION.md
   02c_vetting_selftest.py    synthetic planet / EB signals through the vetting tests
   02d_pixel_selftest.py      pixel-level injections through the difference-image test
   03_run_search.py      Phase 3a: search every target
   04_vet.py             Phase 3b: vet every signal
-  05_report.py          Phase 3c: build REPORT.md
+  04b_spoc_tces.py      were the survivors already flagged by SPOC's own multi-sector search?
+  05_report.py          Phase 3c: build REPORT.md (uses results/report_head.md, results/verdicts.json)
+  06_followup_198206613.py   manual follow-up checks of the one credible signal
 data/                   download cache and intermediate products (git-ignored)
 results/                validation results, per-candidate plots + JSON, signals.csv
 ```
@@ -85,8 +90,18 @@ python -W ignore scripts/04_vet.py --targets my_targets.csv
 ```
 
 ```bash
+python -W ignore scripts/04b_spoc_tces.py
+```
+
+```bash
 python scripts/05_report.py --targets my_targets.csv
 ```
+
+`05_report.py` builds the tables from the vetting records. The prose at the
+top of the report is `results/report_head.md` and the per-signal verdicts are
+`results/verdicts.json` (keys `"<TIC>/<signal label>"`); both are written by
+hand after looking at the plots, so replace them for a new target list
+(signals without a verdict get the automatic outcome).
 
 Each step is resumable: finished targets / candidates are skipped unless
 `--force` is given, and `--tics 123 456` restricts a step to some targets.
@@ -133,11 +148,16 @@ python scripts/02b_validation_report.py
    three passes.
 4. **Single events**: box matched filter, durations 1-12 h, noise from the
    scatter of the filter output in the same sector.
-5. **Vetting** (`vetting.py`): known-planet alias, odd/even depth, secondary
-   at phase 0.5, transit shape and stellar density vs TIC, per-sector and
-   per-transit consistency, momentum dumps / gap edges / spacecraft periods,
-   SPOC centroid moments, ExoFOP + variable-star catalogs, difference-image
-   localisation from pixel files, TRICERATOPS.
+5. **Vetting** (`vetting.py`): known-planet alias (period *and* epoch),
+   transit-by-transit depth significance, odd/even depth, secondary at phase
+   0.5, transit shape and stellar density vs TIC, per-sector and per-transit
+   consistency, momentum dumps / gap edges / spacecraft periods, SPOC
+   centroid moments, ExoFOP + variable-star catalogs, the same search on the
+   inverted light curve as a false-alarm control, difference-image
+   localisation from pixel files, TRICERATOPS. When one signal is vetted,
+   cadences of signals found in *earlier* passes are removed; signals found
+   in the same or a later pass are removed only outside the signal's own
+   transit windows, so a weaker peak that shares an event cannot delete it.
 
 ## Known limitations
 
@@ -153,3 +173,10 @@ python scripts/02b_validation_report.py
 - The difference-image test cannot localise most signals shallower than a few
   hundred ppm, and does not always separate sources one pixel (21 arcsec)
   apart; see `results/validation/VALIDATION.md`.
+- The inverted-light-curve control compares against the single strongest
+  brightening peak per period regime, whatever its number of events.
+- The difference-image test is confounded by bright variable neighbours
+  inside the pixel stamp (see the TIC 198206613 follow-up, where a red giant
+  93 arcsec away dominates few-event difference images).
+- Only SPOC 2-min / 20-s light curves are read. FFI light curves (TESS-SPOC,
+  QLP) are not supported yet.

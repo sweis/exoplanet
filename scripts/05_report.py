@@ -49,6 +49,29 @@ def main():
     head = cfg.RESULTS / "report_head.md"
     md = [head.read_text().rstrip() + "\n"] if head.exists() else ["# TESS residual planet search: report\n"]
 
+    # ---------------- outcome counts (from results/signals.csv)
+    sig_csv = cfg.RESULTS / "signals.csv"
+    if sig_csv.exists():
+        s = pd.read_csv(sig_csv)
+        s = s[s.tic.isin(T.index)]
+        md.append("## Outcome counts\n")
+        md.append(f"{len(s)} signals on {s.tic.nunique()} targets ({(s.kind == 'periodic').sum()} periodic TLS peaks with "
+                  f"SDE > 9, {(s.kind == 'single').sum()} single dips with S/N >= 7).\n")
+        md.append("| kind | outcome | signals |")
+        md.append("|---|---|---|")
+        for (k, d), n in s.groupby(["kind", "disposition"]).size().items():
+            md.append(f"| {k} | {d} | {n} |")
+        md.append("")
+        fails = {}
+        for r_ in s.reasons.dropna():
+            if "SDE>9" in r_ or "more than" in r_:
+                continue
+            for t_ in str(r_).split(";"):
+                fails[t_] = fails.get(t_, 0) + 1
+        if fails:
+            md.append("Tests that failed or warned, counted over all vetted signals (a signal can appear under several): "
+                      + ", ".join(f"{k} {v}" for k, v in sorted(fails.items(), key=lambda kv: -kv[1])) + ".\n")
+
     # ---------------- per-target search summary
     md.append("## Search summary per target\n")
     md.append("| TIC | known | P_known (d) | sectors | span (d) | 10-min scatter (ppm) | TLS peaks SDE>9 | "
@@ -122,6 +145,8 @@ def main():
             md.append("")
 
     # ---------------- details
+    tpath = cfg.RESULTS / "spoc_tce_crossmatch.json"
+    tce = json.loads(tpath.read_text()) if tpath.exists() else {}
     md.append("## Signal by signal\n")
     for r in sorted(recs, key=lambda r: (r["tic"], r["kind"], r.get("period") or 0, r["t0"])):
         key = f"{r['tic']}/{r['label']}"
@@ -135,9 +160,20 @@ def main():
                       f"{f(r['duration_h'])} h, depth {f(r['depth_ppm'], '.0f')} ppm, S/N {f(r.get('snr'))}; host of "
                       f"TOI-{r['toi_known']:g}.\n")
         md.append(f"**Verdict:** {verdicts.get(key, 'Automatic outcome: ' + r['disposition'] + '.')}\n")
+        m = tce.get(key)
+        if m and m.get("checked"):
+            if m["matches"]:
+                md.append("SPOC's own multi-sector search flagged this period as a threshold-crossing event: " + "; ".join(
+                    f"{t['run']} TCE {t['tce']} (P={t['period']:.3f} d, MES {t['mes']:.1f}, {t['n_transits']} transits)"
+                    for t in m["matches"]) + ".\n")
+            else:
+                md.append(f"SPOC's own multi-sector searches ({m['n_runs']} runs, {m['n_tces']} threshold-crossing events) "
+                          "did not flag this period.\n")
         for k, v in r["tests"].items():
             md.append(f"- `{k}`: {MARK.get(v.get('status'), v.get('status'))} - {v.get('note', '')}")
         md.append(f"\nPlots and parameters: `results/{r['tic']}/{r['label']}/`\n")
+        if (cfg.RESULTS / str(r["tic"]) / "followup").exists() and r["disposition"].startswith("survives"):
+            md.append(f"Manual follow-up checks: `results/{r['tic']}/followup/`\n")
     tail = cfg.RESULTS / "report_tail.md"
     if tail.exists():
         md.append(tail.read_text().rstrip() + "\n")

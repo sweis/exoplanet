@@ -218,3 +218,65 @@ def contaminants(tic: int, ra: float, dec: float, tmag: float, depth: float) -> 
                 n_capable_within_1px=int(sum(1 for r in rows if r["sep_arcsec"] < 21)),
                 n_capable_within_3px=int(sum(1 for r in rows if r["sep_arcsec"] < 63)),
                 capable=rows[:40])
+
+
+def spoc_tces(tic: int, refresh=False) -> list[dict]:
+    """Threshold-crossing events of SPOC's own multi-sector transit searches of this star.
+
+    Downloads (and caches under data/dv/<TIC>/) the Data Validation xml of
+    every multi-sector SPOC run from MAST and returns one row per TCE:
+    run, tce number, period, epoch, depth, duration, MES, number of transits
+    and, where present, the DV difference-image centroid offset.
+    A signal that matches a TCE has been seen by the SPOC pipeline (and
+    presumably by the TOI vetters) before, whether or not it became a TOI.
+    """
+    import re
+    import xml.etree.ElementTree as ET
+    d = cfg.DATA / "dv" / str(tic)
+    cache = d / "tces.json"
+    if cache.exists() and not refresh:
+        return json.loads(cache.read_text())
+    d.mkdir(parents=True, exist_ok=True)
+    from astroquery.mast import Observations
+    with warnings.catch_warnings():
+        warnings.simplefilter("ignore")
+        tab = Observations.query_criteria(target_name=str(tic), obs_collection="TESS", provenance_name="SPOC",
+                                          dataproduct_type="timeseries")
+        keep = [i for i, o in enumerate(tab["obs_id"]) if re.search(r"-s\d{4}-s\d{4}-", str(o))]
+        rows = []
+        if keep:
+            for p in Observations.get_product_list(tab[keep]):
+                fn = str(p["productFilename"])
+                if not fn.endswith("dvr.xml"):
+                    continue
+                if not (d / fn).exists():
+                    Observations.download_file(p["dataURI"], local_path=str(d / fn))
+                    time.sleep(1.5)
+    for f in sorted(d.glob("*dvr.xml")):
+        root = ET.parse(f).getroot()
+        ns = root.tag.split("}")[0] + "}"
+        run = re.search(r"-(s\d{4}-s\d{4})-", f.name).group(1)
+        for pr in root.iter(ns + "planetResults"):
+            fit, pc = pr.find(ns + "allTransitsFit"), pr.find(ns + "planetCandidate")
+            par = {m.attrib["name"]: float(m.attrib["value"]) for m in fit.iter(ns + "modelParameter")} if fit is not None else {}
+            row = dict(run=run, tce=int(pr.attrib["planetNumber"]), period=par.get("orbitalPeriodDays"),
+                       t0=par.get("transitEpochBtjd"), depth_ppm=par.get("transitDepthPpm"),
+                       duration_h=par.get("transitDurationHours"),
+                       mes=float(pc.attrib["maxMultipleEventSigma"]) if pc is not None else None,
+                       n_transits=int(pc.attrib["observedTransitCount"]) if pc is not None else None)
+            off = [(float(e.attrib["value"]), float(e.attrib["uncertainty"])) for e in pr.iter(ns + "meanSkyOffset")]
+            if off:
+                row["dv_centroid_offset_arcsec"], row["dv_centroid_offset_err"] = off[0]
+            rows.append(row)
+    cache.write_text(json.dumps(rows, indent=1))
+    return rows
+
+
+def match_spoc_tce(tic: int, period: float, tol=0.01) -> dict:
+    """Has SPOC flagged this period (or a low-order harmonic of it) on this star?"""
+    try:
+        tces = spoc_tces(tic)
+    except Exception as e:  # noqa: BLE001  (network)
+        return dict(checked=False, error=repr(e)[:200])
+    hits = [t for t in tces if t.get("period") and period_match(period, t["period"], tol)]
+    return dict(checked=True, n_runs=len({t["run"] for t in tces}), n_tces=len(tces), matches=hits)

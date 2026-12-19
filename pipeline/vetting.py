@@ -174,9 +174,14 @@ def vet_periodic(tic: int, row, out: dict, sig: dict, label: str, lc=None, deep=
     rdir = cfg.RESULTS / str(tic) / label
     rdir.mkdir(parents=True, exist_ok=True)
     cand = dict(period=sig["period"], t0=sig["t0"], duration_d=sig["duration_d"])
-    others = [dict(period=s["period"], t0=s["t0"], duration_d=s["duration_d"]) for s in out["signals"]
-              if s is not sig and s["detected"] and s["period"] and abs(s["period"] / sig["period"] - 1) > 0.01]
-    v = vet.vet_lightcurve(lc, masks, cand, others)
+    def _others(prior):
+        return [dict(period=s["period"], t0=s["t0"], duration_d=s["duration_d"]) for s in out["signals"]
+                if s is not sig and s["detected"] and s["period"] and abs(s["period"] / sig["period"] - 1) > 0.01
+                and ((s["iteration"] < sig["iteration"]) == prior)]
+    # signals masked before this one was found are removed outright; signals found with or after
+    # it are removed only outside this candidate's own transit windows (see vet.vet_lightcurve)
+    others, others_soft = _others(True), _others(False)
+    v = vet.vet_lightcurve(lc, masks, cand, others, others_soft)
     P, t0, dur = cand["period"], cand["t0"], cand["duration_d"]
     P_r, t0_r, eph = vet.refine_ephemeris(v, P, t0, dur)
     eph.update(period_tls=float(P), t0_tls=float(t0))
@@ -184,7 +189,7 @@ def vet_periodic(tic: int, row, out: dict, sig: dict, label: str, lc=None, deep=
         P, t0 = P_r, t0_r
         cand = dict(cand, period=P, t0=t0)
         if eph["end_shift_in_durations"] > 0.3:    # transit windows moved: redo the candidate-masked detrending
-            v = vet.vet_lightcurve(lc, masks, cand, others)
+            v = vet.vet_lightcurve(lc, masks, cand, others, others_soft)
     ev = vet.transit_events(v, P, t0, dur)
     depth, depth_err, chi2r = vet.wmean(ev["depth"], ev["err"])
     tests = {}

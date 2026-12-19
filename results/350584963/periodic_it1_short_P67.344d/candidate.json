@@ -310,22 +310,22 @@
   "shape": {
    "status": "warn",
    "note": "not V-shaped: a non-grazing fit (b=0.80, Rp/Rs=0.024) is as good as any (dchi2=71.9); no fit with stellar density within x2 of TIC (0.63 rho_sun) is acceptable (dchi2=1028.6; non-grazing fit wants 0.01): large eccentricity, or the transit is on a different star",
-   "rp_rs_fit": 0.024049188753118705,
-   "b_fit": 0.7999999999999987,
-   "rho_fit": 0.007618039309577265,
+   "rp_rs_fit": 0.02404918888673202,
+   "b_fit": 0.7999999999999986,
+   "rho_fit": 0.007618039012945141,
    "rho_tic": 0.632452,
-   "rp_rs_free": 0.02816718169303601,
-   "b_free": 0.9593517344239822,
+   "rp_rs_free": 0.02816717183598134,
+   "b_free": 0.9593516798488709,
    "rho_free": 0.001000000000000001,
-   "chi2_free": 247.5830684142714,
+   "chi2_free": 247.58306844916228,
    "n_bins": 72,
-   "chi2_nongrazing": 319.518598749234,
+   "chi2_nongrazing": 319.51859873668593,
    "grazing_preferred": false,
-   "dur_over_central_circular": 1.7065768530304586,
-   "chi2_tic_density": 1276.1737102018296,
-   "dchi2_tic_density": 1028.5906417875583,
-   "rho_tic_compatible": 0.31622629957556453,
-   "b_tic_compatible": 0.0019403067371692264
+   "dur_over_central_circular": 1.7065768528077698,
+   "chi2_tic_density": 1276.1737035018377,
+   "dchi2_tic_density": 1028.5906350526755,
+   "rho_tic_compatible": 0.3162262962209764,
+   "b_tic_compatible": 0.001940265344581186
   },
   "sectors": {
    "status": "warn",
@@ -506,14 +506,14 @@
    "best_north": -15.0,
    "best_offset_arcsec": 16.15549442140351,
    "radius_1sigma_arcsec": 72.78045627766056,
-   "dchi2_at_target": 0.950037787205487,
-   "gain_max": 1.2487404166940381,
-   "detection_sigma": 1.1174705439939068,
-   "depth_at_target_ppm": 238.14174991405378,
-   "depth_at_target_err_ppm": 435.7285508206854,
-   "depth_best_ppm": 342.58318884829157,
-   "null_max_gain": 1.737119115935596,
-   "null_max_dchi2_at_target": 1.737119115935596,
+   "dchi2_at_target": 0.9500377861964888,
+   "gain_max": 1.248740415905957,
+   "detection_sigma": 1.1174705436412886,
+   "depth_at_target_ppm": 238.14174998860918,
+   "depth_at_target_err_ppm": 435.7285507959697,
+   "depth_best_ppm": 342.5831887329265,
+   "null_max_gain": 1.737119116677259,
+   "null_max_dchi2_at_target": 1.737119116677259,
    "n_null": 4,
    "noise_inflation": 3.0,
    "calibration": "no nulls: errors inflated x3",
@@ -540,19 +540,19 @@
   },
   "triceratops": {
    "status": "fail",
-   "fpp": 0.9999999742345564,
-   "fpp_std": 3.643423476638474e-08,
-   "nfpp": 0.7071012885130012,
-   "nfpp_std": 0.4142212755333566,
+   "fpp": 0.9997637640635061,
+   "fpp_std": 0.00033408711268264664,
+   "nfpp": 0.9997637640635061,
+   "nfpp_std": 0.0003340871126841906,
    "fpp_runs": [
-    0.9999999999999912,
-    0.9999999227087676,
-    0.9999999999949105
+    0.9992912935377369,
+    0.9999999986527816,
+    1.0
    ],
    "nfpp_runs": [
-    0.9999999999999905,
-    0.9999999227087659,
-    0.12130394283024738
+    0.9992912935377347,
+    0.9999999986527823,
+    1.0000000000000013
    ],
    "sectors": [
     1,
@@ -572,47 +572,47 @@
    "n_stars_with_depth": 3,
    "top_scenarios": [
     {
-     "id": "350584963",
-     "scenario": "SEBx2P",
-     "prob": 0.8786960571646629
-    },
-    {
      "id": "350584962",
      "scenario": "NEB",
-     "prob": 0.12130360871157227
+     "prob": 0.9999967453307862
     },
     {
      "id": "350584962",
      "scenario": "NEBx2P",
-     "prob": 3.341186751158251e-07
+     "prob": 3.254669215076448e-06
     },
     {
      "id": "350584963",
      "scenario": "TP",
-     "prob": 5.089509858136818e-12
-    },
-    {
-     "id": "350584963",
-     "scenario": "PTP",
-     "prob": 1.608771607515477e-30
+     "prob": 2.0700152448602547e-17
     },
     {
      "id": "350584963",
      "scenario": "STP",
-     "prob": 3.573783479628869e-51
+     "prob": 1.8062161807469482e-17
+    },
+    {
+     "id": "350584963",
+     "scenario": "PTP",
+     "prob": 1.1042788907961128e-35
     },
     {
      "id": "350584963",
      "scenario": "SEB",
-     "prob": 5.947720693425728e-106
+     "prob": 2.7185179679631e-100
     },
     {
-     "id": "350584962",
-     "scenario": "NTP",
-     "prob": 2.5963199727808427e-127
+     "id": "350584963",
+     "scenario": "SEBx2P",
+     "prob": 1.2374196758837765e-102
+    },
+    {
+     "id": "350584963",
+     "scenario": "EBx2P",
+     "prob": 1.2847250477390964e-108
     }
    ],
-   "note": "FPP=1+-3.6e-08, NFPP=0.707 -> likely nearby false positive (NFPP>0.1) [TRILEGAL unreachable: background-star scenarios (DTP/DEB/BTP/BEB) NOT included, so FPP is a lower bound]"
+   "note": "FPP=1+-0.00033, NFPP=1 -> likely nearby false positive (NFPP>0.1) [TRILEGAL unreachable: background-star scenarios (DTP/DEB/BTP/BEB) NOT included, so FPP is a lower bound]"
   }
  },
  "status": {

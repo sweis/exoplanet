@@ -1,0 +1,63 @@
+{
+ "198206613/periodic_it1_long_P198.311d": {
+  "checked": true,
+  "n_runs": 9,
+  "n_tces": 12,
+  "matches": [
+   {
+    "run": "s0014-s0060",
+    "tce": 2,
+    "period": 198.31450344279745,
+    "t0": 1865.2692735338187,
+    "depth_ppm": 689.5177248373449,
+    "duration_h": 7.820500985612677,
+    "mes": 8.981051,
+    "n_transits": 3,
+    "dv_centroid_offset_arcsec": 36.74076,
+    "dv_centroid_offset_err": 3.1945925
+   },
+   {
+    "run": "s0014-s0078",
+    "tce": 2,
+    "period": 198.31332207936381,
+    "t0": 1865.2729893392961,
+    "depth_ppm": 626.6529217985923,
+    "duration_h": 7.885065915103366,
+    "mes": 8.428815,
+    "n_transits": 4,
+    "dv_centroid_offset_arcsec": 78.07808,
+    "dv_centroid_offset_err": 34.28072
+   },
+   {
+    "run": "s0014-s0086",
+    "tce": 2,
+    "period": 198.3122038049239,
+    "t0": 1865.2646476949583,
+    "depth_ppm": 618.2892467602578,
+    "duration_h": 8.196670159272433,
+    "mes": 7.5816855,
+    "n_transits": 5,
+    "dv_centroid_offset_arcsec": 80.11358,
+    "dv_centroid_offset_err": 25.613949
+   }
+  ]
+ },
+ "260004324/periodic_it1_short_P2.473d": {
+  "checked": true,
+  "n_runs": 10,
+  "n_tces": 13,
+  "matches": []
+ },
+ "198360694/periodic_it2_short_P36.992d": {
+  "checked": true,
+  "n_runs": 9,
+  "n_tces": 10,
+  "matches": []
+ },
+ "141770198/periodic_it1_long_P247.000d": {
+  "checked": true,
+  "n_runs": 3,
+  "n_tces": 3,
+  "matches": []
+ }
+}

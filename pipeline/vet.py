@@ -35,21 +35,33 @@ def _res(status, note, **kw):
 # --------------------------------------------------------------------------
 # data preparation for a candidate
 # --------------------------------------------------------------------------
-def vet_lightcurve(lc: dict, masks: list[dict], cand: dict, other: list[dict] | None = None):
+def vet_lightcurve(lc: dict, masks: list[dict], cand: dict, other: list[dict] | None = None,
+                   other_soft: list[dict] | None = None):
     """2-min flattened light curve for vetting one candidate.
 
     The detrending masks the known planet AND the candidate (so the biweight
     cannot distort the candidate's transit shape); known-planet cadences and
     cadences of other detected signals are then removed.
+
+    `other` are signals that were already masked when this candidate was found
+    (earlier search iterations): their cadences are removed everywhere, as in
+    the search.  `other_soft` are signals found alongside or after it: their
+    cadences are removed only OUTSIDE the candidate's own transit windows,
+    because a weaker peak that shares one of the candidate's events must not
+    delete that event from the candidate's vetting.
     """
     t, sec = lc["time"], lc["sector"]
     m_known = np.zeros(len(t), bool)
     for k in masks:
         m_known |= dt.transit_mask(t, k["period"], k["t0"], k["duration_d"], cfg.KNOWN_MASK_PAD)
+    m_cand = dt.transit_mask(t, cand.get("period", np.nan), cand["t0"], cand["duration_d"], 2.0)
     m_other = np.zeros(len(t), bool)
     for o in other or []:
         m_other |= dt.transit_mask(t, o["period"], o["t0"], o["duration_d"], 2.0)
-    m_cand = dt.transit_mask(t, cand.get("period", np.nan), cand["t0"], cand["duration_d"], 2.0)
+    m_soft = np.zeros(len(t), bool)
+    for o in other_soft or []:
+        m_soft |= dt.transit_mask(t, o["period"], o["t0"], o["duration_d"], 2.0)
+    m_other |= m_soft & ~m_cand
     flat, trend = dt.detrend(t, lc["flux"], sec, mask=m_known | m_cand | m_other)
     keep = dt.clip_upward(t, flat, sec) & ~m_known & ~m_other
     sig = np.zeros(len(t))

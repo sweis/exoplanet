@@ -80,7 +80,7 @@
   },
   "common_mode": {
    "status": "pass",
-   "n_compared": 13,
+   "n_compared": 14,
    "n_dips_gt3": 0,
    "n_excursions_gt3": 0,
    "max_snr": 1.998958129167034,
@@ -100,6 +100,10 @@
     {
      "tic": 220414682,
      "snr": 1.59
+    },
+    {
+     "tic": 260004324,
+     "snr": 0.52
     },
     {
      "tic": 260708537,
@@ -138,7 +142,7 @@
      "snr": 0.6
     }
    ],
-   "note": "0/13 other targets show a >3 sigma dip at the same time (max 2.0 sigma; 0 with any >3 sigma excursion)"
+   "note": "0/14 other targets show a >3 sigma dip at the same time (max 2.0 sigma; 0 with any >3 sigma excursion)"
   },
   "sector_noise": {
    "status": "fail",
