@@ -29,5 +29,18 @@ SDE_MIN = 9.0
 SNR_MIN = 7.0
 MIN_TRANSITS = 3
 MAX_SIGNALS = 3
+SINGLE_SNR_MIN = 6.0     # single-event search threshold
+# full-frame light curves: search passes whose long-period peak is a one- or two-event
+# dip do not count towards MAX_SIGNALS, up to this many times per target
+FFI_EXTRA_PASSES = 3
 PERIOD_MIN = 0.5
 SINGLE_DURATIONS_H = (1, 1.5, 2, 3, 4, 6, 8, 10, 12)
+
+
+def list_tag(targets_path) -> str:
+    """Suffix for per-list output files: '' for targets.csv, '_ffi' for
+    targets_ffi.csv, '_<stem>' for any other target list."""
+    stem = Path(targets_path).stem
+    if stem == "targets":
+        return ""
+    return "_" + (stem[len("targets_"):] if stem.startswith("targets_") else stem)

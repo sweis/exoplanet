@@ -59,8 +59,11 @@ there is, which is the main reason the yield is low.
    stronger peak are not reported twice. Every peak with SDE > 9 is masked and
    the search repeated, up to 3 passes.
 4. **Single events.** Box matched filter, 1 to 12 h, noise taken from the
-   filter output in the same sector; dips with S/N >= 7 are vetted (at most 6
-   per star).
+   filter output in the same sector; dips with S/N >= 7 are vetted (at most
+   10 per star). The filter runs on all data except the transits of periodic
+   detections with 3 or more events, so the one- and two-event peaks that the
+   periodic search reports (and that can never pass the 3-transit cut) are
+   vetted here as single dips.
 5. **Candidate threshold.** SDE > 9, TLS S/N > 7 and at least 3 transits
    with data; weaker peaks are listed, not vetted.
 
@@ -136,52 +139,59 @@ Full tables and plots: [`results/validation/VALIDATION.md`](results/validation/V
   signals on 15 stars were affected and re-vetted; it is how the 198.31 d
   signal went from three to four complete events). The search itself was not
   affected.
-- Up to 6 single dips per star were vetted; 9 further dips on noisy stars
-  are listed but not vetted.
+- Up to 10 single dips per star were vetted; 8 further dips on one noisy
+  star (TIC 177308364) are listed but not vetted.
+- Corrected after the first version of this report: the single-dip filter
+  originally ran only on data left unmasked by the periodic search, which
+  hid the dips that TLS had reported as one- or two-event peaks (42 peaks,
+  S/N up to 62) from single-event vetting. The filter was rerun on the
+  full residuals (`scripts/03b_refresh_singles.py`): 26 more dips were
+  vetted and all fail at least two tests (gap edges, absence from SAP flux,
+  or other stars dimming at the same time). No conclusion changed.
 
 ## Outcome counts
 
-148 signals on 25 targets (124 periodic TLS peaks with SDE > 9, 24 single dips with S/N >= 7).
+172 signals on 25 targets (124 periodic TLS peaks with SDE > 9, 48 single dips with S/N >= 7).
 
 | kind | outcome | signals |
 |---|---|---|
 | periodic | below candidate threshold | 75 |
 | periodic | false positive / not credible | 45 |
 | periodic | survives automated vetting with warnings | 4 |
-| single | false positive / not credible | 15 |
-| single | not vetted | 9 |
+| single | false positive / not credible | 40 |
+| single | not vetted | 8 |
 
-Tests that failed or warned, counted over all vetted signals (a signal can appear under several): depth_snr 38, systematics 38, coverage 14, shape 12, common_mode 9, centroid_moments 9, sectors 8, sap 8, triceratops 6, sector_noise 4, inverted_control 3, secondary 3, background 2, crossmatch 1, difference_image 1.
+Tests that failed or warned, counted over all vetted signals (a signal can appear under several): systematics 57, depth_snr 38, coverage 35, common_mode 24, sap 22, centroid_moments 16, sector_noise 14, shape 12, sectors 8, known_alias 8, triceratops 6, background 4, inverted_control 3, secondary 3, crossmatch 1, difference_image 1.
 
 ## Search summary per target
 
-| TIC | known | P_known (d) | sectors | span (d) | 10-min scatter (ppm) | TLS peaks SDE>9 | above threshold | single dips S/N>=7 | brightenings S/N>=7 |
+| TIC | known | P_known (d) | sectors | span (d) | search-cadence scatter (ppm) | TLS peaks SDE>9 | above threshold | single dips S/N>=7 | brightenings S/N>=7 |
 |---|---|---|---|---|---|---|---|---|---|
-| 141770198 | TOI-4555.01 | 522.6273 | 45 | 2721 | 190 | 5 | 1 | 0 | 4 |
+| 141770198 | TOI-4555.01 | 522.6273 | 45 | 2721 | 190 | 5 | 1 | 1 | 4 |
 | 350299588 | TOI-4348.01 | 602.2451 | 44 | 2721 | 213 | 4 | 1 | 0 | 0 |
 | 260708537 | TOI-486.01 | 1.7447 | 44 | 2721 | 352 | 6 | 5 | 0 | 0 |
-| 177308364 | TOI-2327.01 | 82.7790 | 44 | 2721 | 574 | 5 | 2 | 14 | 9 |
+| 177308364 | TOI-2327.01 | 82.7790 | 44 | 2721 | 574 | 5 | 2 | 18 | 8 |
 | 349095149 | TOI-1221.01 | 91.6823 | 44 | 2721 | 465 | 5 | 0 | 0 | 0 |
-| 232982558 | TOI-1439.01 | 27.6432 | 43 | 1979 | 449 | 5 | 0 | 0 | 0 |
-| 167719618 | TOI-4503.01 | 710.7305 | 43 | 2721 | 312 | 6 | 4 | 7 | 5 |
-| 300038935 | TOI-1228.01 | 29.0496 | 42 | 2721 | 289 | 6 | 0 | 0 | 2 |
-| 38571020 | TOI-721.01 | 12.2876 | 43 | 2721 | 503 | 4 | 1 | 0 | 1 |
-| 38846515 | TOI-106.01 | 2.8494 | 43 | 2719 | 536 | 5 | 2 | 0 | 2 |
+| 232982558 | TOI-1439.01 | 27.6432 | 43 | 1979 | 449 | 5 | 0 | 1 | 0 |
+| 167719618 | TOI-4503.01 | 710.7305 | 43 | 2721 | 312 | 6 | 4 | 9 | 5 |
+| 300038935 | TOI-1228.01 | 29.0496 | 42 | 2721 | 289 | 6 | 0 | 0 | 1 |
+| 38571020 | TOI-721.01 | 12.2876 | 43 | 2721 | 503 | 4 | 1 | 2 | 1 |
+| 38846515 | TOI-106.01 | 2.8494 | 43 | 2719 | 536 | 5 | 2 | 1 | 2 |
 | 294781547 | TOI-1218.01 | 13.7738 | 43 | 2721 | 561 | 6 | 2 | 0 | 2 |
-| 391904697 | TOI-705.01 | 47.0199 | 43 | 2721 | 1028 | 6 | 3 | 0 | 2 |
-| 299945285 | TOI-794.01 | 52.4099 | 43 | 2692 | 448 | 3 | 0 | 0 | 2 |
-| 177077336 | TOI-723.01 | 1.4179 | 43 | 2692 | 487 | 6 | 3 | 2 | 4 |
-| 198356533 | TOI-1437.01 | 18.8412 | 42 | 1979 | 245 | 3 | 2 | 0 | 1 |
-| 198206613 | TOI-1741.01 | 10.9409 | 42 | 1979 | 623 | 4 | 2 | 0 | 2 |
+| 391904697 | TOI-705.01 | 47.0199 | 43 | 2721 | 1028 | 6 | 3 | 2 | 2 |
+| 299945285 | TOI-794.01 | 52.4099 | 43 | 2692 | 448 | 3 | 0 | 1 | 2 |
+| 177077336 | TOI-723.01 | 1.4179 | 43 | 2692 | 487 | 6 | 3 | 7 | 3 |
+| 198356533 | TOI-1437.01 | 18.8412 | 42 | 1979 | 245 | 3 | 2 | 1 | 1 |
+| 198206613 | TOI-1741.01 | 10.9409 | 42 | 1979 | 623 | 4 | 2 | 1 | 2 |
 | 230017324 | TOI-1280.01 | 9.6927 | 42 | 1979 | 922 | 4 | 4 | 0 | 2 |
-| 229944666 | TOI-1464.01 | 11.3124 | 42 | 1979 | 781 | 5 | 4 | 0 | 2 |
-| 198360694 | TOI-2071.01 | 5.6740 | 42 | 1979 | 816 | 6 | 4 | 0 | 0 |
+| 229944666 | TOI-1464.01 | 11.3124 | 42 | 1979 | 781 | 5 | 4 | 0 | 1 |
+| 198360694 | TOI-2071.01 | 5.6740 | 42 | 1979 | 816 | 6 | 4 | 1 | 0 |
 | 287152495 | TOI-6253.01 | 9.2347 | 43 | 1979 | 1136 | 5 | 0 | 0 | 0 |
 | 220414682 | TOI-4558.01 | 6.5813 | 42 | 2721 | 248 | 4 | 0 | 0 | 1 |
-| 364393429 | TOI-1207.01 | 2.6282 | 42 | 2721 | 305 | 6 | 0 | 0 | 1 |
+| 364393429 | TOI-1207.01 | 2.6282 | 42 | 2721 | 305 | 6 | 0 | 1 | 1 |
 | 350584963 | TOI-787.01 | 2.1263 | 41 | 2721 | 396 | 6 | 6 | 0 | 0 |
-| 30037565 | TOI-1209.01 | 40.7189 | 42 | 2721 | 397 | 3 | 0 | 1 | 2 |
-| 260004324 | TOI-704.01 | 3.8143 | 42 | 2721 | 505 | 6 | 3 | 0 | 2 |
+| 30037565 | TOI-1209.01 | 40.7189 | 42 | 2721 | 397 | 3 | 0 | 2 | 1 |
+| 260004324 | TOI-704.01 | 3.8143 | 42 | 2721 | 505 | 6 | 3 | 0 | 1 |
 
 ## Periodic signals above threshold: vetting table
 
@@ -243,73 +253,51 @@ Tests that failed or warned, counted over all vetted signals (a signal can appea
 
 | TIC | event | sector | t_mid (BTJD) | dur (h) | depth (ppm) | S/N | periodic overlap | known alias | systematics | coverage | sap | background | centroid moments | common mode | sector noise | duration | difference image | outcome |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| 30037565 | [single_s098_t4038.33](results/30037565/single_s098_t4038.33/) | 98 | 4038.328 | 12.0 | - | - | pass | pass | **FAIL** | **FAIL** | - | pass | **FAIL** | pass | **FAIL** | pass | - | false positive / not credible |
+| 30037565 | [single_s098_t3995.50](results/30037565/single_s098_t3995.50/) | 98 | 3995.501 | 12.0 | 4300 | - | pass | pass | **FAIL** | **FAIL** | pass | pass | **FAIL** | warn | **FAIL** | pass | - | false positive / not credible |
+| 30037565 | [single_s098_t4035.34](results/30037565/single_s098_t4035.34/) | 98 | 4035.335 | 10.0 | - | - | pass | pass | **FAIL** | **FAIL** | - | pass | **FAIL** | pass | **FAIL** | pass | - | false positive / not credible |
+| 38571020 | [single_s013_t1682.02](results/38571020/single_s013_t1682.02/) | 13 | 1682.022 | 10.0 | - | - | pass | **FAIL** | **FAIL** | **FAIL** | - | **FAIL** | **FAIL** | **FAIL** | pass | pass | - | false positive / not credible |
+| 38571020 | [single_s066_t3122.78](results/38571020/single_s066_t3122.78/) | 66 | 3122.778 | 6.0 | 1075 | - | pass | pass | **FAIL** | **FAIL** | **FAIL** | pass | pass | pass | pass | pass | - | false positive / not credible |
+| 38846515 | [single_s065_t3083.13](results/38846515/single_s065_t3083.13/) | 65 | 3083.135 | 12.0 | 2898 | - | warn | **FAIL** | **FAIL** | **FAIL** | pass | pass | **FAIL** | **FAIL** | **FAIL** | pass | - | false positive / not credible |
+| 141770198 | [single_s066_t3111.96](results/141770198/single_s066_t3111.96/) | 66 | 3111.961 | 1.5 | - | - | pass | pass | **FAIL** | **FAIL** | - | pass | pass | **FAIL** | pass | pass | - | false positive / not credible |
 | 167719618 | [single_s001_t1348.95](results/167719618/single_s001_t1348.95/) | 1 | 1348.947 | 1.5 | 1040 | - | pass | pass | pass | **FAIL** | **FAIL** | pass | pass | **FAIL** | pass | pass | - | false positive / not credible |
 | 167719618 | [single_s004_t1421.54](results/167719618/single_s004_t1421.54/) | 4 | 1421.537 | 8.0 | - | - | pass | pass | **FAIL** | **FAIL** | - | pass | **FAIL** | **FAIL** | pass | pass | - | false positive / not credible |
 | 167719618 | [single_s010_t1571.54](results/167719618/single_s010_t1571.54/) | 10 | 1571.536 | 6.0 | 989 | - | pass | pass | **FAIL** | **FAIL** | **FAIL** | pass | pass | pass | pass | pass | - | false positive / not credible |
+| 167719618 | [single_s061_t2969.58](results/167719618/single_s061_t2969.58/) | 61 | 2969.577 | 3.0 | 945 | - | pass | pass | **FAIL** | **FAIL** | **FAIL** | pass | **FAIL** | warn | **FAIL** | pass | - | false positive / not credible |
 | 167719618 | [single_s066_t3111.95](results/167719618/single_s066_t3111.95/) | 66 | 3111.946 | 1.5 | - | - | pass | pass | **FAIL** | **FAIL** | - | pass | pass | **FAIL** | **FAIL** | pass | - | false positive / not credible |
+| 167719618 | [single_s087_t3683.38](results/167719618/single_s087_t3683.38/) | 87 | 3683.383 | 3.0 | 1058 | - | pass | pass | pass | **FAIL** | pass | pass | pass | warn | **FAIL** | pass | - | false positive / not credible |
+| 167719618 | [single_s088_t3703.81](results/167719618/single_s088_t3703.81/) | 88 | 3703.814 | 8.0 | 921 | - | pass | pass | **FAIL** | **FAIL** | pass | pass | pass | warn | **FAIL** | pass | - | false positive / not credible |
 | 167719618 | [single_s094_t3862.54](results/167719618/single_s094_t3862.54/) | 94 | 3862.544 | 1.0 | 1814 | - | pass | pass | **FAIL** | **FAIL** | pass | pass | pass | **FAIL** | pass | pass | - | false positive / not credible |
 | 167719618 | [single_s094_t3876.04](results/167719618/single_s094_t3876.04/) | 94 | 3876.044 | 1.5 | 985 | - | pass | pass | **FAIL** | **FAIL** | pass | **FAIL** | pass | **FAIL** | pass | pass | - | false positive / not credible |
+| 177077336 | [single_s063_t3034.03](results/177077336/single_s063_t3034.03/) | 63 | 3034.030 | 3.0 | 1981 | - | pass | **FAIL** | pass | **FAIL** | **FAIL** | pass | pass | **FAIL** | pass | pass | - | false positive / not credible |
 | 177077336 | [single_s068_t3175.01](results/177077336/single_s068_t3175.01/) | 68 | 3175.009 | 1.5 | 1580 | - | pass | pass | pass | **FAIL** | **FAIL** | pass | pass | pass | pass | pass | - | false positive / not credible |
+| 177077336 | [single_s087_t3683.81](results/177077336/single_s087_t3683.81/) | 87 | 3683.808 | 12.0 | 1235 | - | pass | **FAIL** | **FAIL** | **FAIL** | **FAIL** | pass | **FAIL** | **FAIL** | pass | pass | - | false positive / not credible |
+| 177077336 | [single_s090_t3768.15](results/177077336/single_s090_t3768.15/) | 90 | 3768.154 | 4.0 | 1973 | - | pass | pass | pass | **FAIL** | **FAIL** | pass | pass | **FAIL** | pass | pass | - | false positive / not credible |
 | 177077336 | [single_s094_t3876.04](results/177077336/single_s094_t3876.04/) | 94 | 3876.043 | 1.5 | 1192 | - | pass | pass | **FAIL** | **FAIL** | pass | pass | **FAIL** | **FAIL** | pass | pass | - | false positive / not credible |
+| 177077336 | [single_s098_t4009.78](results/177077336/single_s098_t4009.78/) | 98 | 4009.780 | 3.0 | 1796 | - | pass | pass | **FAIL** | **FAIL** | **FAIL** | pass | pass | **FAIL** | **FAIL** | pass | - | false positive / not credible |
+| 177077336 | [single_s098_t4024.21](results/177077336/single_s098_t4024.21/) | 98 | 4024.210 | 8.0 | 2168 | - | pass | **FAIL** | **FAIL** | **FAIL** | pass | pass | pass | **FAIL** | pass | pass | - | false positive / not credible |
+| 177308364 | [single_s009_t1562.70](results/177308364/single_s009_t1562.70/) | 9 | 1562.704 | 2.0 | 291 | - | pass | **FAIL** | **FAIL** | **FAIL** | **FAIL** | pass | pass | pass | pass | pass | - | false positive / not credible |
 | 177308364 | [single_s013_t1654.47](results/177308364/single_s013_t1654.47/) | 13 | 1654.467 | 1.0 | 3158 | - | pass | pass | **FAIL** | **FAIL** | **FAIL** | **FAIL** | **FAIL** | pass | pass | pass | - | false positive / not credible |
+| 177308364 | [single_s013_t1682.07](results/177308364/single_s013_t1682.07/) | 13 | 1682.072 | 4.0 | 2523 | - | pass | pass | **FAIL** | **FAIL** | **FAIL** | pass | pass | **FAIL** | **FAIL** | pass | - | false positive / not credible |
+| 177308364 | [single_s034_t2248.18](results/177308364/single_s034_t2248.18/) | 34 | 2248.183 | 8.0 | 4932 | - | pass | pass | **FAIL** | pass | **FAIL** | pass | **FAIL** | warn | pass | pass | - | false positive / not credible |
+| 177308364 | [single_s037_t2322.27](results/177308364/single_s037_t2322.27/) | 37 | 2322.267 | 6.0 | 3668 | - | pass | pass | **FAIL** | pass | **FAIL** | pass | pass | warn | **FAIL** | pass | - | false positive / not credible |
 | 177308364 | [single_s066_t3121.50](results/177308364/single_s066_t3121.50/) | 66 | 3121.503 | 3.0 | 2319 | - | pass | pass | pass | pass | **FAIL** | pass | pass | pass | pass | pass | - | false positive / not credible |
 | 177308364 | [single_s089_t3739.93](results/177308364/single_s089_t3739.93/) | 89 | 3739.935 | 1.5 | 2915 | - | pass | pass | **FAIL** | **FAIL** | pass | pass | **FAIL** | **FAIL** | pass | pass | - | false positive / not credible |
 | 177308364 | [single_s094_t3862.56](results/177308364/single_s094_t3862.56/) | 94 | 3862.557 | 1.5 | 4637 | - | pass | pass | **FAIL** | **FAIL** | **FAIL** | pass | **FAIL** | **FAIL** | **FAIL** | pass | - | false positive / not credible |
 | 177308364 | [single_s094_t3876.05](results/177308364/single_s094_t3876.05/) | 94 | 3876.045 | 1.0 | 6332 | - | pass | pass | **FAIL** | **FAIL** | **FAIL** | pass | pass | **FAIL** | **FAIL** | pass | - | false positive / not credible |
 | 177308364 | [single_s097_t3936.79](results/177308364/single_s097_t3936.79/) | 97 | 3936.787 | 2.0 | 2861 | - | pass | pass | **FAIL** | **FAIL** | **FAIL** | pass | pass | pass | pass | pass | - | false positive / not credible |
+| 198206613 | [single_s086_t3655.70](results/198206613/single_s086_t3655.70/) | 86 | 3655.699 | 12.0 | 1265 | - | pass | pass | **FAIL** | **FAIL** | pass | pass | pass | **FAIL** | pass | pass | - | false positive / not credible |
+| 198356533 | [single_s078_t3441.88](results/198356533/single_s078_t3441.88/) | 78 | 3441.882 | 10.0 | 474 | - | pass | pass | pass | pass | **FAIL** | pass | pass | warn | **FAIL** | pass | - | false positive / not credible |
+| 198360694 | [single_s056_t2835.37](results/198360694/single_s056_t2835.37/) | 56 | 2835.374 | 6.0 | 1316 | - | pass | **FAIL** | pass | **FAIL** | **FAIL** | **FAIL** | pass | pass | pass | pass | - | false positive / not credible |
+| 232982558 | [single_s057_t2867.17](results/232982558/single_s057_t2867.17/) | 57 | 2867.172 | 8.0 | 884 | - | pass | pass | **FAIL** | **FAIL** | pass | pass | pass | **FAIL** | pass | pass | - | false positive / not credible |
+| 299945285 | [single_s035_t2266.39](results/299945285/single_s035_t2266.39/) | 35 | 2266.391 | 1.5 | 1331 | - | pass | pass | **FAIL** | **FAIL** | **FAIL** | pass | **FAIL** | **FAIL** | pass | pass | - | false positive / not credible |
+| 364393429 | [single_s098_t4024.25](results/364393429/single_s098_t4024.25/) | 98 | 4024.251 | 4.0 | 725 | - | pass | pass | pass | **FAIL** | pass | pass | pass | **FAIL** | **FAIL** | pass | - | false positive / not credible |
+| 391904697 | [single_s028_t2081.04](results/391904697/single_s028_t2081.04/) | 28 | 2081.044 | 8.0 | 1520 | - | pass | **FAIL** | **FAIL** | pass | pass | pass | pass | **FAIL** | pass | pass | - | false positive / not credible |
+| 391904697 | [single_s098_t4024.22](results/391904697/single_s098_t4024.22/) | 98 | 4024.224 | 6.0 | 3373 | - | pass | pass | **FAIL** | **FAIL** | **FAIL** | pass | pass | **FAIL** | pass | pass | - | false positive / not credible |
 
 ## Signals listed but not vetted
 
 | TIC | signal | P (d) | depth (ppm) | SDE | S/N | transits | why |
 |---|---|---|---|---|---|---|---|
-| 198206613 | periodic_it1_short_P77.917d | 77.9170 | 255 | 10.2 | 6.9 | 11 | below candidate threshold: SDE>9 but S/N=6.9, 11 transits with data |
-| 198206613 | periodic_it2_long_P372.870d | 372.8700 | 705 | 19.6 | 9.6 | 1 | below candidate threshold: SDE>9 but S/N=9.6, 1 transits with data |
-| 260004324 | periodic_it1_long_P650.525d | 650.5246 | 1094 | 26.5 | 13.9 | 2 | below candidate threshold: SDE>9 but S/N=13.9, 2 transits with data |
-| 260004324 | periodic_it3_long_P334.014d | 334.0142 | 415 | 17.7 | 7.6 | 2 | below candidate threshold: SDE>9 but S/N=7.6, 2 transits with data |
-| 260004324 | periodic_it3_short_P81.661d | 81.6614 | 192 | 10.6 | 6.2 | 14 | below candidate threshold: SDE>9 but S/N=6.2, 14 transits with data |
-| 38846515 | periodic_it1_long_P231.102d | 231.1020 | 1558 | 15.7 | 13.6 | 1 | below candidate threshold: SDE>9 but S/N=13.6, 1 transits with data |
-| 38846515 | periodic_it3_long_P367.334d | 367.3339 | 448 | 12.2 | 8.0 | 2 | below candidate threshold: SDE>9 but S/N=8.0, 2 transits with data |
-| 38846515 | periodic_it3_short_P1.425d | 1.4247 | 47 | 10.6 | 4.0 | 315 | below candidate threshold: SDE>9 but S/N=4.0, 315 transits with data |
-| 167719618 | periodic_it1_long_P797.578d | 797.5776 | 889 | 23.1 | 12.9 | 2 | below candidate threshold: SDE>9 but S/N=12.9, 2 transits with data |
-| 167719618 | periodic_it3_long_P532.668d | 532.6678 | 701 | 21.1 | 18.4 | 2 | below candidate threshold: SDE>9 but S/N=18.4, 2 transits with data |
-| 167719618 | single_s061_t2969.58 | - | 818 | - | 7.3 | 1 | not vetted: more than 6 dips on this target |
-| 177077336 | periodic_it1_long_P500.582d | 500.5820 | 2014 | 34.8 | 26.7 | 2 | below candidate threshold: SDE>9 but S/N=26.7, 2 transits with data |
-| 177077336 | periodic_it2_long_P487.793d | 487.7932 | 1643 | 25.5 | 14.4 | 1 | below candidate threshold: SDE>9 but S/N=14.4, 1 transits with data |
-| 177077336 | periodic_it3_long_P340.572d | 340.5721 | 1343 | 25.4 | 14.7 | 1 | below candidate threshold: SDE>9 but S/N=14.7, 1 transits with data |
-| 177308364 | periodic_it1_long_P584.090d | 584.0905 | 3882 | 25.5 | 50.3 | 2 | below candidate threshold: SDE>9 but S/N=50.3, 2 transits with data |
-| 177308364 | periodic_it2_long_P151.930d | 151.9304 | 2165 | 23.6 | 29.0 | 2 | below candidate threshold: SDE>9 but S/N=29.0, 2 transits with data |
-| 177308364 | periodic_it3_long_P482.962d | 482.9616 | 3036 | 19.8 | 42.1 | 2 | below candidate threshold: SDE>9 but S/N=42.1, 2 transits with data |
-| 177308364 | single_s013_t1668.89 | - | 2678 | - | 7.6 | 1 | not vetted: more than 6 dips on this target |
-| 177308364 | single_s094_t3874.67 | - | 2314 | - | 7.5 | 1 | not vetted: more than 6 dips on this target |
-| 177308364 | single_s036_t2286.74 | - | 4658 | - | 7.4 | 1 | not vetted: more than 6 dips on this target |
-| 177308364 | single_s061_t2982.11 | - | 2057 | - | 7.4 | 1 | not vetted: more than 6 dips on this target |
-| 177308364 | single_s030_t2136.68 | - | 2621 | - | 7.3 | 1 | not vetted: more than 6 dips on this target |
-| 177308364 | single_s067_t3147.47 | - | 3696 | - | 7.3 | 1 | not vetted: more than 6 dips on this target |
-| 177308364 | single_s036_t2285.61 | - | 4128 | - | 7.2 | 1 | not vetted: more than 6 dips on this target |
-| 177308364 | single_s098_t4009.75 | - | 2142 | - | 7.2 | 1 | not vetted: more than 6 dips on this target |
-| 198360694 | periodic_it1_long_P364.817d | 364.8171 | 1031 | 18.0 | 9.6 | 1 | below candidate threshold: SDE>9 but S/N=9.6, 1 transits with data |
-| 198360694 | periodic_it3_short_P80.381d | 80.3809 | 260 | 10.4 | 7.0 | 8 | below candidate threshold: SDE>9 but S/N=7.0, 8 transits with data |
-| 229944666 | periodic_it2_long_P264.717d | 264.7167 | 718 | 12.6 | 9.0 | 2 | below candidate threshold: SDE>9 but S/N=9.0, 2 transits with data |
-| 232982558 | periodic_it1_long_P551.773d | 551.7733 | 685 | 18.9 | 11.7 | 2 | below candidate threshold: SDE>9 but S/N=11.7, 2 transits with data |
-| 232982558 | periodic_it2_long_P317.445d | 317.4451 | 546 | 12.5 | 7.2 | 2 | below candidate threshold: SDE>9 but S/N=7.2, 2 transits with data |
-| 232982558 | periodic_it2_short_P100.753d | 100.7527 | 235 | 10.4 | 6.6 | 5 | below candidate threshold: SDE>9 but S/N=6.6, 5 transits with data |
-| 232982558 | periodic_it3_long_P130.298d | 130.2984 | 153 | 11.4 | 6.4 | 7 | below candidate threshold: SDE>9 but S/N=6.4, 7 transits with data |
-| 232982558 | periodic_it3_short_P48.890d | 48.8898 | 186 | 9.7 | 5.7 | 15 | below candidate threshold: SDE>9 but S/N=5.7, 15 transits with data |
-| 260708537 | periodic_it2_short_P104.625d | 104.6246 | 225 | 10.7 | 7.0 | 10 | below candidate threshold: SDE>9 but S/N=7.0, 10 transits with data |
-| 294781547 | periodic_it2_long_P278.450d | 278.4499 | 478 | 16.5 | 7.3 | 2 | below candidate threshold: SDE>9 but S/N=7.3, 2 transits with data |
-| 294781547 | periodic_it2_short_P103.180d | 103.1803 | 382 | 9.9 | 6.3 | 9 | below candidate threshold: SDE>9 but S/N=6.3, 9 transits with data |
-| 294781547 | periodic_it3_long_P314.386d | 314.3859 | 351 | 11.5 | 6.7 | 3 | below candidate threshold: SDE>9 but S/N=6.7, 3 transits with data |
-| 294781547 | periodic_it3_short_P99.820d | 99.8201 | 228 | 11.3 | 5.7 | 5 | below candidate threshold: SDE>9 but S/N=5.7, 5 transits with data |
-| 300038935 | periodic_it1_long_P245.415d | 245.4151 | 251 | 17.2 | 7.0 | 2 | below candidate threshold: SDE>9 but S/N=7.0, 2 transits with data |
-| 300038935 | periodic_it1_short_P102.640d | 102.6396 | 160 | 10.5 | 5.8 | 6 | below candidate threshold: SDE>9 but S/N=5.8, 6 transits with data |
-| 300038935 | periodic_it2_long_P551.473d | 551.4731 | 322 | 12.7 | 5.4 | 2 | below candidate threshold: SDE>9 but S/N=5.4, 2 transits with data |
-| 300038935 | periodic_it2_short_P72.864d | 72.8637 | 127 | 9.1 | 5.8 | 12 | below candidate threshold: SDE>9 but S/N=5.8, 12 transits with data |
-| 300038935 | periodic_it3_long_P152.046d | 152.0455 | 176 | 11.1 | 3.4 | 2 | below candidate threshold: SDE>9 but S/N=3.4, 2 transits with data |
-| 300038935 | periodic_it3_short_P92.223d | 92.2233 | 152 | 9.2 | 5.2 | 9 | below candidate threshold: SDE>9 but S/N=5.2, 9 transits with data |
-| 391904697 | periodic_it1_long_P435.536d | 435.5361 | 3031 | 31.8 | 6.9 | 1 | below candidate threshold: SDE>9 but S/N=6.9, 1 transits with data |
-| 391904697 | periodic_it2_long_P815.101d | 815.1008 | 1250 | 20.1 | 7.8 | 2 | below candidate threshold: SDE>9 but S/N=7.8, 2 transits with data |
-| 391904697 | periodic_it3_long_P738.882d | 738.8822 | 1783 | 16.0 | 8.7 | 2 | below candidate threshold: SDE>9 but S/N=8.7, 2 transits with data |
 | 141770198 | periodic_it1_short_P50.781d | 50.7806 | 42 | 9.7 | 6.5 | 19 | below candidate threshold: SDE>9 but S/N=6.5, 19 transits with data |
 | 141770198 | periodic_it2_long_P924.856d | 924.8560 | 319 | 14.5 | 7.7 | 1 | below candidate threshold: SDE>9 but S/N=7.7, 1 transits with data |
 | 141770198 | periodic_it3_long_P410.430d | 410.4296 | 131 | 13.9 | 7.2 | 2 | below candidate threshold: SDE>9 but S/N=7.2, 2 transits with data |
@@ -317,18 +305,61 @@ Tests that failed or warned, counted over all vetted signals (a signal can appea
 | 350299588 | periodic_it1_short_P60.233d | 60.2333 | 67 | 9.9 | 6.7 | 16 | below candidate threshold: SDE>9 but S/N=6.7, 16 transits with data |
 | 350299588 | periodic_it2_long_P296.053d | 296.0535 | 203 | 12.6 | 5.7 | 1 | below candidate threshold: SDE>9 but S/N=5.7, 1 transits with data |
 | 350299588 | periodic_it3_long_P236.888d | 236.8875 | 104 | 11.9 | 6.5 | 5 | below candidate threshold: SDE>9 but S/N=6.5, 5 transits with data |
+| 260708537 | periodic_it2_short_P104.625d | 104.6246 | 225 | 10.7 | 7.0 | 10 | below candidate threshold: SDE>9 but S/N=7.0, 10 transits with data |
+| 177308364 | periodic_it1_long_P584.090d | 584.0905 | 3882 | 25.5 | 50.3 | 2 | below candidate threshold: SDE>9 but S/N=50.3, 2 transits with data |
+| 177308364 | periodic_it2_long_P151.930d | 151.9304 | 2165 | 23.6 | 29.0 | 2 | below candidate threshold: SDE>9 but S/N=29.0, 2 transits with data |
+| 177308364 | periodic_it3_long_P482.962d | 482.9616 | 3036 | 19.8 | 42.1 | 2 | below candidate threshold: SDE>9 but S/N=42.1, 2 transits with data |
+| 177308364 | single_s094_t3874.67 | - | 2314 | - | 7.5 | 1 | not vetted: more than 10 dips on this target |
+| 177308364 | single_s036_t2286.74 | - | 4658 | - | 7.4 | 1 | not vetted: more than 10 dips on this target |
+| 177308364 | single_s061_t2982.11 | - | 2057 | - | 7.4 | 1 | not vetted: more than 10 dips on this target |
+| 177308364 | single_s013_t1668.89 | - | 2678 | - | 7.4 | 1 | not vetted: more than 10 dips on this target |
+| 177308364 | single_s030_t2136.68 | - | 2621 | - | 7.3 | 1 | not vetted: more than 10 dips on this target |
+| 177308364 | single_s067_t3147.47 | - | 3696 | - | 7.3 | 1 | not vetted: more than 10 dips on this target |
+| 177308364 | single_s036_t2285.61 | - | 4128 | - | 7.2 | 1 | not vetted: more than 10 dips on this target |
+| 177308364 | single_s098_t4009.75 | - | 2142 | - | 7.2 | 1 | not vetted: more than 10 dips on this target |
 | 349095149 | periodic_it1_long_P635.742d | 635.7425 | 387 | 15.9 | 7.2 | 2 | below candidate threshold: SDE>9 but S/N=7.2, 2 transits with data |
 | 349095149 | periodic_it2_long_P893.545d | 893.5448 | 678 | 13.6 | 4.5 | 2 | below candidate threshold: SDE>9 but S/N=4.5, 2 transits with data |
 | 349095149 | periodic_it2_short_P94.972d | 94.9716 | 169 | 10.0 | 6.1 | 8 | below candidate threshold: SDE>9 but S/N=6.1, 8 transits with data |
 | 349095149 | periodic_it3_long_P528.573d | 528.5725 | 571 | 11.2 | 6.3 | 2 | below candidate threshold: SDE>9 but S/N=6.3, 2 transits with data |
 | 349095149 | periodic_it3_short_P67.221d | 67.2206 | 151 | 9.3 | 5.2 | 18 | below candidate threshold: SDE>9 but S/N=5.2, 18 transits with data |
+| 232982558 | periodic_it1_long_P551.773d | 551.7733 | 685 | 18.9 | 11.7 | 2 | below candidate threshold: SDE>9 but S/N=11.7, 2 transits with data |
+| 232982558 | periodic_it2_long_P317.445d | 317.4451 | 546 | 12.5 | 7.2 | 2 | below candidate threshold: SDE>9 but S/N=7.2, 2 transits with data |
+| 232982558 | periodic_it2_short_P100.753d | 100.7527 | 235 | 10.4 | 6.6 | 5 | below candidate threshold: SDE>9 but S/N=6.6, 5 transits with data |
+| 232982558 | periodic_it3_long_P130.298d | 130.2984 | 153 | 11.4 | 6.4 | 7 | below candidate threshold: SDE>9 but S/N=6.4, 7 transits with data |
+| 232982558 | periodic_it3_short_P48.890d | 48.8898 | 186 | 9.7 | 5.7 | 15 | below candidate threshold: SDE>9 but S/N=5.7, 15 transits with data |
+| 167719618 | periodic_it1_long_P797.578d | 797.5776 | 889 | 23.1 | 12.9 | 2 | below candidate threshold: SDE>9 but S/N=12.9, 2 transits with data |
+| 167719618 | periodic_it3_long_P532.668d | 532.6678 | 701 | 21.1 | 18.4 | 2 | below candidate threshold: SDE>9 but S/N=18.4, 2 transits with data |
+| 300038935 | periodic_it1_long_P245.415d | 245.4151 | 251 | 17.2 | 7.0 | 2 | below candidate threshold: SDE>9 but S/N=7.0, 2 transits with data |
+| 300038935 | periodic_it1_short_P102.640d | 102.6396 | 160 | 10.5 | 5.8 | 6 | below candidate threshold: SDE>9 but S/N=5.8, 6 transits with data |
+| 300038935 | periodic_it2_long_P551.473d | 551.4731 | 322 | 12.7 | 5.4 | 2 | below candidate threshold: SDE>9 but S/N=5.4, 2 transits with data |
+| 300038935 | periodic_it2_short_P72.864d | 72.8637 | 127 | 9.1 | 5.8 | 12 | below candidate threshold: SDE>9 but S/N=5.8, 12 transits with data |
+| 300038935 | periodic_it3_long_P152.046d | 152.0455 | 176 | 11.1 | 3.4 | 2 | below candidate threshold: SDE>9 but S/N=3.4, 2 transits with data |
+| 300038935 | periodic_it3_short_P92.223d | 92.2233 | 152 | 9.2 | 5.2 | 9 | below candidate threshold: SDE>9 but S/N=5.2, 9 transits with data |
 | 38571020 | periodic_it2_long_P417.253d | 417.2530 | 686 | 19.7 | 10.0 | 2 | below candidate threshold: SDE>9 but S/N=10.0, 2 transits with data |
 | 38571020 | periodic_it3_long_P227.111d | 227.1113 | 591 | 20.8 | 6.7 | 2 | below candidate threshold: SDE>9 but S/N=6.7, 2 transits with data |
 | 38571020 | periodic_it3_short_P94.503d | 94.5034 | 208 | 9.3 | 6.7 | 7 | below candidate threshold: SDE>9 but S/N=6.7, 7 transits with data |
+| 38846515 | periodic_it1_long_P231.102d | 231.1020 | 1558 | 15.7 | 13.6 | 1 | below candidate threshold: SDE>9 but S/N=13.6, 1 transits with data |
+| 38846515 | periodic_it3_long_P367.334d | 367.3339 | 448 | 12.2 | 8.0 | 2 | below candidate threshold: SDE>9 but S/N=8.0, 2 transits with data |
+| 38846515 | periodic_it3_short_P1.425d | 1.4247 | 47 | 10.6 | 4.0 | 315 | below candidate threshold: SDE>9 but S/N=4.0, 315 transits with data |
+| 294781547 | periodic_it2_long_P278.450d | 278.4499 | 478 | 16.5 | 7.3 | 2 | below candidate threshold: SDE>9 but S/N=7.3, 2 transits with data |
+| 294781547 | periodic_it2_short_P103.180d | 103.1803 | 382 | 9.9 | 6.3 | 9 | below candidate threshold: SDE>9 but S/N=6.3, 9 transits with data |
+| 294781547 | periodic_it3_long_P314.386d | 314.3859 | 351 | 11.5 | 6.7 | 3 | below candidate threshold: SDE>9 but S/N=6.7, 3 transits with data |
+| 294781547 | periodic_it3_short_P99.820d | 99.8201 | 228 | 11.3 | 5.7 | 5 | below candidate threshold: SDE>9 but S/N=5.7, 5 transits with data |
+| 391904697 | periodic_it1_long_P435.536d | 435.5361 | 3031 | 31.8 | 6.9 | 1 | below candidate threshold: SDE>9 but S/N=6.9, 1 transits with data |
+| 391904697 | periodic_it2_long_P815.101d | 815.1008 | 1250 | 20.1 | 7.8 | 2 | below candidate threshold: SDE>9 but S/N=7.8, 2 transits with data |
+| 391904697 | periodic_it3_long_P738.882d | 738.8822 | 1783 | 16.0 | 8.7 | 2 | below candidate threshold: SDE>9 but S/N=8.7, 2 transits with data |
 | 299945285 | periodic_it1_long_P167.072d | 167.0720 | 314 | 11.5 | 6.6 | 4 | below candidate threshold: SDE>9 but S/N=6.6, 4 transits with data |
 | 299945285 | periodic_it2_long_P412.223d | 412.2229 | 277 | 11.3 | 6.7 | 3 | below candidate threshold: SDE>9 but S/N=6.7, 3 transits with data |
 | 299945285 | periodic_it3_long_P857.995d | 857.9945 | 611 | 9.6 | 5.4 | 2 | below candidate threshold: SDE>9 but S/N=5.4, 2 transits with data |
+| 177077336 | periodic_it1_long_P500.582d | 500.5820 | 2014 | 34.8 | 26.7 | 2 | below candidate threshold: SDE>9 but S/N=26.7, 2 transits with data |
+| 177077336 | periodic_it2_long_P487.793d | 487.7932 | 1643 | 25.5 | 14.4 | 1 | below candidate threshold: SDE>9 but S/N=14.4, 1 transits with data |
+| 177077336 | periodic_it3_long_P340.572d | 340.5721 | 1343 | 25.4 | 14.7 | 1 | below candidate threshold: SDE>9 but S/N=14.7, 1 transits with data |
 | 198356533 | periodic_it1_long_P186.578d | 186.5776 | 254 | 19.8 | 8.5 | 2 | below candidate threshold: SDE>9 but S/N=8.5, 2 transits with data |
+| 198206613 | periodic_it1_short_P77.917d | 77.9170 | 255 | 10.2 | 6.9 | 11 | below candidate threshold: SDE>9 but S/N=6.9, 11 transits with data |
+| 198206613 | periodic_it2_long_P372.870d | 372.8700 | 705 | 19.6 | 9.6 | 1 | below candidate threshold: SDE>9 but S/N=9.6, 1 transits with data |
+| 229944666 | periodic_it2_long_P264.717d | 264.7167 | 718 | 12.6 | 9.0 | 2 | below candidate threshold: SDE>9 but S/N=9.0, 2 transits with data |
+| 198360694 | periodic_it1_long_P364.817d | 364.8171 | 1031 | 18.0 | 9.6 | 1 | below candidate threshold: SDE>9 but S/N=9.6, 1 transits with data |
+| 198360694 | periodic_it3_short_P80.381d | 80.3809 | 260 | 10.4 | 7.0 | 8 | below candidate threshold: SDE>9 but S/N=7.0, 8 transits with data |
 | 287152495 | periodic_it1_long_P977.207d | 977.2067 | 1725 | 10.5 | 5.3 | 2 | below candidate threshold: SDE>9 but S/N=5.3, 2 transits with data |
 | 287152495 | periodic_it1_short_P32.758d | 32.7581 | 418 | 9.7 | 6.2 | 26 | below candidate threshold: SDE>9 but S/N=6.2, 26 transits with data |
 | 287152495 | periodic_it2_long_P126.356d | 126.3561 | 535 | 9.8 | 5.8 | 8 | below candidate threshold: SDE>9 but S/N=5.8, 8 transits with data |
@@ -347,29 +378,53 @@ Tests that failed or warned, counted over all vetted signals (a signal can appea
 | 30037565 | periodic_it1_long_P870.243d | 870.2429 | 4862 | 18.1 | 61.7 | 1 | below candidate threshold: SDE>9 but S/N=61.7, 1 transits with data |
 | 30037565 | periodic_it2_long_P939.211d | 939.2106 | 2709 | 17.0 | 35.7 | 1 | below candidate threshold: SDE>9 but S/N=35.7, 1 transits with data |
 | 30037565 | periodic_it3_long_P883.721d | 883.7214 | 2333 | 16.7 | 29.9 | 1 | below candidate threshold: SDE>9 but S/N=29.9, 1 transits with data |
+| 260004324 | periodic_it1_long_P650.525d | 650.5246 | 1094 | 26.5 | 13.9 | 2 | below candidate threshold: SDE>9 but S/N=13.9, 2 transits with data |
+| 260004324 | periodic_it3_long_P334.014d | 334.0142 | 415 | 17.7 | 7.6 | 2 | below candidate threshold: SDE>9 but S/N=7.6, 2 transits with data |
+| 260004324 | periodic_it3_short_P81.661d | 81.6614 | 192 | 10.6 | 6.2 | 14 | below candidate threshold: SDE>9 but S/N=6.2, 14 transits with data |
 
 ## Signal by signal
 
-### TIC 30037565 - single_s098_t4038.33
+### TIC 30037565 - single_s098_t3995.50
 
-Single dip at 4038.328 BTJD (sector 98), duration 12.0 h, depth - ppm, S/N -; host of TOI-1209.01.
+Single dip at 3995.501 BTJD (sector 98), duration 12.0 h, depth 4300 ppm, S/N -; host of TOI-1209.01.
 
 **Verdict:** Automatic outcome: false positive / not credible.
 
-- `periodic_overlap`: pass - not part of a detected periodic signal
+- `periodic_overlap`: pass - not part of a multi-event periodic signal; the periodic search reported this dip as part of a 1-event peak at P=870.24 d
 - `known_alias`: pass - not at a half-period epoch of the known planet
-- `systematics`: **FAIL** - event has too little data on its flanks to measure a depth
-- `coverage`: **FAIL** - data coverage in/left/right = 0.71/0.00/0.50 (event not fully bracketed by data)
-- `sap`: - - SAP flux unusable around the event
-- `background`: pass - background changes by +1311.8 e-/s during the event (+2.9 sigma)
-- `centroid_moments`: **FAIL** - centroid shift col +14.22 mpx (+3.2 sigma), row -31.25 mpx (-6.0 sigma)
-- `common_mode`: pass - 0/14 other targets show a >3 sigma dip at the same time (max 2.0 sigma; 0 with any >3 sigma excursion)
-- `sector_noise`: **FAIL** - same sector has 2 brightening(s) of comparable significance and 0 other dip(s) with S/N >= 6
+- `systematics`: **FAIL** - event lies next to a momentum dump or gap edge
+- `coverage`: **FAIL** - data coverage in/left/right = 0.71/1.00/0.88 (event not fully bracketed by data)
+- `sap`: pass - SAP depth 7236 ppm vs PDCSAP 4300 ppm
+- `background`: pass - background changes by -559.4 e-/s during the event (-1.2 sigma)
+- `centroid_moments`: **FAIL** - centroid shift col -12.09 mpx (-4.7 sigma), row -15.04 mpx (-3.5 sigma)
+- `common_mode`: warn - 0/10 other targets show a >3 sigma dip at the same time (max 2.8 sigma; 3 with any >3 sigma excursion)
+- `sector_noise`: **FAIL** - same sector has 0 brightening(s) of comparable significance and 3 other dip(s) with S/N >= 6
 - `duration`: pass - a central transit of this duration on a circular orbit implies P ~ 82 d (longer if grazing)
 - `difference_image`: - - not run: systematics, coverage, centroid_moments, sector_noise
 - `triceratops`: - - not applicable: no period for a single event
 
-Plots and parameters: `results/30037565/single_s098_t4038.33/`
+Plots and parameters: `results/30037565/single_s098_t3995.50/`
+
+### TIC 30037565 - single_s098_t4035.34
+
+Single dip at 4035.335 BTJD (sector 98), duration 10.0 h, depth - ppm, S/N -; host of TOI-1209.01.
+
+**Verdict:** Automatic outcome: false positive / not credible.
+
+- `periodic_overlap`: pass - not part of a multi-event periodic signal; the periodic search reported this dip as part of a 1-event peak at P=939.21 d
+- `known_alias`: pass - not at a half-period epoch of the known planet
+- `systematics`: **FAIL** - event has too little data on its flanks to measure a depth
+- `coverage`: **FAIL** - data coverage in/left/right = 0.70/0.00/0.83 (event not fully bracketed by data)
+- `sap`: - - SAP flux unusable around the event
+- `background`: pass - background changes by -92.7 e-/s during the event (-1.4 sigma)
+- `centroid_moments`: **FAIL** - centroid shift col -4.13 mpx (-9.4 sigma), row +0.59 mpx (+2.1 sigma)
+- `common_mode`: pass - 0/1 other targets show a >3 sigma dip at the same time (max -0.8 sigma; 0 with any >3 sigma excursion)
+- `sector_noise`: **FAIL** - same sector has 1 brightening(s) of comparable significance and 3 other dip(s) with S/N >= 6
+- `duration`: pass - a central transit of this duration on a circular orbit implies P ~ 48 d (longer if grazing)
+- `difference_image`: - - not run: systematics, coverage, centroid_moments, sector_noise
+- `triceratops`: - - not applicable: no period for a single event
+
+Plots and parameters: `results/30037565/single_s098_t4035.34/`
 
 ### TIC 38571020 - periodic_it1_long_P463.266d
 
@@ -391,6 +446,48 @@ P = 463.33467 d, T0 = 1685.8480 BTJD, duration 15.3 h, depth 689 +- 313 ppm, 3 t
 - `triceratops`: - - not run: failed depth_snr, shape, sectors, systematics
 
 Plots and parameters: `results/38571020/periodic_it1_long_P463.266d/`
+
+### TIC 38571020 - single_s013_t1682.02
+
+Single dip at 1682.022 BTJD (sector 13), duration 10.0 h, depth - ppm, S/N -; host of TOI-721.01.
+
+**Verdict:** Automatic outcome: false positive / not credible.
+
+- `periodic_overlap`: pass - not part of a multi-event periodic signal; the periodic search reported this dip as part of a 2-event peak at P=417.25 d
+- `known_alias`: **FAIL** - event falls 7.4 h from a half-period epoch of the known planet (P=12.2876 d): the catalogued period is probably twice the true one, or this is its secondary eclipse
+- `systematics`: **FAIL** - event has too little data on its flanks to measure a depth
+- `coverage`: **FAIL** - data coverage in/left/right = 0.70/1.00/0.00 (event not fully bracketed by data)
+- `sap`: - - SAP flux unusable around the event
+- `background`: **FAIL** - background changes by +12.2 e-/s during the event (+6.0 sigma)
+- `centroid_moments`: **FAIL** - centroid shift col -6.62 mpx (-6.8 sigma), row +1.23 mpx (+4.5 sigma)
+- `common_mode`: **FAIL** - 4/15 other targets show a >3 sigma dip at the same time (max 13.0 sigma; 5 with any >3 sigma excursion)
+- `sector_noise`: pass - same sector has 0 brightening(s) of comparable significance and 0 other dip(s) with S/N >= 6
+- `duration`: pass - a central transit of this duration on a circular orbit implies P ~ 85 d (longer if grazing)
+- `difference_image`: - - not run: known_alias, systematics, coverage, background, centroid_moments, common_mode
+- `triceratops`: - - not applicable: no period for a single event
+
+Plots and parameters: `results/38571020/single_s013_t1682.02/`
+
+### TIC 38571020 - single_s066_t3122.78
+
+Single dip at 3122.778 BTJD (sector 66), duration 6.0 h, depth 1075 ppm, S/N -; host of TOI-721.01.
+
+**Verdict:** Automatic outcome: false positive / not credible.
+
+- `periodic_overlap`: pass - not part of a multi-event periodic signal; the periodic search reported this dip as part of a 2-event peak at P=227.11 d
+- `known_alias`: pass - not at a half-period epoch of the known planet
+- `systematics`: **FAIL** - event lies next to a momentum dump or gap edge
+- `coverage`: **FAIL** - data coverage in/left/right = 0.72/1.00/0.00 (event not fully bracketed by data)
+- `sap`: **FAIL** - SAP depth 142 ppm vs PDCSAP 1075 ppm (dip absent before PDC: likely a PDC artefact)
+- `background`: pass - background changes by +423.1 e-/s during the event (+2.8 sigma)
+- `centroid_moments`: pass - centroid shift col -0.08 mpx (-0.5 sigma), row +0.04 mpx (+0.3 sigma)
+- `common_mode`: pass - 0/1 other targets show a >3 sigma dip at the same time (max -0.9 sigma; 0 with any >3 sigma excursion)
+- `sector_noise`: pass - same sector has 0 brightening(s) of comparable significance and 0 other dip(s) with S/N >= 6
+- `duration`: pass - a central transit of this duration on a circular orbit implies P ~ 18 d (longer if grazing)
+- `difference_image`: - - not run: systematics, coverage, sap
+- `triceratops`: - - not applicable: no period for a single event
+
+Plots and parameters: `results/38571020/single_s066_t3122.78/`
 
 ### TIC 38846515 - periodic_it2_short_P69.889d
 
@@ -434,6 +531,27 @@ P = 188.98979 d, T0 = 1504.7587 BTJD, duration 6.0 h, depth 567 +- 93 ppm, 4 tra
 
 Plots and parameters: `results/38846515/periodic_it2_long_P188.971d/`
 
+### TIC 38846515 - single_s065_t3083.13
+
+Single dip at 3083.135 BTJD (sector 65), duration 12.0 h, depth 2898 ppm, S/N -; host of TOI-106.01.
+
+**Verdict:** Automatic outcome: false positive / not credible.
+
+- `periodic_overlap`: warn - event coincides with a transit of periodic signal(s) P=1.425 d; the periodic search reported this dip as part of a 1-event peak at P=231.10 d
+- `known_alias`: **FAIL** - event falls 6.2 h from a half-period epoch of the known planet (P=2.8494 d): the catalogued period is probably twice the true one, or this is its secondary eclipse
+- `systematics`: **FAIL** - event lies next to a momentum dump or gap edge
+- `coverage`: **FAIL** - data coverage in/left/right = 0.78/1.00/0.29 (event not fully bracketed by data)
+- `sap`: pass - SAP depth 1680 ppm vs PDCSAP 2898 ppm
+- `background`: pass - background changes by -1108.7 e-/s during the event (-2.5 sigma)
+- `centroid_moments`: **FAIL** - centroid shift col +1.68 mpx (+2.8 sigma), row +3.36 mpx (+4.6 sigma)
+- `common_mode`: **FAIL** - 2/15 other targets show a >3 sigma dip at the same time (max 4.4 sigma; 2 with any >3 sigma excursion)
+- `sector_noise`: **FAIL** - same sector has 1 brightening(s) of comparable significance and 0 other dip(s) with S/N >= 6
+- `duration`: pass - a central transit of this duration on a circular orbit implies P ~ 74 d (longer if grazing)
+- `difference_image`: - - not run: known_alias, systematics, coverage, centroid_moments, common_mode, sector_noise
+- `triceratops`: - - not applicable: no period for a single event
+
+Plots and parameters: `results/38846515/single_s065_t3083.13/`
+
 ### TIC 141770198 - periodic_it1_long_P247.000d
 
 P = 247.00049 d, T0 = 1421.5431 BTJD, duration 8.3 h, depth 149 +- 27 ppm, 3 transits, SDE 19.3, TLS S/N 8.6; host of TOI-4555.01.
@@ -456,6 +574,27 @@ SPOC's own multi-sector searches (3 runs, 3 threshold-crossing events) did not f
 - `triceratops`: warn - FPP=0.11+-0.043, NFPP=0.00264 -> inconclusive [TRILEGAL unreachable: background-star scenarios (DTP/DEB/BTP/BEB) NOT included, so FPP is a lower bound]
 
 Plots and parameters: `results/141770198/periodic_it1_long_P247.000d/`
+
+### TIC 141770198 - single_s066_t3111.96
+
+Single dip at 3111.961 BTJD (sector 66), duration 1.5 h, depth - ppm, S/N -; host of TOI-4555.01.
+
+**Verdict:** Automatic outcome: false positive / not credible.
+
+- `periodic_overlap`: pass - not part of a multi-event periodic signal; the periodic search reported this dip as part of a 1-event peak at P=924.86 d
+- `known_alias`: pass - not at a half-period epoch of the known planet
+- `systematics`: **FAIL** - event has too little data on its flanks to measure a depth
+- `coverage`: **FAIL** - data coverage in/left/right = 0.78/0.33/0.00 (event not fully bracketed by data)
+- `sap`: - - SAP flux unusable around the event
+- `background`: pass - background changes by -108.6 e-/s during the event (-1.8 sigma)
+- `centroid_moments`: pass - centroid shift col +0.03 mpx (+0.1 sigma), row +2.12 mpx (+2.5 sigma)
+- `common_mode`: **FAIL** - 1/7 other targets show a >3 sigma dip at the same time (max 7.4 sigma; 2 with any >3 sigma excursion)
+- `sector_noise`: pass - same sector has 0 brightening(s) of comparable significance and 0 other dip(s) with S/N >= 6
+- `duration`: pass - a central transit of this duration on a circular orbit implies P ~ 0 d (longer if grazing)
+- `difference_image`: - - not run: systematics, coverage, common_mode
+- `triceratops`: - - not applicable: no period for a single event
+
+Plots and parameters: `results/141770198/single_s066_t3111.96/`
 
 ### TIC 167719618 - periodic_it3_short_P92.264d
 
@@ -604,6 +743,27 @@ Single dip at 1571.536 BTJD (sector 10), duration 6.0 h, depth 989 ppm, S/N -; h
 
 Plots and parameters: `results/167719618/single_s010_t1571.54/`
 
+### TIC 167719618 - single_s061_t2969.58
+
+Single dip at 2969.577 BTJD (sector 61), duration 3.0 h, depth 945 ppm, S/N -; host of TOI-4503.01.
+
+**Verdict:** Automatic outcome: false positive / not credible.
+
+- `periodic_overlap`: pass - not part of a multi-event periodic signal
+- `known_alias`: pass - not at a half-period epoch of the known planet
+- `systematics`: **FAIL** - event lies next to a momentum dump or gap edge
+- `coverage`: **FAIL** - data coverage in/left/right = 0.72/0.00/1.00 (event not fully bracketed by data)
+- `sap`: **FAIL** - SAP depth 236 ppm vs PDCSAP 945 ppm (dip absent before PDC: likely a PDC artefact)
+- `background`: pass - background changes by +1.0 e-/s during the event (+1.8 sigma)
+- `centroid_moments`: **FAIL** - centroid shift col -9.77 mpx (-1.4 sigma), row -6.44 mpx (-7.5 sigma)
+- `common_mode`: warn - 1/13 other targets show a >3 sigma dip at the same time (max 3.1 sigma; 1 with any >3 sigma excursion)
+- `sector_noise`: **FAIL** - same sector has 1 brightening(s) of comparable significance and 0 other dip(s) with S/N >= 6
+- `duration`: pass - a central transit of this duration on a circular orbit implies P ~ 8 d (longer if grazing)
+- `difference_image`: - - not run: systematics, coverage, sap, centroid_moments, sector_noise
+- `triceratops`: - - not applicable: no period for a single event
+
+Plots and parameters: `results/167719618/single_s061_t2969.58/`
+
 ### TIC 167719618 - single_s066_t3111.95
 
 Single dip at 3111.946 BTJD (sector 66), duration 1.5 h, depth - ppm, S/N -; host of TOI-4503.01.
@@ -624,6 +784,48 @@ Single dip at 3111.946 BTJD (sector 66), duration 1.5 h, depth - ppm, S/N -; hos
 - `triceratops`: - - not applicable: no period for a single event
 
 Plots and parameters: `results/167719618/single_s066_t3111.95/`
+
+### TIC 167719618 - single_s087_t3683.38
+
+Single dip at 3683.383 BTJD (sector 87), duration 3.0 h, depth 1058 ppm, S/N -; host of TOI-4503.01.
+
+**Verdict:** Automatic outcome: false positive / not credible.
+
+- `periodic_overlap`: pass - not part of a multi-event periodic signal; the periodic search reported this dip as part of a 2-event peak at P=532.67 d
+- `known_alias`: pass - not at a half-period epoch of the known planet
+- `systematics`: pass - 0% of signal near dumps, 0% near gap edges (unweighted share of epochs near either: 0%)
+- `coverage`: **FAIL** - data coverage in/left/right = 0.94/1.00/0.28 (event not fully bracketed by data)
+- `sap`: pass - SAP depth 1377 ppm vs PDCSAP 1058 ppm
+- `background`: pass - background changes by +1.7 e-/s during the event (+2.2 sigma)
+- `centroid_moments`: pass - centroid shift col -0.81 mpx (-0.9 sigma), row -6.13 mpx (-0.9 sigma)
+- `common_mode`: warn - 0/17 other targets show a >3 sigma dip at the same time (max 2.3 sigma; 2 with any >3 sigma excursion)
+- `sector_noise`: **FAIL** - same sector has 1 brightening(s) of comparable significance and 0 other dip(s) with S/N >= 6
+- `duration`: pass - a central transit of this duration on a circular orbit implies P ~ 8 d (longer if grazing)
+- `difference_image`: - - not run: coverage, sector_noise
+- `triceratops`: - - not applicable: no period for a single event
+
+Plots and parameters: `results/167719618/single_s087_t3683.38/`
+
+### TIC 167719618 - single_s088_t3703.81
+
+Single dip at 3703.814 BTJD (sector 88), duration 8.0 h, depth 921 ppm, S/N -; host of TOI-4503.01.
+
+**Verdict:** Automatic outcome: false positive / not credible.
+
+- `periodic_overlap`: pass - not part of a multi-event periodic signal; the periodic search reported this dip as part of a 2-event peak at P=797.58 d
+- `known_alias`: pass - not at a half-period epoch of the known planet
+- `systematics`: **FAIL** - event lies next to a momentum dump or gap edge
+- `coverage`: **FAIL** - data coverage in/left/right = 0.71/1.00/0.12 (event not fully bracketed by data)
+- `sap`: pass - SAP depth 654 ppm vs PDCSAP 921 ppm
+- `background`: pass - background changes by -243.2 e-/s during the event (-1.0 sigma)
+- `centroid_moments`: pass - centroid shift col -1.26 mpx (-1.2 sigma), row -0.17 mpx (-0.0 sigma)
+- `common_mode`: warn - 0/15 other targets show a >3 sigma dip at the same time (max 2.4 sigma; 1 with any >3 sigma excursion)
+- `sector_noise`: **FAIL** - same sector has 1 brightening(s) of comparable significance and 0 other dip(s) with S/N >= 6
+- `duration`: pass - a central transit of this duration on a circular orbit implies P ~ 154 d (longer if grazing)
+- `difference_image`: - - not run: systematics, coverage, sector_noise
+- `triceratops`: - - not applicable: no period for a single event
+
+Plots and parameters: `results/167719618/single_s088_t3703.81/`
 
 ### TIC 167719618 - single_s094_t3862.54
 
@@ -730,6 +932,27 @@ P = 102.98560 d, T0 = 1442.6177 BTJD, duration 8.3 h, depth 659 +- 465 ppm, 8 tr
 
 Plots and parameters: `results/177077336/periodic_it1_short_P102.984d/`
 
+### TIC 177077336 - single_s063_t3034.03
+
+Single dip at 3034.030 BTJD (sector 63), duration 3.0 h, depth 1981 ppm, S/N -; host of TOI-723.01.
+
+**Verdict:** Automatic outcome: false positive / not credible.
+
+- `periodic_overlap`: pass - not part of a multi-event periodic signal; the periodic search reported this dip as part of a 1-event peak at P=487.79 d
+- `known_alias`: **FAIL** - event falls 2.0 h from a half-period epoch of the known planet (P=1.4179 d): the catalogued period is probably twice the true one, or this is its secondary eclipse
+- `systematics`: pass - 0% of signal near dumps, 0% near gap edges (unweighted share of epochs near either: 0%)
+- `coverage`: **FAIL** - data coverage in/left/right = 0.72/1.00/0.00 (event not fully bracketed by data)
+- `sap`: **FAIL** - SAP depth -872 ppm vs PDCSAP 1981 ppm (dip absent before PDC: likely a PDC artefact)
+- `background`: pass - background changes by -1.4 e-/s during the event (-2.9 sigma)
+- `centroid_moments`: pass - centroid shift col -2.63 mpx (-1.2 sigma), row -7.99 mpx (-1.0 sigma)
+- `common_mode`: **FAIL** - 2/15 other targets show a >3 sigma dip at the same time (max 5.2 sigma; 3 with any >3 sigma excursion)
+- `sector_noise`: pass - same sector has 0 brightening(s) of comparable significance and 0 other dip(s) with S/N >= 6
+- `duration`: pass - a central transit of this duration on a circular orbit implies P ~ 8 d (longer if grazing)
+- `difference_image`: - - not run: known_alias, coverage, sap, common_mode
+- `triceratops`: - - not applicable: no period for a single event
+
+Plots and parameters: `results/177077336/single_s063_t3034.03/`
+
 ### TIC 177077336 - single_s068_t3175.01
 
 Single dip at 3175.009 BTJD (sector 68), duration 1.5 h, depth 1580 ppm, S/N -; host of TOI-723.01.
@@ -751,6 +974,48 @@ Single dip at 3175.009 BTJD (sector 68), duration 1.5 h, depth 1580 ppm, S/N -; 
 
 Plots and parameters: `results/177077336/single_s068_t3175.01/`
 
+### TIC 177077336 - single_s087_t3683.81
+
+Single dip at 3683.808 BTJD (sector 87), duration 12.0 h, depth 1235 ppm, S/N -; host of TOI-723.01.
+
+**Verdict:** Automatic outcome: false positive / not credible.
+
+- `periodic_overlap`: pass - not part of a multi-event periodic signal; the periodic search reported this dip as part of a 1-event peak at P=340.57 d
+- `known_alias`: **FAIL** - event falls 7.6 h from a half-period epoch of the known planet (P=1.4179 d): the catalogued period is probably twice the true one, or this is its secondary eclipse
+- `systematics`: **FAIL** - event lies next to a momentum dump or gap edge
+- `coverage`: **FAIL** - data coverage in/left/right = 0.72/0.76/1.00 (event not fully bracketed by data)
+- `sap`: **FAIL** - SAP depth 229 ppm vs PDCSAP 1235 ppm (dip absent before PDC: likely a PDC artefact)
+- `background`: pass - background changes by -1.3 e-/s during the event (-0.5 sigma)
+- `centroid_moments`: **FAIL** - centroid shift col -1.96 mpx (-5.2 sigma), row -17.30 mpx (-1.9 sigma)
+- `common_mode`: **FAIL** - 2/15 other targets show a >3 sigma dip at the same time (max 11.6 sigma; 4 with any >3 sigma excursion)
+- `sector_noise`: pass - same sector has 0 brightening(s) of comparable significance and 0 other dip(s) with S/N >= 6
+- `duration`: pass - a central transit of this duration on a circular orbit implies P ~ 533 d (longer if grazing)
+- `difference_image`: - - not run: known_alias, systematics, coverage, sap, centroid_moments, common_mode
+- `triceratops`: - - not applicable: no period for a single event
+
+Plots and parameters: `results/177077336/single_s087_t3683.81/`
+
+### TIC 177077336 - single_s090_t3768.15
+
+Single dip at 3768.154 BTJD (sector 90), duration 4.0 h, depth 1973 ppm, S/N -; host of TOI-723.01.
+
+**Verdict:** Automatic outcome: false positive / not credible.
+
+- `periodic_overlap`: pass - not part of a multi-event periodic signal; the periodic search reported this dip as part of a 2-event peak at P=500.58 d
+- `known_alias`: pass - not at a half-period epoch of the known planet
+- `systematics`: pass - 0% of signal near dumps, 0% near gap edges (unweighted share of epochs near either: 0%)
+- `coverage`: **FAIL** - data coverage in/left/right = 0.71/1.00/0.00 (event not fully bracketed by data)
+- `sap`: **FAIL** - SAP depth 389 ppm vs PDCSAP 1973 ppm (dip absent before PDC: likely a PDC artefact)
+- `background`: pass - background changes by +1.2 e-/s during the event (+1.4 sigma)
+- `centroid_moments`: pass - centroid shift col -6.66 mpx (-1.5 sigma), row -17.66 mpx (-1.7 sigma)
+- `common_mode`: **FAIL** - 3/15 other targets show a >3 sigma dip at the same time (max 6.2 sigma; 6 with any >3 sigma excursion)
+- `sector_noise`: pass - same sector has 0 brightening(s) of comparable significance and 0 other dip(s) with S/N >= 6
+- `duration`: pass - a central transit of this duration on a circular orbit implies P ~ 20 d (longer if grazing)
+- `difference_image`: - - not run: coverage, sap, common_mode
+- `triceratops`: - - not applicable: no period for a single event
+
+Plots and parameters: `results/177077336/single_s090_t3768.15/`
+
 ### TIC 177077336 - single_s094_t3876.04
 
 Single dip at 3876.043 BTJD (sector 94), duration 1.5 h, depth 1192 ppm, S/N -; host of TOI-723.01.
@@ -771,6 +1036,48 @@ Single dip at 3876.043 BTJD (sector 94), duration 1.5 h, depth 1192 ppm, S/N -; 
 - `triceratops`: - - not applicable: no period for a single event
 
 Plots and parameters: `results/177077336/single_s094_t3876.04/`
+
+### TIC 177077336 - single_s098_t4009.78
+
+Single dip at 4009.780 BTJD (sector 98), duration 3.0 h, depth 1796 ppm, S/N -; host of TOI-723.01.
+
+**Verdict:** Automatic outcome: false positive / not credible.
+
+- `periodic_overlap`: pass - not part of a multi-event periodic signal; the periodic search reported this dip as part of a 1-event peak at P=487.79 d
+- `known_alias`: pass - not at a half-period epoch of the known planet
+- `systematics`: **FAIL** - event lies next to a momentum dump or gap edge
+- `coverage`: **FAIL** - data coverage in/left/right = 0.78/0.56/0.00 (event not fully bracketed by data)
+- `sap`: **FAIL** - SAP depth 654 ppm vs PDCSAP 1796 ppm (dip absent before PDC: likely a PDC artefact)
+- `background`: pass - background changes by -392.4 e-/s during the event (-1.6 sigma)
+- `centroid_moments`: pass - centroid shift col -6.67 mpx (-1.3 sigma), row -13.03 mpx (-1.4 sigma)
+- `common_mode`: **FAIL** - 2/16 other targets show a >3 sigma dip at the same time (max 6.6 sigma; 5 with any >3 sigma excursion)
+- `sector_noise`: **FAIL** - same sector has 1 brightening(s) of comparable significance and 1 other dip(s) with S/N >= 6
+- `duration`: pass - a central transit of this duration on a circular orbit implies P ~ 8 d (longer if grazing)
+- `difference_image`: - - not run: systematics, coverage, sap, common_mode, sector_noise
+- `triceratops`: - - not applicable: no period for a single event
+
+Plots and parameters: `results/177077336/single_s098_t4009.78/`
+
+### TIC 177077336 - single_s098_t4024.21
+
+Single dip at 4024.210 BTJD (sector 98), duration 8.0 h, depth 2168 ppm, S/N -; host of TOI-723.01.
+
+**Verdict:** Automatic outcome: false positive / not credible.
+
+- `periodic_overlap`: pass - not part of a multi-event periodic signal; the periodic search reported this dip as part of a 1-event peak at P=340.57 d
+- `known_alias`: **FAIL** - event falls 6.6 h from a half-period epoch of the known planet (P=1.4179 d): the catalogued period is probably twice the true one, or this is its secondary eclipse
+- `systematics`: **FAIL** - event lies next to a momentum dump or gap edge
+- `coverage`: **FAIL** - data coverage in/left/right = 0.71/0.69/0.54 (event not fully bracketed by data)
+- `sap`: pass - SAP depth 2086 ppm vs PDCSAP 2168 ppm
+- `background`: pass - background changes by -465.7 e-/s during the event (-1.1 sigma)
+- `centroid_moments`: pass - centroid shift col -12.45 mpx (-2.3 sigma), row -21.24 mpx (-2.4 sigma)
+- `common_mode`: **FAIL** - 3/13 other targets show a >3 sigma dip at the same time (max 6.0 sigma; 3 with any >3 sigma excursion)
+- `sector_noise`: pass - same sector has 0 brightening(s) of comparable significance and 1 other dip(s) with S/N >= 6
+- `duration`: pass - a central transit of this duration on a circular orbit implies P ~ 158 d (longer if grazing)
+- `difference_image`: - - not run: known_alias, systematics, coverage, common_mode
+- `triceratops`: - - not applicable: no period for a single event
+
+Plots and parameters: `results/177077336/single_s098_t4024.21/`
 
 ### TIC 177308364 - periodic_it3_short_P94.033d
 
@@ -814,6 +1121,27 @@ P = 95.17143 d, T0 = 1409.3446 BTJD, duration 6.1 h, depth 1763 +- 1100 ppm, 5 t
 
 Plots and parameters: `results/177308364/periodic_it1_short_P95.171d/`
 
+### TIC 177308364 - single_s009_t1562.70
+
+Single dip at 1562.704 BTJD (sector 9), duration 2.0 h, depth 291 ppm, S/N -; host of TOI-2327.01.
+
+**Verdict:** Automatic outcome: false positive / not credible.
+
+- `periodic_overlap`: pass - not part of a multi-event periodic signal; the periodic search reported this dip as part of a 2-event peak at P=151.93 d
+- `known_alias`: **FAIL** - event falls 10.9 h from a half-period epoch of the known planet (P=82.7790 d): the catalogued period is probably twice the true one, or this is its secondary eclipse
+- `systematics`: **FAIL** - event lies next to a momentum dump or gap edge
+- `coverage`: **FAIL** - data coverage in/left/right = 0.75/0.00/1.00 (event not fully bracketed by data)
+- `sap`: **FAIL** - SAP depth 117 ppm vs PDCSAP 291 ppm (dip absent before PDC: likely a PDC artefact)
+- `background`: pass - background changes by +0.9 e-/s during the event (+1.2 sigma)
+- `centroid_moments`: pass - centroid shift col -0.23 mpx (-1.2 sigma), row -0.29 mpx (-0.5 sigma)
+- `common_mode`: pass - 0/15 other targets show a >3 sigma dip at the same time (max 1.5 sigma; 0 with any >3 sigma excursion)
+- `sector_noise`: pass - same sector has 0 brightening(s) of comparable significance and 0 other dip(s) with S/N >= 6
+- `duration`: pass - a central transit of this duration on a circular orbit implies P ~ 2 d (longer if grazing)
+- `difference_image`: - - not run: known_alias, systematics, coverage, sap
+- `triceratops`: - - not applicable: no period for a single event
+
+Plots and parameters: `results/177308364/single_s009_t1562.70/`
+
 ### TIC 177308364 - single_s013_t1654.47
 
 Single dip at 1654.467 BTJD (sector 13), duration 1.0 h, depth 3158 ppm, S/N -; host of TOI-2327.01.
@@ -834,6 +1162,69 @@ Single dip at 1654.467 BTJD (sector 13), duration 1.0 h, depth 3158 ppm, S/N -; 
 - `triceratops`: - - not applicable: no period for a single event
 
 Plots and parameters: `results/177308364/single_s013_t1654.47/`
+
+### TIC 177308364 - single_s013_t1682.07
+
+Single dip at 1682.072 BTJD (sector 13), duration 4.0 h, depth 2523 ppm, S/N -; host of TOI-2327.01.
+
+**Verdict:** Automatic outcome: false positive / not credible.
+
+- `periodic_overlap`: pass - not part of a multi-event periodic signal; the periodic search reported this dip as part of a 2-event peak at P=584.09 d
+- `known_alias`: pass - not at a half-period epoch of the known planet
+- `systematics`: **FAIL** - event lies next to a momentum dump or gap edge
+- `coverage`: **FAIL** - data coverage in/left/right = 0.71/1.00/0.00 (event not fully bracketed by data)
+- `sap`: **FAIL** - SAP depth -259 ppm vs PDCSAP 2523 ppm (dip absent before PDC: likely a PDC artefact)
+- `background`: pass - background changes by +5.6 e-/s during the event (+0.7 sigma)
+- `centroid_moments`: pass - centroid shift col -4.68 mpx (-2.2 sigma), row +4.65 mpx (+1.7 sigma)
+- `common_mode`: **FAIL** - 4/15 other targets show a >3 sigma dip at the same time (max 6.7 sigma; 5 with any >3 sigma excursion)
+- `sector_noise`: **FAIL** - same sector has 0 brightening(s) of comparable significance and 2 other dip(s) with S/N >= 6
+- `duration`: pass - a central transit of this duration on a circular orbit implies P ~ 13 d (longer if grazing)
+- `difference_image`: - - not run: systematics, coverage, sap, common_mode, sector_noise
+- `triceratops`: - - not applicable: no period for a single event
+
+Plots and parameters: `results/177308364/single_s013_t1682.07/`
+
+### TIC 177308364 - single_s034_t2248.18
+
+Single dip at 2248.183 BTJD (sector 34), duration 8.0 h, depth 4932 ppm, S/N -; host of TOI-2327.01.
+
+**Verdict:** Automatic outcome: false positive / not credible.
+
+- `periodic_overlap`: pass - not part of a multi-event periodic signal; the periodic search reported this dip as part of a 2-event peak at P=482.96 d
+- `known_alias`: pass - not at a half-period epoch of the known planet
+- `systematics`: **FAIL** - event lies next to a momentum dump or gap edge
+- `coverage`: pass - data coverage in/left/right = 0.94/1.00/1.00
+- `sap`: **FAIL** - SAP depth -84 ppm vs PDCSAP 4932 ppm (dip absent before PDC: likely a PDC artefact)
+- `background`: pass - background changes by +3.5 e-/s during the event (+1.8 sigma)
+- `centroid_moments`: **FAIL** - centroid shift col +0.71 mpx (+4.1 sigma), row -0.18 mpx (-1.0 sigma)
+- `common_mode`: warn - 0/16 other targets show a >3 sigma dip at the same time (max 1.5 sigma; 2 with any >3 sigma excursion)
+- `sector_noise`: pass - same sector has 0 brightening(s) of comparable significance and 0 other dip(s) with S/N >= 6
+- `duration`: pass - a central transit of this duration on a circular orbit implies P ~ 101 d (longer if grazing)
+- `difference_image`: - - not run: systematics, sap, centroid_moments
+- `triceratops`: - - not applicable: no period for a single event
+
+Plots and parameters: `results/177308364/single_s034_t2248.18/`
+
+### TIC 177308364 - single_s037_t2322.27
+
+Single dip at 2322.267 BTJD (sector 37), duration 6.0 h, depth 3668 ppm, S/N -; host of TOI-2327.01.
+
+**Verdict:** Automatic outcome: false positive / not credible.
+
+- `periodic_overlap`: pass - not part of a multi-event periodic signal; the periodic search reported this dip as part of a 2-event peak at P=151.93 d
+- `known_alias`: pass - not at a half-period epoch of the known planet
+- `systematics`: **FAIL** - event lies next to a momentum dump or gap edge
+- `coverage`: pass - data coverage in/left/right = 0.97/1.00/1.00
+- `sap`: **FAIL** - SAP depth -102 ppm vs PDCSAP 3668 ppm (dip absent before PDC: likely a PDC artefact)
+- `background`: pass - background changes by -152.8 e-/s during the event (-0.5 sigma)
+- `centroid_moments`: pass - centroid shift col -0.08 mpx (-1.3 sigma), row -0.23 mpx (-0.2 sigma)
+- `common_mode`: warn - 1/6 other targets show a >3 sigma dip at the same time (max 3.5 sigma; 2 with any >3 sigma excursion)
+- `sector_noise`: **FAIL** - same sector has 2 brightening(s) of comparable significance and 0 other dip(s) with S/N >= 6
+- `duration`: pass - a central transit of this duration on a circular orbit implies P ~ 43 d (longer if grazing)
+- `difference_image`: - - not run: systematics, sap, sector_noise
+- `triceratops`: - - not applicable: no period for a single event
+
+Plots and parameters: `results/177308364/single_s037_t2322.27/`
 
 ### TIC 177308364 - single_s066_t3121.50
 
@@ -1009,6 +1400,27 @@ Plots and parameters: `results/198206613/periodic_it1_long_P198.311d/`
 
 Manual follow-up checks: `results/198206613/followup/`
 
+### TIC 198206613 - single_s086_t3655.70
+
+Single dip at 3655.699 BTJD (sector 86), duration 12.0 h, depth 1265 ppm, S/N -; host of TOI-1741.01.
+
+**Verdict:** Automatic outcome: false positive / not credible.
+
+- `periodic_overlap`: pass - not part of a multi-event periodic signal; the periodic search reported this dip as part of a 1-event peak at P=372.87 d
+- `known_alias`: pass - not at a half-period epoch of the known planet
+- `systematics`: **FAIL** - event lies next to a momentum dump or gap edge
+- `coverage`: **FAIL** - data coverage in/left/right = 0.75/1.00/0.81 (event not fully bracketed by data)
+- `sap`: pass - SAP depth 2827 ppm vs PDCSAP 1265 ppm
+- `background`: pass - background changes by +131.9 e-/s during the event (+0.5 sigma)
+- `centroid_moments`: pass - centroid shift col -15.17 mpx (-2.2 sigma), row -16.24 mpx (-2.2 sigma)
+- `common_mode`: **FAIL** - 1/3 other targets show a >3 sigma dip at the same time (max 4.2 sigma; 1 with any >3 sigma excursion)
+- `sector_noise`: pass - same sector has 0 brightening(s) of comparable significance and 0 other dip(s) with S/N >= 6
+- `duration`: pass - a central transit of this duration on a circular orbit implies P ~ 856 d (longer if grazing)
+- `difference_image`: - - not run: systematics, coverage, common_mode
+- `triceratops`: - - not applicable: no period for a single event
+
+Plots and parameters: `results/198206613/single_s086_t3655.70/`
+
 ### TIC 198356533 - periodic_it2_long_P308.754d
 
 P = 308.72747 d, T0 = 1891.2727 BTJD, duration 12.5 h, depth 398 +- 354 ppm, 3 transits, SDE 14.0, TLS S/N 8.5; host of TOI-1437.01.
@@ -1050,6 +1462,27 @@ P = 368.52604 d, T0 = 1761.5667 BTJD, duration 8.5 h, depth 232 +- 30 ppm, 3 tra
 - `triceratops`: - - not run: failed systematics
 
 Plots and parameters: `results/198356533/periodic_it3_long_P368.526d/`
+
+### TIC 198356533 - single_s078_t3441.88
+
+Single dip at 3441.882 BTJD (sector 78), duration 10.0 h, depth 474 ppm, S/N -; host of TOI-1437.01.
+
+**Verdict:** Automatic outcome: false positive / not credible.
+
+- `periodic_overlap`: pass - not part of a multi-event periodic signal; the periodic search reported this dip as part of a 2-event peak at P=186.58 d
+- `known_alias`: pass - not at a half-period epoch of the known planet
+- `systematics`: pass - 0% of signal near dumps, 0% near gap edges (unweighted share of epochs near either: 0%)
+- `coverage`: pass - data coverage in/left/right = 1.02/1.00/1.00
+- `sap`: **FAIL** - SAP depth 158 ppm vs PDCSAP 474 ppm (dip absent before PDC: likely a PDC artefact)
+- `background`: pass - background changes by -640.0 e-/s during the event (-0.8 sigma)
+- `centroid_moments`: pass - centroid shift col +0.28 mpx (+1.1 sigma), row -0.10 mpx (-0.0 sigma)
+- `common_mode`: warn - 0/4 other targets show a >3 sigma dip at the same time (max 0.3 sigma; 1 with any >3 sigma excursion)
+- `sector_noise`: **FAIL** - same sector has 1 brightening(s) of comparable significance and 0 other dip(s) with S/N >= 6
+- `duration`: pass - a central transit of this duration on a circular orbit implies P ~ 105 d (longer if grazing)
+- `difference_image`: - - not run: sap, sector_noise
+- `triceratops`: - - not applicable: no period for a single event
+
+Plots and parameters: `results/198356533/single_s078_t3441.88/`
 
 ### TIC 198360694 - periodic_it2_short_P36.992d
 
@@ -1136,6 +1569,27 @@ P = 385.43145 d, T0 = 2030.4065 BTJD, duration 11.3 h, depth 857 +- 315 ppm, 3 t
 - `triceratops`: - - not run: failed depth_snr, sectors, systematics
 
 Plots and parameters: `results/198360694/periodic_it3_long_P385.431d/`
+
+### TIC 198360694 - single_s056_t2835.37
+
+Single dip at 2835.374 BTJD (sector 56), duration 6.0 h, depth 1316 ppm, S/N -; host of TOI-2071.01.
+
+**Verdict:** Automatic outcome: false positive / not credible.
+
+- `periodic_overlap`: pass - not part of a multi-event periodic signal; the periodic search reported this dip as part of a 1-event peak at P=364.82 d
+- `known_alias`: **FAIL** - event falls 3.3 h from a half-period epoch of the known planet (P=5.6740 d): the catalogued period is probably twice the true one, or this is its secondary eclipse
+- `systematics`: pass - 0% of signal near dumps, 0% near gap edges (unweighted share of epochs near either: 0%)
+- `coverage`: **FAIL** - data coverage in/left/right = 0.72/1.00/0.61 (event not fully bracketed by data)
+- `sap`: **FAIL** - SAP depth 524 ppm vs PDCSAP 1316 ppm (dip absent before PDC: likely a PDC artefact)
+- `background`: **FAIL** - background changes by -273.5 e-/s during the event (-4.9 sigma)
+- `centroid_moments`: pass - centroid shift col -0.14 mpx (-0.3 sigma), row -0.14 mpx (-0.5 sigma)
+- `common_mode`: pass - 0/4 other targets show a >3 sigma dip at the same time (max 2.4 sigma; 0 with any >3 sigma excursion)
+- `sector_noise`: pass - same sector has 0 brightening(s) of comparable significance and 0 other dip(s) with S/N >= 6
+- `duration`: pass - a central transit of this duration on a circular orbit implies P ~ 38 d (longer if grazing)
+- `difference_image`: - - not run: known_alias, coverage, sap, background
+- `triceratops`: - - not applicable: no period for a single event
+
+Plots and parameters: `results/198360694/single_s056_t2835.37/`
 
 ### TIC 229944666 - periodic_it3_short_P91.967d
 
@@ -1304,6 +1758,27 @@ P = 494.14794 d, T0 = 1952.9894 BTJD, duration 17.0 h, depth 972 +- 534 ppm, 3 t
 - `triceratops`: - - not run: failed depth_snr, shape, sectors
 
 Plots and parameters: `results/230017324/periodic_it1_long_P494.130d/`
+
+### TIC 232982558 - single_s057_t2867.17
+
+Single dip at 2867.172 BTJD (sector 57), duration 8.0 h, depth 884 ppm, S/N -; host of TOI-1439.01.
+
+**Verdict:** Automatic outcome: false positive / not credible.
+
+- `periodic_overlap`: pass - not part of a multi-event periodic signal; the periodic search reported this dip as part of a 2-event peak at P=551.77 d
+- `known_alias`: pass - not at a half-period epoch of the known planet
+- `systematics`: **FAIL** - event lies next to a momentum dump or gap edge
+- `coverage`: **FAIL** - data coverage in/left/right = 0.71/1.00/0.62 (event not fully bracketed by data)
+- `sap`: pass - SAP depth 2112 ppm vs PDCSAP 884 ppm
+- `background`: pass - background changes by -621.2 e-/s during the event (-1.5 sigma)
+- `centroid_moments`: pass - centroid shift col +6.71 mpx (+0.6 sigma), row +3.22 mpx (+0.4 sigma)
+- `common_mode`: **FAIL** - 2/6 other targets show a >3 sigma dip at the same time (max 6.4 sigma; 3 with any >3 sigma excursion)
+- `sector_noise`: pass - same sector has 0 brightening(s) of comparable significance and 0 other dip(s) with S/N >= 6
+- `duration`: pass - a central transit of this duration on a circular orbit implies P ~ 21 d (longer if grazing)
+- `difference_image`: - - not run: systematics, coverage, common_mode
+- `triceratops`: - - not applicable: no period for a single event
+
+Plots and parameters: `results/232982558/single_s057_t2867.17/`
 
 ### TIC 260004324 - periodic_it1_short_P2.473d
 
@@ -1517,6 +1992,27 @@ P = 584.64913 d, T0 = 1421.3193 BTJD, duration 18.3 h, depth 434 +- 65 ppm, 1 tr
 
 Plots and parameters: `results/294781547/periodic_it1_long_P584.401d/`
 
+### TIC 299945285 - single_s035_t2266.39
+
+Single dip at 2266.391 BTJD (sector 35), duration 1.5 h, depth 1331 ppm, S/N -; host of TOI-794.01.
+
+**Verdict:** Automatic outcome: false positive / not credible.
+
+- `periodic_overlap`: pass - not part of a multi-event periodic signal; the periodic search reported this dip as part of a 2-event peak at P=857.99 d
+- `known_alias`: pass - not at a half-period epoch of the known planet
+- `systematics`: **FAIL** - event lies next to a momentum dump or gap edge
+- `coverage`: **FAIL** - data coverage in/left/right = 0.78/0.00/1.00 (event not fully bracketed by data)
+- `sap`: **FAIL** - SAP depth 361 ppm vs PDCSAP 1331 ppm (dip absent before PDC: likely a PDC artefact)
+- `background`: pass - background changes by +3.4 e-/s during the event (+1.7 sigma)
+- `centroid_moments`: **FAIL** - centroid shift col +15.59 mpx (+13.5 sigma), row +5.04 mpx (+9.0 sigma)
+- `common_mode`: **FAIL** - 2/13 other targets show a >3 sigma dip at the same time (max 14.2 sigma; 7 with any >3 sigma excursion)
+- `sector_noise`: pass - same sector has 0 brightening(s) of comparable significance and 0 other dip(s) with S/N >= 6
+- `duration`: pass - a central transit of this duration on a circular orbit implies P ~ 0 d (longer if grazing)
+- `difference_image`: - - not run: systematics, coverage, sap, centroid_moments, common_mode
+- `triceratops`: - - not applicable: no period for a single event
+
+Plots and parameters: `results/299945285/single_s035_t2266.39/`
+
 ### TIC 350299588 - periodic_it1_long_P150.343d
 
 P = 150.34259 d, T0 = 1421.5212 BTJD, duration 2.9 h, depth 347 +- 99 ppm, 3 transits, SDE 15.8, TLS S/N 8.0; host of TOI-4348.01.
@@ -1664,6 +2160,27 @@ P = 307.42823 d, T0 = 1426.4577 BTJD, duration 24.9 h, depth 1104 +- 169 ppm, 3 
 
 Plots and parameters: `results/350584963/periodic_it3_long_P307.435d/`
 
+### TIC 364393429 - single_s098_t4024.25
+
+Single dip at 4024.251 BTJD (sector 98), duration 4.0 h, depth 725 ppm, S/N -; host of TOI-1207.01.
+
+**Verdict:** Automatic outcome: false positive / not credible.
+
+- `periodic_overlap`: pass - not part of a multi-event periodic signal; the periodic search reported this dip as part of a 2-event peak at P=831.52 d
+- `known_alias`: pass - not at a half-period epoch of the known planet
+- `systematics`: pass - 0% of signal near dumps, 0% near gap edges (unweighted share of epochs near either: 0%)
+- `coverage`: **FAIL** - data coverage in/left/right = 0.71/1.00/0.00 (event not fully bracketed by data)
+- `sap`: pass - SAP depth 1440 ppm vs PDCSAP 725 ppm
+- `background`: pass - background changes by -74.6 e-/s during the event (-1.0 sigma)
+- `centroid_moments`: pass - centroid shift col -9.84 mpx (-1.8 sigma), row -16.59 mpx (-1.6 sigma)
+- `common_mode`: **FAIL** - 2/10 other targets show a >3 sigma dip at the same time (max 9.6 sigma; 3 with any >3 sigma excursion)
+- `sector_noise`: **FAIL** - same sector has 1 brightening(s) of comparable significance and 0 other dip(s) with S/N >= 6
+- `duration`: pass - a central transit of this duration on a circular orbit implies P ~ 9 d (longer if grazing)
+- `difference_image`: - - not run: coverage, common_mode, sector_noise
+- `triceratops`: - - not applicable: no period for a single event
+
+Plots and parameters: `results/364393429/single_s098_t4024.25/`
+
 ### TIC 391904697 - periodic_it3_short_P53.045d
 
 P = 53.04468 d, T0 = 1332.7888 BTJD, duration 4.4 h, depth 487 +- 152 ppm, 15 transits, SDE 10.1, TLS S/N 7.1; host of TOI-705.01.
@@ -1726,4 +2243,46 @@ P = 106.59455 d, T0 = 1338.6969 BTJD, duration 3.8 h, depth 862 +- 475 ppm, 9 tr
 - `triceratops`: - - not run: failed depth_snr, systematics
 
 Plots and parameters: `results/391904697/periodic_it1_short_P106.595d/`
+
+### TIC 391904697 - single_s028_t2081.04
+
+Single dip at 2081.044 BTJD (sector 28), duration 8.0 h, depth 1520 ppm, S/N -; host of TOI-705.01.
+
+**Verdict:** Automatic outcome: false positive / not credible.
+
+- `periodic_overlap`: pass - not part of a multi-event periodic signal; the periodic search reported this dip as part of a 2-event peak at P=815.10 d
+- `known_alias`: **FAIL** - event falls 2.6 h from a half-period epoch of the known planet (P=47.0199 d): the catalogued period is probably twice the true one, or this is its secondary eclipse
+- `systematics`: **FAIL** - event lies next to a momentum dump or gap edge
+- `coverage`: pass - data coverage in/left/right = 0.98/1.00/1.00
+- `sap`: pass - SAP depth 1731 ppm vs PDCSAP 1520 ppm
+- `background`: pass - background changes by -0.2 e-/s during the event (-0.0 sigma)
+- `centroid_moments`: pass - centroid shift col +0.34 mpx (+0.6 sigma), row +0.28 mpx (+0.3 sigma)
+- `common_mode`: **FAIL** - 2/16 other targets show a >3 sigma dip at the same time (max 6.0 sigma; 5 with any >3 sigma excursion)
+- `sector_noise`: pass - same sector has 0 brightening(s) of comparable significance and 0 other dip(s) with S/N >= 6
+- `duration`: pass - a central transit of this duration on a circular orbit implies P ~ 114 d (longer if grazing)
+- `difference_image`: - - not run: known_alias, systematics, common_mode
+- `triceratops`: - - not applicable: no period for a single event
+
+Plots and parameters: `results/391904697/single_s028_t2081.04/`
+
+### TIC 391904697 - single_s098_t4024.22
+
+Single dip at 4024.224 BTJD (sector 98), duration 6.0 h, depth 3373 ppm, S/N -; host of TOI-705.01.
+
+**Verdict:** Automatic outcome: false positive / not credible.
+
+- `periodic_overlap`: pass - not part of a multi-event periodic signal; the periodic search reported this dip as part of a 1-event peak at P=435.54 d
+- `known_alias`: pass - not at a half-period epoch of the known planet
+- `systematics`: **FAIL** - event lies next to a momentum dump or gap edge
+- `coverage`: **FAIL** - data coverage in/left/right = 0.72/0.14/0.28 (event not fully bracketed by data)
+- `sap`: **FAIL** - SAP depth -5030 ppm vs PDCSAP 3373 ppm (dip absent before PDC: likely a PDC artefact)
+- `background`: pass - background changes by -69.7 e-/s during the event (-0.6 sigma)
+- `centroid_moments`: pass - centroid shift col -11.08 mpx (-3.0 sigma), row -16.63 mpx (-3.4 sigma)
+- `common_mode`: **FAIL** - 4/14 other targets show a >3 sigma dip at the same time (max 9.4 sigma; 5 with any >3 sigma excursion)
+- `sector_noise`: pass - same sector has 0 brightening(s) of comparable significance and 0 other dip(s) with S/N >= 6
+- `duration`: pass - a central transit of this duration on a circular orbit implies P ~ 48 d (longer if grazing)
+- `difference_image`: - - not run: systematics, coverage, sap, common_mode
+- `triceratops`: - - not applicable: no period for a single event
+
+Plots and parameters: `results/391904697/single_s098_t4024.22/`
 

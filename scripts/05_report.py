@@ -30,27 +30,32 @@ def f(x, fmt=".1f", dash="-"):
         return dash
 
 
-def load_records(tics):
+def load_records(tics, labels=None):
+    """candidate.json records of the given targets; labels (a set of (tic, label))
+    drops directories left over from signals that an updated search no longer lists."""
     recs = []
     for tic in tics:
         for cj in sorted((cfg.RESULTS / str(tic)).glob("*/candidate.json")):
-            recs.append(json.loads(cj.read_text()))
+            if labels is None or (int(tic), cj.parent.name) in labels:
+                recs.append(json.loads(cj.read_text()))
     return recs
 
 
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--targets", default=str(cfg.ROOT / "targets.csv"))
-    ap.add_argument("-o", default=str(cfg.ROOT / "REPORT.md"))
+    ap.add_argument("-o", default=None)
     a = ap.parse_args()
+    tag = cfg.list_tag(a.targets)               # '' for targets.csv, '_ffi' for targets_ffi.csv, ...
+    a.o = a.o or str(cfg.ROOT / f"REPORT{tag.upper()}.md")
     T = pd.read_csv(a.targets).set_index("tic")
     vpath = cfg.RESULTS / "verdicts.json"
     verdicts = json.loads(vpath.read_text()) if vpath.exists() else {}
-    head = cfg.RESULTS / "report_head.md"
+    head = cfg.RESULTS / f"report_head{tag}.md"
     md = [head.read_text().rstrip() + "\n"] if head.exists() else ["# TESS residual planet search: report\n"]
 
     # ---------------- outcome counts (from results/signals.csv)
-    sig_csv = cfg.RESULTS / "signals.csv"
+    sig_csv = cfg.RESULTS / f"signals{tag}.csv"
     if sig_csv.exists():
         s = pd.read_csv(sig_csv)
         s = s[s.tic.isin(T.index)]
@@ -74,7 +79,7 @@ def main():
 
     # ---------------- per-target search summary
     md.append("## Search summary per target\n")
-    md.append("| TIC | known | P_known (d) | sectors | span (d) | 10-min scatter (ppm) | TLS peaks SDE>9 | "
+    md.append("| TIC | known | P_known (d) | sectors | span (d) | search-cadence scatter (ppm) | TLS peaks SDE>9 | "
               "above threshold | single dips S/N>=7 | brightenings S/N>=7 |")
     md.append("|---|---|---|---|---|---|---|---|---|---|")
     searched = []
@@ -91,7 +96,11 @@ def main():
                   f"{sum(e['sign'] < 0 and e['snr'] >= 7 for e in o['singles'])} | "
                   f"{sum(e['sign'] > 0 and e['snr'] >= 7 for e in o['singles'])} |")
     md.append("")
-    recs = load_records(searched)
+    listed = None
+    if (cfg.RESULTS / f"signals{tag}.csv").exists():
+        _s = pd.read_csv(cfg.RESULTS / f"signals{tag}.csv")
+        listed = set(zip(_s.tic.astype(int), _s.label))
+    recs = load_records(searched, listed)
     per = [r for r in recs if r["kind"] == "periodic"]
     sing = [r for r in recs if r["kind"] == "single"]
 
@@ -130,7 +139,7 @@ def main():
     md.append("")
 
     # ---------------- listed-only signals
-    sig_csv = cfg.RESULTS / "signals.csv"
+    sig_csv = cfg.RESULTS / f"signals{tag}.csv"
     if sig_csv.exists():
         s = pd.read_csv(sig_csv)
         low = s[s.disposition.isin(["below candidate threshold", "not vetted", "vetting crashed"])]
@@ -145,7 +154,7 @@ def main():
             md.append("")
 
     # ---------------- details
-    tpath = cfg.RESULTS / "spoc_tce_crossmatch.json"
+    tpath = cfg.RESULTS / f"spoc_tce_crossmatch{tag}.json"
     tce = json.loads(tpath.read_text()) if tpath.exists() else {}
     md.append("## Signal by signal\n")
     for r in sorted(recs, key=lambda r: (r["tic"], r["kind"], r.get("period") or 0, r["t0"])):
@@ -174,7 +183,7 @@ def main():
         md.append(f"\nPlots and parameters: `results/{r['tic']}/{r['label']}/`\n")
         if (cfg.RESULTS / str(r["tic"]) / "followup").exists() and r["disposition"].startswith("survives"):
             md.append(f"Manual follow-up checks: `results/{r['tic']}/followup/`\n")
-    tail = cfg.RESULTS / "report_tail.md"
+    tail = cfg.RESULTS / f"report_tail{tag}.md"
     if tail.exists():
         md.append(tail.read_text().rstrip() + "\n")
     Path(a.o).write_text("\n".join(md) + "\n")

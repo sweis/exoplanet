@@ -33,10 +33,11 @@ def folded_for_triceratops(v: dict, period, t0, dur, n_bins=120, half_width_dur=
     x = (v["t"] - t0 + 0.5 * period) % period - 0.5 * period
     j = np.abs(x) < hw
     x, y = x[j], v["f"][j]
+    n_bins = int(np.clip(len(x) // 8, 20, n_bins))        # sparse (FFI) folds get fewer, fuller bins
     edges = np.linspace(-hw, hw, n_bins + 1)
     k = np.clip(np.digitize(x, edges) - 1, 0, n_bins - 1)
     cnt = np.bincount(k, minlength=n_bins)
-    ok = cnt >= 5
+    ok = cnt >= min(5, max(2, len(x) // n_bins // 2))
     yb = np.bincount(k, y, minlength=n_bins)[ok] / cnt[ok]
     xb = 0.5 * (edges[1:] + edges[:-1])[ok]
     # empirical scatter of the binned out-of-transit points

@@ -135,13 +135,15 @@ def inverted_control(tic: int, star: dict, verbose=True) -> dict:
         return json.loads(path.read_text())
     z = np.load(cfg.PRODUCTS / str(tic) / "flat_binned.npz")
     tb, fb, sb = z["tb"], z["fb"].astype(float), z["sb"]
+    cb = z["cb"].astype(float) if "cb" in z.files else None      # per-point cadence (FFI light curves)
     eb = np.empty_like(fb)
     for s_ in np.unique(sb):
         j = sb == s_
         eb[j] = dt.robust_sigma(fb[j])
     if verbose:
         print("      inverted-light-curve control search ...", flush=True)
-    sigs, _, _ = search.search_once(tb, 2.0 - fb, eb, star, search.split_period(tb), it=1, verbose=False)
+    sigs, _, _ = search.search_once(tb, 2.0 - fb, eb, star, search.split_period(tb, cb=cb), it=1, verbose=False,
+                                    cb=cb)
     out = {s_["regime"]: dict(period=s_["period"], sde=s_["sde"], snr=s_["snr"], depth_ppm=s_["depth_ppm"],
                               n_good_transits=s_["n_good_transits"]) for s_ in sigs if s_.get("period")}
     path.write_text(json.dumps(out, indent=1, cls=_Enc))
@@ -195,7 +197,7 @@ def vet_periodic(tic: int, row, out: dict, sig: dict, label: str, lc=None, deep=
     tests = {}
     tests["known_alias"] = test_known_alias(P, t0, dur, known)
     # independent significance: weighted mean of the individual transit depths measured on
-    # the 2-min data, its error inflated by the transit-to-transit scatter
+    # the native-cadence data, its error inflated by the transit-to-transit scatter
     snr_v = depth / depth_err if depth_err and np.isfinite(depth_err) and depth_err > 0 else np.nan
     note = (f"depth from {len(ev['tc'])} individual transits {depth * 1e6:.0f}+-{depth_err * 1e6:.0f} ppm "
             f"(error includes transit-to-transit scatter, chi2_red={chi2r:.1f}): {snr_v:.1f} sigma; "
@@ -279,13 +281,16 @@ def vet_periodic(tic: int, row, out: dict, sig: dict, label: str, lc=None, deep=
 # --------------------------------------------------------------------------
 # single events
 # --------------------------------------------------------------------------
-def _box_snr_at(tb, fb, sb, t0, dur_d):
+def _box_snr_at(tb, fb, sb, t0, dur_d, cb=None):
     """Matched-filter S/N of a box at t0 in another light curve (same sector)."""
     j = np.argmin(np.abs(tb - t0))
     if abs(tb[j] - t0) > 0.05:
         return None
     i = sb == sb[j]
-    depth, _, cov, _, _ = search._box_stat(tb[i], fb[i], dur_d, 10 / 1440.0)
+    cad = float(np.median(cb[i])) if cb is not None else 10 / 1440.0
+    if dur_d < 1.99 * cad:
+        return None
+    depth, _, cov, _, _ = search._box_stat(tb[i], fb[i], dur_d, cad)
     ok = cov >= 0.7
     if ok.sum() < 50:
         return None
@@ -306,7 +311,8 @@ def test_common_mode(tic, t0, dur_d):
         if not f.exists():
             continue
         with np.load(f) as z:
-            s = _box_snr_at(z["tb"], z["fb"].astype(float), z["sb"], t0, dur_d)
+            s = _box_snr_at(z["tb"], z["fb"].astype(float), z["sb"], t0, dur_d,
+                            z["cb"].astype(float) if "cb" in z.files else None)
         if s is not None:
             vals.append((int(d.name), s))
     if not vals:
@@ -327,7 +333,7 @@ def _local_stat(t, y, t0, dur):
     inn = np.abs(x) < 0.5 * dur
     out = (np.abs(x) > 1.0 * dur) & (np.abs(x) < 3.0 * dur)
     ok = np.isfinite(y)
-    if (inn & ok).sum() < 5 or (out & ok).sum() < 10:
+    if (inn & ok).sum() < 3 or (out & ok).sum() < 6:
         return None, None
     d = np.nanmean(y[inn & ok]) - np.nanmean(y[out & ok])
     # noise of a mean over n_in points estimated from the scatter of same-length chunks of the flanks
@@ -349,19 +355,25 @@ def vet_single(tic: int, row, out: dict, evt: dict, label: str, lc=None, deep=Tr
     rdir.mkdir(parents=True, exist_ok=True)
     dur = evt["duration_h"] / 24.0
     cand = dict(period=np.nan, t0=evt["t_mid"], duration_d=dur)
-    others = [dict(period=s["period"], t0=s["t0"], duration_d=s["duration_d"]) for s in out["signals"]
-              if s["detected"] and s["period"]]
+    others = [dict(period=s["period"], t0=s["t0"], duration_d=s["duration_d"], n=s["n_good_transits"])
+              for s in out["signals"] if s["detected"] and s["period"]]
     v = vet.vet_lightcurve(lc, masks, cand, None)
     ev = vet.transit_events(v, np.nan, cand["t0"], dur)
     depth = float(ev["depth"][0]) if len(ev["depth"]) else np.nan
     derr = float(ev["err"][0]) if len(ev["err"]) else np.nan
     tests = {}
-    # belongs to a detected periodic signal?
+    # belongs to a detected periodic signal? Peaks with one or two events on data are not
+    # periodic candidates: their dips are single events by construction, so only note them.
     hit = [o for o in others if abs(((cand["t0"] - o["t0"]) / o["period"] + 0.5) % 1 - 0.5) * o["period"]
            < max(o["duration_d"], dur)]
+    multi = [o for o in hit if o["n"] >= cfg.MIN_TRANSITS]
+    few = [o for o in hit if o["n"] < cfg.MIN_TRANSITS]
+    few_note = ("; the periodic search reported this dip as part of " + ", ".join(
+        f"a {o['n']}-event peak at P={o['period']:.2f} d" for o in few)) if few else ""
     tests["periodic_overlap"] = (dict(status="warn", note="event coincides with a transit of periodic signal(s) "
-                                      + ", ".join(f"P={o['period']:.3f} d" for o in hit))
-                                 if hit else dict(status="pass", note="not part of a detected periodic signal"))
+                                      + ", ".join(f"P={o['period']:.3f} d" for o in multi) + few_note)
+                                 if multi else dict(status="pass", note="not part of a multi-event periodic signal"
+                                                    + few_note))
     # is it a missed transit of the known planet at an alias of its period?
     kph = abs(((cand["t0"] - known["t0"]) / known["period"] * 2 + 0.5) % 1 - 0.5) * known["period"] / 2
     tests["known_alias"] = (dict(status="fail", note=f"event falls {kph * 24:.1f} h from a half-period epoch of "
@@ -379,7 +391,7 @@ def vet_single(tic: int, row, out: dict, evt: dict, label: str, lc=None, deep=Tr
     j = np.abs(lc["time"] - cand["t0"]) < max(6 * dur, 1.5)
     tt = lc["time"][j]
     sap_flat, _ = dt.detrend(tt, lc["sap"][j], lc["sector"][j],
-                             mask=np.abs(tt - cand["t0"]) < 1.0 * dur) if j.sum() > 200 else (None, None)
+                             mask=np.abs(tt - cand["t0"]) < 1.0 * dur) if j.sum() > 60 else (None, None)
     if sap_flat is not None:
         d_sap, s_sap = _local_stat(tt, sap_flat, cand["t0"], dur)
         if d_sap is None:

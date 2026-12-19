@@ -59,8 +59,11 @@ there is, which is the main reason the yield is low.
    stronger peak are not reported twice. Every peak with SDE > 9 is masked and
    the search repeated, up to 3 passes.
 4. **Single events.** Box matched filter, 1 to 12 h, noise taken from the
-   filter output in the same sector; dips with S/N >= 7 are vetted (at most 6
-   per star).
+   filter output in the same sector; dips with S/N >= 7 are vetted (at most
+   10 per star). The filter runs on all data except the transits of periodic
+   detections with 3 or more events, so the one- and two-event peaks that the
+   periodic search reports (and that can never pass the 3-transit cut) are
+   vetted here as single dips.
 5. **Candidate threshold.** SDE > 9, TLS S/N > 7 and at least 3 transits
    with data; weaker peaks are listed, not vetted.
 
@@ -136,5 +139,12 @@ Full tables and plots: [`results/validation/VALIDATION.md`](results/validation/V
   signals on 15 stars were affected and re-vetted; it is how the 198.31 d
   signal went from three to four complete events). The search itself was not
   affected.
-- Up to 6 single dips per star were vetted; 9 further dips on noisy stars
-  are listed but not vetted.
+- Up to 10 single dips per star were vetted; 8 further dips on one noisy
+  star (TIC 177308364) are listed but not vetted.
+- Corrected after the first version of this report: the single-dip filter
+  originally ran only on data left unmasked by the periodic search, which
+  hid the dips that TLS had reported as one- or two-event peaks (42 peaks,
+  S/N up to 62) from single-event vetting. The filter was rerun on the
+  full residuals (`scripts/03b_refresh_singles.py`): 26 more dips were
+  vetted and all fail at least two tests (gap edges, absence from SAP flux,
+  or other stars dimming at the same time). No conclusion changed.

@@ -108,7 +108,7 @@ def difference_image(tic: int, sector: int, cand: dict, masks: list[dict], ra: f
         centres = np.array([t0])
         out_hi = 2.5 * dur
     out_lo = min(1.0 * dur, 0.6 * out_hi)
-    expect = 0.8 * dur / (2.0 / 1440.0)
+    expect = 0.8 * dur / dt.sector_cadence(lc).get(int(sector), 2.0 / 1440.0)
     usable = ~known
 
     def one(tc):
@@ -121,7 +121,8 @@ def difference_image(tic: int, sector: int, cand: dict, masks: list[dict], ra: f
         i = (np.abs(x) < 0.4 * dur) & usable
         left = (x < -out_lo) & (x > -out_hi) & usable
         right = (x > out_lo) & (x < out_hi) & usable
-        if i.sum() < 0.6 * expect or left.sum() < 0.3 * expect or right.sum() < 0.3 * expect:
+        if (i.sum() < max(0.6 * expect, 2) or left.sum() < max(0.3 * expect, 2)
+                or right.sum() < max(0.3 * expect, 2)):
             return None
         # equal weight to both sides so that a linear trend cancels
         oot = 0.5 * (np.nanmean(flux[left], axis=0) + np.nanmean(flux[right], axis=0))

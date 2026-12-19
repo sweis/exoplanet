@@ -24,7 +24,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 from pipeline import config as cfg, lcio, vetting  # noqa: E402
 
 SINGLE_SNR_MIN = 7.0
-MAX_SINGLES_PER_TARGET = 6          # deepest-S/N dips vetted per target; the rest are listed only
+MAX_SINGLES_PER_TARGET = 10         # deepest-S/N dips vetted per target; the rest are listed only
 
 
 def flat(rec, kind, extra=None):
@@ -52,6 +52,8 @@ def main():
     ap.add_argument("--force", action="store_true", help="redo candidates that already have a candidate.json")
     a = ap.parse_args()
     T = pd.read_csv(a.targets).set_index("tic")
+    tag = cfg.list_tag(a.targets)                 # each target list has its own signal table
+    sig_csv = cfg.RESULTS / f"signals{tag}.csv"
     rows = []
     for i, tic in enumerate(a.tics or list(T.index), 1):
         sp = cfg.PRODUCTS / str(tic) / "search.json"
@@ -105,11 +107,11 @@ def main():
                                  disposition="vetting crashed", reasons=traceback.format_exc(limit=1)[-200:]))
     df = pd.DataFrame(rows)
     cfg.RESULTS.mkdir(exist_ok=True)
-    if a.tics and (cfg.RESULTS / "signals.csv").exists():      # partial run: merge into the existing table
-        old = pd.read_csv(cfg.RESULTS / "signals.csv")
+    if a.tics and sig_csv.exists():      # partial run: merge into the existing table
+        old = pd.read_csv(sig_csv)
         df = pd.concat([old[~old.tic.isin(a.tics)], df], ignore_index=True)
-    df.to_csv(cfg.RESULTS / "signals.csv", index=False)
-    (cfg.RESULTS / "vetting_summary.json").write_text(df.to_json(orient="records", indent=1))
+    df.to_csv(sig_csv, index=False)
+    (cfg.RESULTS / f"vetting_summary{tag}.json").write_text(df.to_json(orient="records", indent=1))
     if len(df):
         print(df.groupby(["kind", "disposition"]).size().to_string())
 

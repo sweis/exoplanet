@@ -4,7 +4,7 @@
 For each signal that survived the automated vetting (or for --tics), download
 the SPOC multi-sector Data Validation xml (cached in data/dv/<TIC>/), list the
 threshold-crossing events and say whether one matches the signal's period.
-Writes results/spoc_tce_crossmatch.json.
+Writes results/spoc_tce_crossmatch.json (results/spoc_tce_crossmatch_<list>.json for other target lists).
 """
 import argparse
 import json
@@ -20,8 +20,10 @@ from pipeline import config as cfg, crossmatch  # noqa: E402
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--tics", type=int, nargs="*")
+    ap.add_argument("--targets", default=str(cfg.ROOT / "targets.csv"))
     a = ap.parse_args()
-    s = pd.read_csv(cfg.RESULTS / "signals.csv")
+    tag = cfg.list_tag(a.targets)
+    s = pd.read_csv(cfg.RESULTS / f"signals{tag}.csv")
     s = s[s.kind == "periodic"]
     s = s[s.tic.isin(a.tics)] if a.tics else s[s.disposition.str.startswith("survives")]
     out = {}
@@ -38,7 +40,7 @@ def main():
                    if "dv_centroid_offset_arcsec" in t else "")
             print(f"     {t['run']} TCE {t['tce']}: P={t['period']:.4f} d, {t['depth_ppm']:.0f} ppm, MES {t['mes']:.1f}, "
                   f"{t['n_transits']} transits{off}")
-    (cfg.RESULTS / "spoc_tce_crossmatch.json").write_text(json.dumps(out, indent=1))
+    (cfg.RESULTS / f"spoc_tce_crossmatch{tag}.json").write_text(json.dumps(out, indent=1))
 
 
 if __name__ == "__main__":

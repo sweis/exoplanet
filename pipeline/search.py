@@ -108,10 +108,23 @@ def summarize(res) -> dict:
     )
 
 
-def n_good_transits(sig: dict, min_points_frac=0.5, cadence_d=10 / 1440.0) -> int:
-    """Number of transits whose in-transit window is at least half covered."""
-    need = max(2.0, min_points_frac * sig["duration_d"] / cadence_d)
-    return int(sum(1 for n in sig["per_transit_count"] if n is not None and n >= need))
+def n_good_transits(sig: dict, min_points_frac=0.5, cadence_d=10 / 1440.0, t=None, cb=None) -> int:
+    """Number of transits whose in-transit window is at least half covered.
+
+    t, cb: times and per-point cadence (days) of the searched light curve, for
+    mixed-cadence data; the points needed are then counted at the cadence of
+    the data nearest each transit.
+    """
+    if t is None or cb is None:
+        need = max(2.0, min_points_frac * sig["duration_d"] / cadence_d)
+        return int(sum(1 for n in sig["per_transit_count"] if n is not None and n >= need))
+    good = 0
+    for tt, n in zip(sig["transit_times"], sig["per_transit_count"]):
+        if n is None or tt is None:
+            continue
+        c = cb[min(np.searchsorted(t, tt), len(t) - 1)]
+        good += n >= max(2.0, min_points_frac * sig["duration_d"] / c)
+    return int(good)
 
 
 def passes(sig: dict) -> bool:
@@ -125,22 +138,23 @@ def passes(sig: dict) -> bool:
 HARMONICS = tuple(sorted({1 / n for n in range(1, 13)} | {n / 2 for n in range(2, 25)} | {2 / 3}))
 
 
-def split_period(tb, min_transits=8.0, cadence_d=10 / 1440.0):
+def split_period(tb, min_transits=8.0, cadence_d=10 / 1440.0, cb=None):
     """Boundary between the 'many-transit' and 'few-transit' period regimes:
-    the period at which about `min_transits` transits fall on data."""
-    t_cov = len(tb) * cadence_d
+    the period at which about `min_transits` transits fall on data.
+    cb: per-point cadence (days) for mixed-cadence data."""
+    t_cov = float(np.sum(cb)) if cb is not None else len(tb) * cadence_d
     return t_cov / min_transits
 
 
-def _finish(sig, it, regime):
+def _finish(sig, it, regime, t=None, cb=None):
     sig["iteration"], sig["regime"] = it, regime
-    sig["n_good_transits"] = n_good_transits(sig) if sig["period"] else 0
+    sig["n_good_transits"] = n_good_transits(sig, t=t, cb=cb) if sig["period"] else 0
     sig["above_threshold"] = bool(passes(sig))
     sig["detected"] = bool(sig["sde"] is not None and sig["sde"] > cfg.SDE_MIN)
     return sig
 
 
-def search_once(t, f, e, star: dict, p_split: float, it=1, save_prefix=None, verbose=True):
+def search_once(t, f, e, star: dict, p_split: float, it=1, save_prefix=None, verbose=True, cb=None):
     """One full TLS run, then the best peak in EACH period regime.
 
     Why two regimes: with a multi-year, gappy baseline, long trial periods put
@@ -163,9 +177,9 @@ def search_once(t, f, e, star: dict, p_split: float, it=1, save_prefix=None, ver
                             power=power.astype(np.float32))
     out = []
     if not top["period"]:
-        return [_finish(top, it, "none")], periods, power
+        return [_finish(top, it, "none", t, cb)], periods, power
     top_regime = "short" if top["period"] < p_split else "long"
-    out.append(_finish(top, it, top_regime))
+    out.append(_finish(top, it, top_regime, t, cb))
     # the other regime
     other = "long" if top_regime == "short" else "short"
     sel = (periods >= p_split) if other == "long" else (periods < p_split)
@@ -188,7 +202,7 @@ def search_once(t, f, e, star: dict, p_split: float, it=1, save_prefix=None, ver
             sub["period_full_grid"] = float(pk)
             sub["runtime_s"] = round(_time.time() - t1, 1)
             sub["n_periods"], sub["n_points"] = int(len(periods)), int(len(t))
-            out.append(_finish(sub, it, other))
+            out.append(_finish(sub, it, other, t, cb))
         except Exception as ex:  # noqa: BLE001
             if verbose:
                 print(f"    narrow TLS around P={pk:.4f} failed: {ex!r}")
@@ -207,30 +221,78 @@ def mask_signal(tb, sig):
     return transit_mask(tb, sig["period"], sig["t0"], w, pad=1.0)
 
 
+def event_snrs(tb, fb, eb, sig):
+    """[(mid-time, S/N)] of each event of a periodic signal on the flattened,
+    binned series: weighted mean deficit in the transit window over its error."""
+    P, t0, d = sig["period"], sig["t0"], sig["duration_d"]
+    n = np.round((tb - t0) / P)
+    x = np.abs(tb - t0 - n * P) < 0.5 * d
+    out = []
+    for k in np.unique(n[x]):
+        j = x & (n == k)
+        w = 1.0 / eb[j] ** 2
+        out.append((float(t0 + k * P), float(np.sum(w * (1.0 - fb[j])) / np.sqrt(np.sum(w)))))
+    return out
+
+
 def iterative_search(tb, fb, eb, star: dict, max_iter=cfg.MAX_SIGNALS,
-                     save_prefix=None, verbose=True):
+                     save_prefix=None, verbose=True, cb=None, extra_passes=0, on_pass=None):
     """Run search_once, mask every peak with SDE > 9, repeat (up to max_iter
     TLS runs, i.e. up to max_iter signals per period regime).
+
+    extra_passes > 0 (full-frame light curves): a long-regime detection with
+    one or two events on data cannot become a periodic candidate, and in
+    full-frame data it is usually a one-off artefact, sometimes paired by TLS
+    with one real event of a weaker signal. For such a peak only the events
+    that are individually significant (S/N >= SINGLE_SNR_MIN, i.e. the ones
+    the single-event search reports anyway) are masked, the rest is left in
+    for the next pass, and the pass does not count towards max_iter. At most
+    extra_passes such passes are run.
+
+    on_pass(found) -> True stops the search (used by injection tests).
 
     Returns (signals, removed) where removed marks binned cadences masked by
     detections.
     """
     removed = np.zeros(len(tb), bool)
-    p_split = split_period(tb)
+    p_split = split_period(tb, cb=cb)
     signals = []
-    for it in range(1, max_iter + 1):
+    it, counted, extra = 0, 0, 0
+    while counted < max_iter:
+        it += 1
         k = ~removed
         if k.sum() < 1000:
             break
-        found, _, _ = search_once(tb[k], fb[k], eb[k], star, p_split, it, save_prefix, verbose)
+        found, _, _ = search_once(tb[k], fb[k], eb[k], star, p_split, it, save_prefix, verbose,
+                                  cb=None if cb is None else cb[k])
         for sg in found:
             sg["p_split"] = float(p_split)
         signals.extend(found)
+        if on_pass is not None and on_pass(found):
+            break
         det = [sg for sg in found if sg["detected"]]
         if not det:
             break
+        free = False
         for sg in det:
+            few = sg["regime"] == "long" and sg["n_good_transits"] <= 2
+            if few and extra < extra_passes:
+                strong = [tc for tc, snr in event_snrs(tb[k], fb[k], eb[k], sg) if snr >= cfg.SINGLE_SNR_MIN]
+                if strong:
+                    w = max(3.0 * sg["duration_d"], sg["duration_d"] + 2 / 24)
+                    for tc in strong:
+                        removed |= np.abs(tb - tc) < 0.5 * w
+                    sg["extra_pass"], sg["masked_events"] = True, strong
+                    free = True
+                    if verbose:
+                        print(f"        few-event peak: masked only the event(s) at "
+                              f"{', '.join(f'{tc:.2f}' for tc in strong)}; pass not counted", flush=True)
+                    continue
             removed |= mask_signal(tb, sg)
+        if free:
+            extra += 1
+        else:
+            counted += 1
     return signals, removed
 
 
@@ -271,7 +333,7 @@ def _box_stat(t, f, dur_d, cadence_d):
 
 
 def single_event_search(tb, fb, sb, durations_h=cfg.SINGLE_DURATIONS_H,
-                        snr_min=6.0, cadence_d=10 / 1440.0, min_cov=0.7):
+                        snr_min=cfg.SINGLE_SNR_MIN, cadence_d=10 / 1440.0, min_cov=0.7, cb=None):
     """Box matched filter over the given durations on the flattened, binned,
     masked light curve.
 
@@ -289,10 +351,13 @@ def single_event_search(tb, fb, sb, durations_h=cfg.SINGLE_DURATIONS_H,
         t, f = tb[i], fb[i]
         if len(t) < 200:
             continue
+        cad = float(np.median(cb[i])) if cb is not None else cadence_d    # this sector's cadence
         best = None
         for D in durations_h:
             d = D / 24.0
-            depth, depth_fl, cov, cl, cr = _box_stat(t, f, d, cadence_d)
+            if d < 1.99 * cad:            # a box needs at least two points
+                continue
+            depth, depth_fl, cov, cl, cr = _box_stat(t, f, d, cad)
             ok = cov >= min_cov
             if ok.sum() < 50:
                 continue

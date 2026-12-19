@@ -37,7 +37,7 @@ def _res(status, note, **kw):
 # --------------------------------------------------------------------------
 def vet_lightcurve(lc: dict, masks: list[dict], cand: dict, other: list[dict] | None = None,
                    other_soft: list[dict] | None = None):
-    """2-min flattened light curve for vetting one candidate.
+    """Native-cadence flattened light curve for vetting one candidate.
 
     The detrending masks the known planet AND the candidate (so the biweight
     cannot distort the candidate's transit shape); known-planet cadences and
@@ -68,7 +68,7 @@ def vet_lightcurve(lc: dict, masks: list[dict], cand: dict, other: list[dict] | 
     for s in np.unique(sec):
         j = sec == s
         sig[j] = dt.robust_sigma(flat[j & keep])
-    return dict(t=t[keep], f=flat[keep], sector=sec[keep], sigma=sig[keep],
+    return dict(t=t[keep], f=flat[keep], sector=sec[keep], sigma=sig[keep], cad=dt.point_cadence(lc)[keep],
                 keep=keep, flat_all=flat, trend=trend, m_known=m_known, m_cand=m_cand)
 
 
@@ -100,8 +100,13 @@ def transit_events(v: dict, period, t0, dur, y=None):
     s_out = np.bincount(k[out & good], y[out & good], minlength=size)
     sig = np.bincount(k[inn & good], v["sigma"][inn & good], minlength=size)
     secs = np.bincount(k[inn & good], v["sector"][inn & good].astype(float), minlength=size)
-    expect = dur / (2.0 / 1440.0)
-    ok = (n_in >= max(3, 0.5 * expect)) & (n_out >= max(3, 0.5 * expect))
+    # an epoch counts if at least half of the transit window, and as much of the flanks, has data.
+    # Coverage is measured in time (points x their cadence) so that 2-min and FFI data are treated alike.
+    cad = v["cad"] if "cad" in v else np.full(len(t), 2.0 / 1440.0)
+    t_in = np.bincount(k[inn & good], cad[inn & good], minlength=size)
+    t_out = np.bincount(k[out & good], cad[out & good], minlength=size)
+    ok = (t_in >= 0.5 * dur) & (t_out >= 0.5 * dur) & (n_in >= 2) & (n_out >= 2)
+    ok &= (n_in >= 3) | (t_in >= 0.75 * dur)       # two points only where they nearly fill the window
     idx = np.where(ok)[0]
     depth = s_out[idx] / n_out[idx] - s_in[idx] / n_in[idx]
     sigma = sig[idx] / n_in[idx]
@@ -306,6 +311,13 @@ def test_shape(v: dict, period, t0, dur, depth, star: dict):
     if len(xb) < 10:
         return _res("n/a", "too few folded bins for a shape fit")
     binw = np.median(np.diff(xb)) if len(xb) > 1 else None
+    if "cad" in v and binw is not None:
+        # long FFI exposures smear ingress and egress: integrate the model over the exposure too
+        xph = (v["t"] - t0 + 0.5 * period) % period - 0.5 * period
+        near = np.abs(xph) < 1.5 * dur
+        cad_eff = float(np.median(v["cad"][near])) if near.any() else 0.0
+        if cad_eff > 2.5 / 1440.0:
+            binw = float(np.hypot(binw, cad_eff))
     u = star["u"]
     rho_tic = star.get("rho_tic")
     rho_tic = float(rho_tic) if rho_tic and np.isfinite(rho_tic) and rho_tic > 0 else None
@@ -451,8 +463,9 @@ def test_sectors(ev: dict):
 
 
 def gap_edges(time):
-    """Times of the last cadence before and first cadence after each gap > 0.5 d."""
-    g = np.where(np.diff(time) > dt.BREAK_D)[0]
+    """Times of the last cadence before and first cadence after each gap that
+    the detrending treats as a break (> 0.5 d; > 0.2 d in full-frame data)."""
+    g = np.where(np.diff(time) > dt.gap_params(time)[0])[0]
     return np.sort(np.concatenate([[time[0]], time[g], time[g + 1], [time[-1]]]))
 
 
@@ -550,7 +563,7 @@ def test_centroid_moments(lc: dict, v: dict, cand: dict, depth):
             if j.sum() > 20:
                 sig[sec == s] = dt.robust_sigma(flat[j])
         keep &= sig > 0
-        vv = dict(t=t[keep], f=flat[keep], sector=sec[keep], sigma=sig[keep])
+        vv = dict(t=t[keep], f=flat[keep], sector=sec[keep], sigma=sig[keep], cad=dt.point_cadence(lc)[keep])
         ev = transit_events(vv, period, t0, dur)
         # transit_events returns out - in; we want in - out
         m, e, chi2r = wmean(-ev["depth"], ev["err"])
