@@ -71,7 +71,7 @@ def sector_table(tic: int, source: str | None = None) -> pd.DataFrame:
     if source == "SPOC":
         o = obs[(obs["provenance"] == "SPOC") & (obs["exptime"] == 120)].copy()
     else:
-        o = obs[obs["provenance"] == "TESS-SPOC"].copy()
+        o = catalogs.single_sector(obs[obs["provenance"] == "TESS-SPOC"]).copy()
     o["sector"] = o["sector"].astype(int)
     return o.drop_duplicates("sector").sort_values("sector").reset_index(drop=True)
 

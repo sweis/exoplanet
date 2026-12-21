@@ -1,0 +1,4905 @@
+{
+ "tic": 269130683,
+ "events_guess": [
+  1728.138,
+  2787.159
+ ],
+ "rho_tic": 0.379266,
+ "tess_spoc": {
+  "separate": [
+   {
+    "rp": 0.06698878682184135,
+    "b": 0.9046888674158071,
+    "rho": 0.6619025761577533,
+    "tc": [
+     1728.1283866589963
+    ],
+    "chi2": 48.58067492660571,
+    "n": 57,
+    "depth_ppm": 4487.497559862106,
+    "t14_h": 5.471941460660266
+   },
+   {
+    "rp": 0.06374531571919846,
+    "b": 0.9175015275332699,
+    "rho": 0.6546722047786385,
+    "tc": [
+     2787.1431474751757
+    ],
+    "chi2": 180.3478249443729,
+    "n": 173,
+    "depth_ppm": 4063.465276140291,
+    "t14_h": 5.2259241164677235
+   }
+  ],
+  "joint": {
+   "rp": 0.05907049433358493,
+   "b": 0.7834401794218029,
+   "rho": 2.015917947874346,
+   "tc": [
+    1728.1273089506174,
+    2787.1400746682757
+   ],
+   "chi2": 230.99281686563575,
+   "n": 230,
+   "depth_ppm": 3489.3233008140896,
+   "t14_h": 4.755403115308342
+  },
+  "dchi2_joint_vs_separate": 2.0643169946571334,
+  "extra_params": 3,
+  "sectors": [
+   15,
+   54
+  ],
+  "exposure_min": [
+   29.999500122503377,
+   10.000186830184248
+  ],
+  "scatter_ppm": [
+   663.7340859696983,
+   948.7474632267821
+  ]
+ },
+ "qlp": {
+  "sectors": [
+   14,
+   15,
+   41,
+   54,
+   55,
+   81,
+   82
+  ],
+  "events": [
+   {
+    "cover": 0.8411761459542941,
+    "depth_ppm": 2764.9035319141644,
+    "err_ppm": 226.66129056328543
+   },
+   {
+    "cover": 0.9463097792784018,
+    "depth_ppm": 2818.139491844618,
+    "err_ppm": 243.35274290316258
+   }
+  ]
+ },
+ "aliases": [
+  {
+   "n": 1,
+   "period": 1059.0127657176583,
+   "allowed": true,
+   "excluded_by": null,
+   "n_other_epochs_tested": 0,
+   "circ_tic_chi2": 302.06019776420493,
+   "circ_tic_dchi2": 71.06738089856918,
+   "circ_tic_b": 1.2635917278767923,
+   "circ_tic_rp": 0.3184917190505133,
+   "circ_tic_t14_h": 9.628473077270579,
+   "central_t14_h": 27.083716520426957
+  },
+  {
+   "n": 2,
+   "period": 529.5063828588292,
+   "allowed": true,
+   "excluded_by": null,
+   "n_other_epochs_tested": 0,
+   "circ_tic_chi2": 265.05027068550675,
+   "circ_tic_dchi2": 34.057453819871,
+   "circ_tic_b": 1.2582202817272745,
+   "circ_tic_rp": 0.3188045587719437,
+   "circ_tic_t14_h": 8.02024167114224,
+   "central_t14_h": 21.49642107301123
+  },
+  {
+   "n": 3,
+   "period": 353.00425523921945,
+   "allowed": true,
+   "excluded_by": null,
+   "n_other_epochs_tested": 0,
+   "circ_tic_chi2": 248.31414581419014,
+   "circ_tic_dchi2": 17.321328948554395,
+   "circ_tic_b": 1.2547980306526691,
+   "circ_tic_rp": 0.31898581428452594,
+   "circ_tic_t14_h": 7.207251630255137,
+   "central_t14_h": 18.778916891714328
+  },
+  {
+   "n": 4,
+   "period": 264.7531914294146,
+   "allowed": true,
+   "excluded_by": null,
+   "n_other_epochs_tested": 0,
+   "circ_tic_chi2": 240.41293594415248,
+   "circ_tic_dchi2": 9.420119078516734,
+   "circ_tic_b": 1.2522112978397746,
+   "circ_tic_rp": 0.31897573278458413,
+   "circ_tic_t14_h": 6.675099297717025,
+   "central_t14_h": 17.061842766005842
+  },
+  {
+   "n": 5,
+   "period": 211.80255314353167,
+   "allowed": true,
+   "excluded_by": null,
+   "n_other_epochs_tested": 0,
+   "circ_tic_chi2": 237.04297520511437,
+   "circ_tic_dchi2": 6.050158339478628,
+   "circ_tic_b": 1.2494696223081445,
+   "circ_tic_rp": 0.31825604369094856,
+   "circ_tic_t14_h": 6.285622601956955,
+   "central_t14_h": 15.838876870413255
+  },
+  {
+   "n": 6,
+   "period": 176.50212761960972,
+   "allowed": true,
+   "excluded_by": null,
+   "n_other_epochs_tested": 0,
+   "circ_tic_chi2": 236.05076891276184,
+   "circ_tic_dchi2": 5.0579520471260935,
+   "circ_tic_b": 1.2373752548673533,
+   "circ_tic_rp": 0.3082369677368698,
+   "circ_tic_t14_h": 5.977759253130604,
+   "central_t14_h": 14.90501930060979
+  },
+  {
+   "n": 7,
+   "period": 151.28753795966549,
+   "allowed": false,
+   "excluded_by": {
+    "source": "QLP",
+    "time": 3543.577764466603,
+    "depth_ppm": -238.35085817625057,
+    "err_ppm": 196.12713134048022
+   },
+   "n_other_epochs_tested": 1
+  },
+  {
+   "n": 8,
+   "period": 132.3765957147073,
+   "allowed": true,
+   "excluded_by": null,
+   "n_other_epochs_tested": 0,
+   "circ_tic_chi2": 235.679463519548,
+   "circ_tic_dchi2": 4.686646653912248,
+   "circ_tic_b": 1.006542160937853,
+   "circ_tic_rp": 0.10669514058003393,
+   "circ_tic_t14_h": 5.882965180220272,
+   "central_t14_h": 13.542237701396166
+  },
+  {
+   "n": 9,
+   "period": 117.66808507973981,
+   "allowed": true,
+   "excluded_by": null,
+   "n_other_epochs_tested": 0,
+   "circ_tic_chi2": 235.3916916109115,
+   "circ_tic_dchi2": 4.398874745275748,
+   "circ_tic_b": 0.9794785112650503,
+   "circ_tic_rp": 0.08871654953626082,
+   "circ_tic_t14_h": 5.844218819388653,
+   "central_t14_h": 13.020923851132638
+  },
+  {
+   "n": 10,
+   "period": 105.90127657176583,
+   "allowed": false,
+   "excluded_by": {
+    "source": "QLP",
+    "time": 3528.449010670636,
+    "depth_ppm": 345.8614044997699,
+    "err_ppm": 194.18667109476283
+   },
+   "n_other_epochs_tested": 1
+  },
+  {
+   "n": 11,
+   "period": 96.2738877925144,
+   "allowed": false,
+   "excluded_by": {
+    "source": "QLP",
+    "time": 3557.331177008391,
+    "depth_ppm": 373.3706731335884,
+    "err_ppm": 191.8137353108907
+   },
+   "n_other_epochs_tested": 1
+  },
+  {
+   "n": 12,
+   "period": 88.25106380980486,
+   "allowed": true,
+   "excluded_by": null,
+   "n_other_epochs_tested": 0,
+   "circ_tic_chi2": 234.20492596531344,
+   "circ_tic_dchi2": 3.21210909967769,
+   "circ_tic_b": 0.9399552114298362,
+   "circ_tic_rp": 0.0695475728961009,
+   "circ_tic_t14_h": 5.700951573851774,
+   "central_t14_h": 11.830487873938537
+  },
+  {
+   "n": 13,
+   "period": 81.46252043981987,
+   "allowed": true,
+   "excluded_by": null,
+   "n_other_epochs_tested": 0,
+   "circ_tic_chi2": 233.7451079477301,
+   "circ_tic_dchi2": 2.7522910820943594,
+   "circ_tic_b": 0.9326375075041782,
+   "circ_tic_rp": 0.06744925570276991,
+   "circ_tic_t14_h": 5.6483301552171685,
+   "central_t14_h": 11.519080056052601
+  },
+  {
+   "n": 14,
+   "period": 75.64376897983274,
+   "allowed": false,
+   "excluded_by": {
+    "source": "QLP",
+    "time": 3543.577764466603,
+    "depth_ppm": -238.35085817625057,
+    "err_ppm": 196.12713134048022
+   },
+   "n_other_epochs_tested": 1
+  },
+  {
+   "n": 15,
+   "period": 70.60085104784389,
+   "allowed": true,
+   "excluded_by": null,
+   "n_other_epochs_tested": 0,
+   "circ_tic_chi2": 232.92416203420737,
+   "circ_tic_dchi2": 1.9313451685716245,
+   "circ_tic_b": 0.9243728473960092,
+   "circ_tic_rp": 0.06620861343823226,
+   "circ_tic_t14_h": 5.510755793160979,
+   "central_t14_h": 10.982647424316763
+  },
+  {
+   "n": 16,
+   "period": 66.18829785735365,
+   "allowed": false,
+   "excluded_by": {
+    "source": "QLP",
+    "time": 3515.2113510991658,
+    "depth_ppm": 536.827024414599,
+    "err_ppm": 231.0955059359708
+   },
+   "n_other_epochs_tested": 1
+  },
+  {
+   "n": 17,
+   "period": 62.294868571626964,
+   "allowed": false,
+   "excluded_by": {
+    "source": "QLP",
+    "time": 3534.678497527799,
+    "depth_ppm": -268.25669774133144,
+    "err_ppm": 197.8845150131358
+   },
+   "n_other_epochs_tested": 1
+  },
+  {
+   "n": 18,
+   "period": 58.834042539869905,
+   "allowed": true,
+   "excluded_by": null,
+   "n_other_epochs_tested": 0,
+   "circ_tic_chi2": 232.2802379767944,
+   "circ_tic_dchi2": 1.2874211111586646,
+   "circ_tic_b": 0.9133490684756187,
+   "circ_tic_rp": 0.0650834103605791,
+   "circ_tic_t14_h": 5.347571685314589,
+   "central_t14_h": 10.33526350856678
+  },
+  {
+   "n": 19,
+   "period": 55.73751398513991,
+   "allowed": false,
+   "excluded_by": {
+    "source": "QLP",
+    "time": 3511.727756475095,
+    "depth_ppm": -101.62365137467155,
+    "err_ppm": 211.9602549382514
+   },
+   "n_other_epochs_tested": 1
+  },
+  {
+   "n": 20,
+   "period": 52.95063828588292,
+   "allowed": false,
+   "excluded_by": {
+    "source": "QLP",
+    "time": 3528.449010670636,
+    "depth_ppm": 345.8614044997699,
+    "err_ppm": 194.18667109476283
+   },
+   "n_other_epochs_tested": 1
+  },
+  {
+   "n": 21,
+   "period": 50.42917931988849,
+   "allowed": false,
+   "excluded_by": {
+    "source": "QLP",
+    "time": 3543.577764466603,
+    "depth_ppm": -238.35085817625057,
+    "err_ppm": 196.12713134048022
+   },
+   "n_other_epochs_tested": 1
+  },
+  {
+   "n": 22,
+   "period": 48.1369438962572,
+   "allowed": false,
+   "excluded_by": {
+    "source": "QLP",
+    "time": 3509.1942331121336,
+    "depth_ppm": 627.2546511555399,
+    "err_ppm": 184.4291765770372
+   },
+   "n_other_epochs_tested": 1
+  },
+  {
+   "n": 23,
+   "period": 46.0440332920721,
+   "allowed": false,
+   "excluded_by": {
+    "source": "QLP",
+    "time": 3523.8446073414293,
+    "depth_ppm": 302.13834393288954,
+    "err_ppm": 183.78057311198705
+   },
+   "n_other_epochs_tested": 1
+  },
+  {
+   "n": 24,
+   "period": 44.12553190490243,
+   "allowed": false,
+   "excluded_by": {
+    "source": "TESS-SPOC",
+    "time": 1684.001777045715,
+    "depth_ppm": 400.035143485078,
+    "err_ppm": 162.24533728820748
+   },
+   "n_other_epochs_tested": 1
+  },
+  {
+   "n": 25,
+   "period": 42.360510628706336,
+   "allowed": false,
+   "excluded_by": {
+    "source": "TESS-SPOC",
+    "time": 1685.766798321911,
+    "depth_ppm": 95.01507142406496,
+    "err_ppm": 172.05738827222686
+   },
+   "n_other_epochs_tested": 1
+  },
+  {
+   "n": 26,
+   "period": 40.731260219909935,
+   "allowed": false,
+   "excluded_by": {
+    "source": "TESS-SPOC",
+    "time": 1687.3960487307074,
+    "depth_ppm": -214.64529347836603,
+    "err_ppm": 193.83382549724013
+   },
+   "n_other_epochs_tested": 1
+  },
+  {
+   "n": 27,
+   "period": 39.22269502657994,
+   "allowed": false,
+   "excluded_by": {
+    "source": "TESS-SPOC",
+    "time": 1688.9046139240374,
+    "depth_ppm": -251.00130556321432,
+    "err_ppm": 203.74655014947618
+   },
+   "n_other_epochs_tested": 1
+  },
+  {
+   "n": 28,
+   "period": 37.82188448991637,
+   "allowed": false,
+   "excluded_by": {
+    "source": "TESS-SPOC",
+    "time": 1690.305424460701,
+    "depth_ppm": 503.99439609660755,
+    "err_ppm": 186.62835919041632
+   },
+   "n_other_epochs_tested": 1
+  },
+  {
+   "n": 29,
+   "period": 36.51768157647098,
+   "allowed": false,
+   "excluded_by": {
+    "source": "TESS-SPOC",
+    "time": 1691.6096273741464,
+    "depth_ppm": -93.20213045538317,
+    "err_ppm": 182.84435227144206
+   },
+   "n_other_epochs_tested": 1
+  },
+  {
+   "n": 30,
+   "period": 35.300425523921945,
+   "allowed": false,
+   "excluded_by": {
+    "source": "TESS-SPOC",
+    "time": 1692.8268834266955,
+    "depth_ppm": -1025.5021710570134,
+    "err_ppm": 178.87317094329657
+   },
+   "n_other_epochs_tested": 1
+  },
+  {
+   "n": 31,
+   "period": 34.16170211992446,
+   "allowed": false,
+   "excluded_by": {
+    "source": "TESS-SPOC",
+    "time": 1693.9656068306929,
+    "depth_ppm": -478.4998883294866,
+    "err_ppm": 202.1368306105997
+   },
+   "n_other_epochs_tested": 1
+  },
+  {
+   "n": 32,
+   "period": 33.09414892867682,
+   "allowed": false,
+   "excluded_by": {
+    "source": "TESS-SPOC",
+    "time": 1695.0331600219406,
+    "depth_ppm": -178.62188646311506,
+    "err_ppm": 152.4373600388557
+   },
+   "n_other_epochs_tested": 1
+  },
+  {
+   "n": 33,
+   "period": 32.09129593083813,
+   "allowed": false,
+   "excluded_by": {
+    "source": "TESS-SPOC",
+    "time": 2819.2313705991137,
+    "depth_ppm": 57.28268396243408,
+    "err_ppm": 157.3510370151937
+   },
+   "n_other_epochs_tested": 1
+  },
+  {
+   "n": 34,
+   "period": 31.147434285813482,
+   "allowed": false,
+   "excluded_by": {
+    "source": "TESS-SPOC",
+    "time": 2444.5182975243274,
+    "depth_ppm": -212.62881882533335,
+    "err_ppm": 167.23193363227622
+   },
+   "n_other_epochs_tested": 1
+  },
+  {
+   "n": 35,
+   "period": 30.257507591933095,
+   "allowed": false,
+   "excluded_by": {
+    "source": "TESS-SPOC",
+    "time": 2424.0499835650785,
+    "depth_ppm": -111.17505098601211,
+    "err_ppm": 167.07994565293646
+   },
+   "n_other_epochs_tested": 1
+  },
+  {
+   "n": 36,
+   "period": 29.417021269934953,
+   "allowed": false,
+   "excluded_by": {
+    "source": "TESS-SPOC",
+    "time": 1698.7102876806823,
+    "depth_ppm": -846.5004219058159,
+    "err_ppm": 470.2691886458478
+   },
+   "n_other_epochs_tested": 1
+  },
+  {
+   "n": 37,
+   "period": 28.621966641017792,
+   "allowed": false,
+   "excluded_by": {
+    "source": "TESS-SPOC",
+    "time": 1699.5053423095997,
+    "depth_ppm": 7.607982087876053,
+    "err_ppm": 139.21349693915275
+   },
+   "n_other_epochs_tested": 1
+  },
+  {
+   "n": 38,
+   "period": 27.868756992569956,
+   "allowed": false,
+   "excluded_by": {
+    "source": "TESS-SPOC",
+    "time": 1700.2585519580475,
+    "depth_ppm": -274.2190705642411,
+    "err_ppm": 131.63700358007108
+   },
+   "n_other_epochs_tested": 1
+  },
+  {
+   "n": 39,
+   "period": 27.154173479939956,
+   "allowed": false,
+   "excluded_by": {
+    "source": "TESS-SPOC",
+    "time": 1700.9731354706773,
+    "depth_ppm": 18.119770557101234,
+    "err_ppm": 145.73935680129594
+   },
+   "n_other_epochs_tested": 1
+  },
+  {
+   "n": 40,
+   "period": 26.47531914294146,
+   "allowed": false,
+   "excluded_by": {
+    "source": "TESS-SPOC",
+    "time": 1701.6519898076758,
+    "depth_ppm": -173.98436872873015,
+    "err_ppm": 188.01588205928599
+   },
+   "n_other_epochs_tested": 1
+  },
+  {
+   "n": 41,
+   "period": 25.829579651650203,
+   "allowed": false,
+   "excluded_by": {
+    "source": "TESS-SPOC",
+    "time": 1702.2977292989672,
+    "depth_ppm": 648.0905941683712,
+    "err_ppm": 157.1845539734891
+   },
+   "n_other_epochs_tested": 1
+  },
+  {
+   "n": 42,
+   "period": 25.214589659944245,
+   "allowed": false,
+   "excluded_by": {
+    "source": "TESS-SPOC",
+    "time": 1702.912719290673,
+    "depth_ppm": -77.00806624610922,
+    "err_ppm": 196.73038318682524
+   },
+   "n_other_epochs_tested": 1
+  },
+  {
+   "n": 43,
+   "period": 24.62820385389903,
+   "allowed": false,
+   "excluded_by": {
+    "source": "TESS-SPOC",
+    "time": 1703.4991050967183,
+    "depth_ppm": 554.8658162233266,
+    "err_ppm": 150.9228165914267
+   },
+   "n_other_epochs_tested": 1
+  },
+  {
+   "n": 44,
+   "period": 24.0684719481286,
+   "allowed": false,
+   "excluded_by": {
+    "source": "TESS-SPOC",
+    "time": 1704.0588370024889,
+    "depth_ppm": 93.41753294800358,
+    "err_ppm": 174.06903676997834
+   },
+   "n_other_epochs_tested": 1
+  },
+  {
+   "n": 45,
+   "period": 23.533617015947964,
+   "allowed": false,
+   "excluded_by": {
+    "source": "TESS-SPOC",
+    "time": 1704.5936919346693,
+    "depth_ppm": -684.8196052533506,
+    "err_ppm": 164.53255630467282
+   },
+   "n_other_epochs_tested": 1
+  },
+  {
+   "n": 46,
+   "period": 23.02201664603605,
+   "allowed": false,
+   "excluded_by": {
+    "source": "TESS-SPOC",
+    "time": 1705.1052923045813,
+    "depth_ppm": 276.81593581885267,
+    "err_ppm": 175.41264965866793
+   },
+   "n_other_epochs_tested": 1
+  },
+  {
+   "n": 47,
+   "period": 22.532186504631028,
+   "allowed": false,
+   "excluded_by": {
+    "source": "TESS-SPOC",
+    "time": 1705.5951224459864,
+    "depth_ppm": 18.27616931060483,
+    "err_ppm": 182.90049893185756
+   },
+   "n_other_epochs_tested": 1
+  },
+  {
+   "n": 48,
+   "period": 22.062765952451215,
+   "allowed": false,
+   "excluded_by": {
+    "source": "TESS-SPOC",
+    "time": 1684.001777045715,
+    "depth_ppm": 400.035143485078,
+    "err_ppm": 162.24533728820748
+   },
+   "n_other_epochs_tested": 1
+  },
+  {
+   "n": 49,
+   "period": 21.612505422809352,
+   "allowed": false,
+   "excluded_by": {
+    "source": "TESS-SPOC",
+    "time": 1684.9022981049986,
+    "depth_ppm": 932.0241920129923,
+    "err_ppm": 134.2389666990975
+   },
+   "n_other_epochs_tested": 1
+  },
+  {
+   "n": 50,
+   "period": 21.180255314353168,
+   "allowed": false,
+   "excluded_by": {
+    "source": "TESS-SPOC",
+    "time": 1685.766798321911,
+    "depth_ppm": 95.01507142406496,
+    "err_ppm": 172.05738827222686
+   },
+   "n_other_epochs_tested": 1
+  },
+  {
+   "n": 51,
+   "period": 20.76495619054232,
+   "allowed": false,
+   "excluded_by": {
+    "source": "TESS-SPOC",
+    "time": 1686.5973965695327,
+    "depth_ppm": -304.81058272990856,
+    "err_ppm": 217.27310168845372
+   },
+   "n_other_epochs_tested": 1
+  },
+  {
+   "n": 52,
+   "period": 20.365630109954967,
+   "allowed": false,
+   "excluded_by": {
+    "source": "TESS-SPOC",
+    "time": 1687.3960487307074,
+    "depth_ppm": -214.64529347836603,
+    "err_ppm": 193.83382549724013
+   },
+   "n_other_epochs_tested": 1
+  },
+  {
+   "n": 53,
+   "period": 19.981372938069025,
+   "allowed": false,
+   "excluded_by": {
+    "source": "TESS-SPOC",
+    "time": 1688.1645630744792,
+    "depth_ppm": 107.85297053739207,
+    "err_ppm": 156.75261446881694
+   },
+   "n_other_epochs_tested": 1
+  },
+  {
+   "n": 54,
+   "period": 19.61134751328997,
+   "allowed": false,
+   "excluded_by": {
+    "source": "TESS-SPOC",
+    "time": 1688.9046139240374,
+    "depth_ppm": -251.00130556321432,
+    "err_ppm": 203.74655014947618
+   },
+   "n_other_epochs_tested": 1
+  },
+  {
+   "n": 55,
+   "period": 19.25477755850288,
+   "allowed": false,
+   "excluded_by": {
+    "source": "TESS-SPOC",
+    "time": 1689.6177538336117,
+    "depth_ppm": -121.92331593552375,
+    "err_ppm": 213.25911935469446
+   },
+   "n_other_epochs_tested": 1
+  },
+  {
+   "n": 56,
+   "period": 18.910942244958186,
+   "allowed": false,
+   "excluded_by": {
+    "source": "TESS-SPOC",
+    "time": 1690.305424460701,
+    "depth_ppm": 503.99439609660755,
+    "err_ppm": 186.62835919041632
+   },
+   "n_other_epochs_tested": 1
+  },
+  {
+   "n": 57,
+   "period": 18.57917132837997,
+   "allowed": false,
+   "excluded_by": {
+    "source": "TESS-SPOC",
+    "time": 1690.9689662938574,
+    "depth_ppm": -124.1618600111849,
+    "err_ppm": 172.16431071231386
+   },
+   "n_other_epochs_tested": 1
+  },
+  {
+   "n": 58,
+   "period": 18.25884078823549,
+   "allowed": false,
+   "excluded_by": {
+    "source": "TESS-SPOC",
+    "time": 1691.6096273741464,
+    "depth_ppm": -93.20213045538317,
+    "err_ppm": 182.84435227144206
+   },
+   "n_other_epochs_tested": 1
+  },
+  {
+   "n": 59,
+   "period": 17.949368910468785,
+   "allowed": false,
+   "excluded_by": {
+    "source": "TESS-SPOC",
+    "time": 1692.2285711296797,
+    "depth_ppm": -22.95318954570469,
+    "err_ppm": 191.47860835975135
+   },
+   "n_other_epochs_tested": 1
+  },
+  {
+   "n": 60,
+   "period": 17.650212761960972,
+   "allowed": false,
+   "excluded_by": {
+    "source": "TESS-SPOC",
+    "time": 1692.8268834266955,
+    "depth_ppm": -1025.5021710570134,
+    "err_ppm": 178.87317094329657
+   },
+   "n_other_epochs_tested": 1
+  },
+  {
+   "n": 61,
+   "period": 17.36086501176489,
+   "allowed": false,
+   "excluded_by": {
+    "source": "TESS-SPOC",
+    "time": 1693.4055789270876,
+    "depth_ppm": 1157.750661761936,
+    "err_ppm": 168.3765887533995
+   },
+   "n_other_epochs_tested": 1
+  },
+  {
+   "n": 62,
+   "period": 17.08085105996223,
+   "allowed": false,
+   "excluded_by": {
+    "source": "TESS-SPOC",
+    "time": 1693.9656068306929,
+    "depth_ppm": -478.4998883294866,
+    "err_ppm": 202.1368306105997
+   },
+   "n_other_epochs_tested": 1
+  },
+  {
+   "n": 63,
+   "period": 16.80972643996283,
+   "allowed": false,
+   "excluded_by": {
+    "source": "TESS-SPOC",
+    "time": 1694.5078560706918,
+    "depth_ppm": 562.7842360109714,
+    "err_ppm": 151.5413528032257
+   },
+   "n_other_epochs_tested": 1
+  },
+  {
+   "n": 64,
+   "period": 16.54707446433841,
+   "allowed": false,
+   "excluded_by": {
+    "source": "TESS-SPOC",
+    "time": 1695.0331600219406,
+    "depth_ppm": -178.62188646311506,
+    "err_ppm": 152.4373600388557
+   },
+   "n_other_epochs_tested": 1
+  },
+  {
+   "n": 65,
+   "period": 16.292504087963973,
+   "allowed": false,
+   "excluded_by": {
+    "source": "TESS-SPOC",
+    "time": 1695.5423007746895,
+    "depth_ppm": 114.35993765929186,
+    "err_ppm": 154.6924308642542
+   },
+   "n_other_epochs_tested": 1
+  },
+  {
+   "n": 66,
+   "period": 16.045647965419064,
+   "allowed": false,
+   "excluded_by": {
+    "source": "TESS-SPOC",
+    "time": 1712.0816609851984,
+    "depth_ppm": -74.29077227993908,
+    "err_ppm": 187.3571393772803
+   },
+   "n_other_epochs_tested": 1
+  },
+  {
+   "n": 67,
+   "period": 15.80616068235311,
+   "allowed": false,
+   "excluded_by": {
+    "source": "TESS-SPOC",
+    "time": 1712.3211482682643,
+    "depth_ppm": 395.16280530271786,
+    "err_ppm": 172.4553764591941
+   },
+   "n_other_epochs_tested": 1
+  },
+  {
+   "n": 68,
+   "period": 15.573717142906741,
+   "allowed": false,
+   "excluded_by": {
+    "source": "TESS-SPOC",
+    "time": 1712.5535918077105,
+    "depth_ppm": -516.7091870651452,
+    "err_ppm": 149.93417094267278
+   },
+   "n_other_epochs_tested": 1
+  },
+  {
+   "n": 69,
+   "period": 15.348011097357368,
+   "allowed": false,
+   "excluded_by": {
+    "source": "TESS-SPOC",
+    "time": 1712.77929785326,
+    "depth_ppm": 273.25177008852285,
+    "err_ppm": 168.1928191959667
+   },
+   "n_other_epochs_tested": 1
+  },
+  {
+   "n": 70,
+   "period": 15.128753795966547,
+   "allowed": false,
+   "excluded_by": {
+    "source": "TESS-SPOC",
+    "time": 1712.9985551546508,
+    "depth_ppm": -3.277141778834647,
+    "err_ppm": 168.23907080179293
+   },
+   "n_other_epochs_tested": 1
+  },
+  {
+   "n": 71,
+   "period": 14.915672756586737,
+   "allowed": false,
+   "excluded_by": {
+    "source": "TESS-SPOC",
+    "time": 1713.2116361940307,
+    "depth_ppm": -188.53991623446476,
+    "err_ppm": 149.78807459236998
+   },
+   "n_other_epochs_tested": 2
+  },
+  {
+   "n": 72,
+   "period": 14.708510634967476,
+   "allowed": false,
+   "excluded_by": {
+    "source": "TESS-SPOC",
+    "time": 1684.001777045715,
+    "depth_ppm": 400.035143485078,
+    "err_ppm": 162.24533728820748
+   },
+   "n_other_epochs_tested": 1
+  },
+  {
+   "n": 73,
+   "period": 14.507024187913128,
+   "allowed": false,
+   "excluded_by": {
+    "source": "TESS-SPOC",
+    "time": 1684.606236386878,
+    "depth_ppm": -803.8108782452147,
+    "err_ppm": 170.47361387704348
+   },
+   "n_other_epochs_tested": 1
+  },
+  {
+   "n": 74,
+   "period": 14.310983320508896,
+   "allowed": false,
+   "excluded_by": {
+    "source": "TESS-SPOC",
+    "time": 1685.1943589890907,
+    "depth_ppm": -157.43825629721542,
+    "err_ppm": 185.35894774258793
+   },
+   "n_other_epochs_tested": 1
+  },
+  {
+   "n": 75,
+   "period": 14.120170209568778,
+   "allowed": false,
+   "excluded_by": {
+    "source": "TESS-SPOC",
+    "time": 1685.766798321911,
+    "depth_ppm": 95.01507142406496,
+    "err_ppm": 172.05738827222686
+   },
+   "n_other_epochs_tested": 1
+  },
+  {
+   "n": 76,
+   "period": 13.934378496284978,
+   "allowed": false,
+   "excluded_by": {
+    "source": "TESS-SPOC",
+    "time": 1686.3241734617625,
+    "depth_ppm": 62.36124103242702,
+    "err_ppm": 175.65502198237155
+   },
+   "n_other_epochs_tested": 1
+  },
+  {
+   "n": 77,
+   "period": 13.753412541787771,
+   "allowed": false,
+   "excluded_by": {
+    "source": "TESS-SPOC",
+    "time": 1686.867071325254,
+    "depth_ppm": 142.79709510855997,
+    "err_ppm": 170.37792747876955
+   },
+   "n_other_epochs_tested": 1
+  },
+  {
+   "n": 78,
+   "period": 13.577086739969978,
+   "allowed": false,
+   "excluded_by": {
+    "source": "TESS-SPOC",
+    "time": 1687.3960487307074,
+    "depth_ppm": -214.64529347836603,
+    "err_ppm": 193.83382549724013
+   },
+   "n_other_epochs_tested": 1
+  },
+  {
+   "n": 79,
+   "period": 13.405224882502004,
+   "allowed": false,
+   "excluded_by": {
+    "source": "TESS-SPOC",
+    "time": 1687.9116343031114,
+    "depth_ppm": -20.501075242540523,
+    "err_ppm": 183.75238347750158
+   },
+   "n_other_epochs_tested": 1
+  },
+  {
+   "n": 80,
+   "period": 13.23765957147073,
+   "allowed": false,
+   "excluded_by": {
+    "source": "TESS-SPOC",
+    "time": 1688.4143302362052,
+    "depth_ppm": 327.84404763130937,
+    "err_ppm": 127.58653989377537
+   },
+   "n_other_epochs_tested": 1
+  },
+  {
+   "n": 81,
+   "period": 13.074231675526645,
+   "allowed": false,
+   "excluded_by": {
+    "source": "TESS-SPOC",
+    "time": 1688.9046139240374,
+    "depth_ppm": -251.00130556321432,
+    "err_ppm": 203.74655014947618
+   },
+   "n_other_epochs_tested": 1
+  },
+  {
+   "n": 82,
+   "period": 12.914789825825101,
+   "allowed": false,
+   "excluded_by": {
+    "source": "TESS-SPOC",
+    "time": 1689.382939473142,
+    "depth_ppm": 768.3904723332357,
+    "err_ppm": 181.07518410210804
+   },
+   "n_other_epochs_tested": 1
+  },
+  {
+   "n": 83,
+   "period": 12.759189948405522,
+   "allowed": false,
+   "excluded_by": {
+    "source": "TESS-SPOC",
+    "time": 1689.8497391054009,
+    "depth_ppm": -1147.8162034116447,
+    "err_ppm": 185.61080323541495
+   },
+   "n_other_epochs_tested": 1
+  },
+  {
+   "n": 84,
+   "period": 12.607294829972123,
+   "allowed": false,
+   "excluded_by": {
+    "source": "TESS-SPOC",
+    "time": 1690.305424460701,
+    "depth_ppm": 503.99439609660755,
+    "err_ppm": 186.62835919041632
+   },
+   "n_other_epochs_tested": 1
+  },
+  {
+   "n": 85,
+   "period": 12.458973714325392,
+   "allowed": false,
+   "excluded_by": {
+    "source": "TESS-SPOC",
+    "time": 1690.7503878076411,
+    "depth_ppm": -262.64727615366024,
+    "err_ppm": 164.31391301057232
+   },
+   "n_other_epochs_tested": 1
+  },
+  {
+   "n": 86,
+   "period": 12.314101926949515,
+   "allowed": false,
+   "excluded_by": {
+    "source": "TESS-SPOC",
+    "time": 1691.1850031697688,
+    "depth_ppm": 44.5509950708356,
+    "err_ppm": 134.25295876141388
+   },
+   "n_other_epochs_tested": 1
+  },
+  {
+   "n": 87,
+   "period": 12.172560525490326,
+   "allowed": false,
+   "excluded_by": {
+    "source": "TESS-SPOC",
+    "time": 1691.6096273741464,
+    "depth_ppm": -93.20213045538317,
+    "err_ppm": 182.84435227144206
+   },
+   "n_other_epochs_tested": 1
+  },
+  {
+   "n": 88,
+   "period": 12.0342359740643,
+   "allowed": false,
+   "excluded_by": {
+    "source": "TESS-SPOC",
+    "time": 1692.0246010284245,
+    "depth_ppm": -602.4663293382471,
+    "err_ppm": 168.8455213523011
+   },
+   "n_other_epochs_tested": 1
+  },
+  {
+   "n": 89,
+   "period": 11.89901983952425,
+   "allowed": false,
+   "excluded_by": {
+    "source": "TESS-SPOC",
+    "time": 1692.4302494320445,
+    "depth_ppm": 1097.1074799295266,
+    "err_ppm": 179.53378875983378
+   },
+   "n_other_epochs_tested": 1
+  },
+  {
+   "n": 90,
+   "period": 11.766808507973982,
+   "allowed": false,
+   "excluded_by": {
+    "source": "TESS-SPOC",
+    "time": 1692.8268834266955,
+    "depth_ppm": -1025.5021710570134,
+    "err_ppm": 178.87317094329657
+   },
+   "n_other_epochs_tested": 1
+  },
+  {
+   "n": 91,
+   "period": 11.637502919974267,
+   "allowed": false,
+   "excluded_by": {
+    "source": "TESS-SPOC",
+    "time": 1693.2148001906946,
+    "depth_ppm": 274.13519342611716,
+    "err_ppm": 221.6629048796185
+   },
+   "n_other_epochs_tested": 1
+  },
+  {
+   "n": 92,
+   "period": 11.511008323018025,
+   "allowed": false,
+   "excluded_by": {
+    "source": "TESS-SPOC",
+    "time": 1693.5942839815632,
+    "depth_ppm": 181.22987192503714,
+    "err_ppm": 210.38419017454711
+   },
+   "n_other_epochs_tested": 1
+  },
+  {
+   "n": 93,
+   "period": 11.387234039974821,
+   "allowed": false,
+   "excluded_by": {
+    "source": "TESS-SPOC",
+    "time": 1693.9656068306929,
+    "depth_ppm": -478.4998883294866,
+    "err_ppm": 202.1368306105997
+   },
+   "n_other_epochs_tested": 1
+  },
+  {
+   "n": 94,
+   "period": 11.266093252315514,
+   "allowed": false,
+   "excluded_by": {
+    "source": "TESS-SPOC",
+    "time": 1694.3290291936707,
+    "depth_ppm": 178.24198044558148,
+    "err_ppm": 191.80959133529433
+   },
+   "n_other_epochs_tested": 1
+  },
+  {
+   "n": 95,
+   "period": 11.147502797027983,
+   "allowed": false,
+   "excluded_by": {
+    "source": "TESS-SPOC",
+    "time": 1694.6848005595334,
+    "depth_ppm": 224.11261719201826,
+    "err_ppm": 183.86591725766857
+   },
+   "n_other_epochs_tested": 1
+  },
+  {
+   "n": 96,
+   "period": 11.031382976225608,
+   "allowed": false,
+   "excluded_by": {
+    "source": "TESS-SPOC",
+    "time": 1684.001777045715,
+    "depth_ppm": 400.035143485078,
+    "err_ppm": 162.24533728820748
+   },
+   "n_other_epochs_tested": 1
+  },
+  {
+   "n": 97,
+   "period": 10.91765737853256,
+   "allowed": false,
+   "excluded_by": {
+    "source": "TESS-SPOC",
+    "time": 1684.456679436487,
+    "depth_ppm": -629.8721646845751,
+    "err_ppm": 160.58672929192846
+   },
+   "n_other_epochs_tested": 1
+  },
+  {
+   "n": 98,
+   "period": 10.806252711404676,
+   "allowed": false,
+   "excluded_by": {
+    "source": "TESS-SPOC",
+    "time": 1684.9022981049986,
+    "depth_ppm": 932.0241920129923,
+    "err_ppm": 134.2389666990975
+   },
+   "n_other_epochs_tested": 1
+  },
+  {
+   "n": 99,
+   "period": 10.69709864361271,
+   "allowed": false,
+   "excluded_by": {
+    "source": "TESS-SPOC",
+    "time": 1685.3389143761665,
+    "depth_ppm": -438.3878198236379,
+    "err_ppm": 188.76302111750206
+   },
+   "n_other_epochs_tested": 1
+  },
+  {
+   "n": 100,
+   "period": 10.590127657176584,
+   "allowed": false,
+   "excluded_by": {
+    "source": "TESS-SPOC",
+    "time": 1685.766798321911,
+    "depth_ppm": 95.01507142406496,
+    "err_ppm": 172.05738827222686
+   },
+   "n_other_epochs_tested": 1
+  },
+  {
+   "n": 101,
+   "period": 10.485274908095628,
+   "allowed": false,
+   "excluded_by": {
+    "source": "TESS-SPOC",
+    "time": 1686.186209318235,
+    "depth_ppm": -269.77333679623075,
+    "err_ppm": 120.33305769765843
+   },
+   "n_other_epochs_tested": 1
+  },
+  {
+   "n": 102,
+   "period": 10.38247809527116,
+   "allowed": false,
+   "excluded_by": {
+    "source": "TESS-SPOC",
+    "time": 1686.5973965695327,
+    "depth_ppm": -304.81058272990856,
+    "err_ppm": 217.27310168845372
+   },
+   "n_other_epochs_tested": 1
+  },
+  {
+   "n": 103,
+   "period": 10.281677337064645,
+   "allowed": false,
+   "excluded_by": {
+    "source": "TESS-SPOC",
+    "time": 1687.0005996023588,
+    "depth_ppm": 568.4070717453249,
+    "err_ppm": 126.48433673397645
+   },
+   "n_other_epochs_tested": 1
+  },
+  {
+   "n": 104,
+   "period": 10.182815054977484,
+   "allowed": false,
+   "excluded_by": {
+    "source": "TESS-SPOC",
+    "time": 1687.3960487307074,
+    "depth_ppm": -214.64529347836603,
+    "err_ppm": 193.83382549724013
+   },
+   "n_other_epochs_tested": 1
+  },
+  {
+   "n": 105,
+   "period": 10.085835863977698,
+   "allowed": false,
+   "excluded_by": {
+    "source": "TESS-SPOC",
+    "time": 1687.7839654947065,
+    "depth_ppm": -521.8515867262407,
+    "err_ppm": 146.30503501021073
+   },
+   "n_other_epochs_tested": 1
+  },
+  {
+   "n": 106,
+   "period": 9.990686469034513,
+   "allowed": false,
+   "excluded_by": {
+    "source": "TESS-SPOC",
+    "time": 1688.1645630744792,
+    "depth_ppm": 107.85297053739207,
+    "err_ppm": 156.75261446881694
+   },
+   "n_other_epochs_tested": 1
+  },
+  {
+   "n": 107,
+   "period": 9.89731556745475,
+   "allowed": false,
+   "excluded_by": {
+    "source": "TESS-SPOC",
+    "time": 1688.5380466807983,
+    "depth_ppm": -153.43451382465733,
+    "err_ppm": 139.48062128658918
+   },
+   "n_other_epochs_tested": 1
+  },
+  {
+   "n": 108,
+   "period": 9.805673756644985,
+   "allowed": false,
+   "excluded_by": {
+    "source": "TESS-SPOC",
+    "time": 1688.9046139240374,
+    "depth_ppm": -251.00130556321432,
+    "err_ppm": 203.74655014947618
+   },
+   "n_other_epochs_tested": 1
+  },
+  {
+   "n": 109,
+   "period": 9.715713446950994,
+   "allowed": false,
+   "excluded_by": {
+    "source": "TESS-SPOC",
+    "time": 1689.2644551628134,
+    "depth_ppm": 445.8934514659507,
+    "err_ppm": 221.88151744311455
+   },
+   "n_other_epochs_tested": 1
+  },
+  {
+   "n": 110,
+   "period": 9.62738877925144,
+   "allowed": false,
+   "excluded_by": {
+    "source": "TESS-SPOC",
+    "time": 1689.6177538336117,
+    "depth_ppm": -121.92331593552375,
+    "err_ppm": 213.25911935469446
+   },
+   "n_other_epochs_tested": 1
+  },
+  {
+   "n": 111,
+   "period": 9.540655547005931,
+   "allowed": false,
+   "excluded_by": {
+    "source": "TESS-SPOC",
+    "time": 1689.9646867625936,
+    "depth_ppm": -629.757194956837,
+    "err_ppm": 215.6184478446824
+   },
+   "n_other_epochs_tested": 1
+  },
+  {
+   "n": 112,
+   "period": 9.455471122479093,
+   "allowed": false,
+   "excluded_by": {
+    "source": "TESS-SPOC",
+    "time": 1690.305424460701,
+    "depth_ppm": 503.99439609660755,
+    "err_ppm": 186.62835919041632
+   },
+   "n_other_epochs_tested": 1
+  },
+  {
+   "n": 113,
+   "period": 9.371794386881932,
+   "allowed": false,
+   "excluded_by": {
+    "source": "TESS-SPOC",
+    "time": 1690.6401314030895,
+    "depth_ppm": -14.445957644548812,
+    "err_ppm": 161.8298486119728
+   },
+   "n_other_epochs_tested": 1
+  },
+  {
+   "n": 114,
+   "period": 9.289585664189985,
+   "allowed": false,
+   "excluded_by": {
+    "source": "TESS-SPOC",
+    "time": 1690.9689662938574,
+    "depth_ppm": -124.1618600111849,
+    "err_ppm": 172.16431071231386
+   },
+   "n_other_epochs_tested": 1
+  },
+  {
+   "n": 115,
+   "period": 9.20880665841442,
+   "allowed": false,
+   "excluded_by": {
+    "source": "TESS-SPOC",
+    "time": 1691.2920823169597,
+    "depth_ppm": 128.4098034867176,
+    "err_ppm": 130.80589912855214
+   },
+   "n_other_epochs_tested": 1
+  },
+  {
+   "n": 116,
+   "period": 9.129420394117744,
+   "allowed": false,
+   "excluded_by": {
+    "source": "TESS-SPOC",
+    "time": 1691.6096273741464,
+    "depth_ppm": -93.20213045538317,
+    "err_ppm": 182.84435227144206
+   },
+   "n_other_epochs_tested": 1
+  },
+  {
+   "n": 117,
+   "period": 9.051391159979985,
+   "allowed": false,
+   "excluded_by": {
+    "source": "TESS-SPOC",
+    "time": 1691.9217443106975,
+    "depth_ppm": -279.24287386493774,
+    "err_ppm": 174.1808117286162
+   },
+   "n_other_epochs_tested": 1
+  },
+  {
+   "n": 118,
+   "period": 8.974684455234392,
+   "allowed": false,
+   "excluded_by": {
+    "source": "TESS-SPOC",
+    "time": 1692.2285711296797,
+    "depth_ppm": -22.95318954570469,
+    "err_ppm": 191.47860835975135
+   },
+   "n_other_epochs_tested": 1
+  },
+  {
+   "n": 119,
+   "period": 8.899266938803851,
+   "allowed": false,
+   "excluded_by": {
+    "source": "TESS-SPOC",
+    "time": 1692.530241195402,
+    "depth_ppm": 957.635544480917,
+    "err_ppm": 167.21771857796924
+   },
+   "n_other_epochs_tested": 1
+  },
+  {
+   "n": 120,
+   "period": 8.825106380980486,
+   "allowed": false,
+   "excluded_by": {
+    "source": "TESS-SPOC",
+    "time": 1684.001777045715,
+    "depth_ppm": 400.035143485078,
+    "err_ppm": 162.24533728820748
+   },
+   "n_other_epochs_tested": 1
+  },
+  {
+   "n": 121,
+   "period": 8.75217161750131,
+   "allowed": false,
+   "excluded_by": {
+    "source": "TESS-SPOC",
+    "time": 1684.366450863111,
+    "depth_ppm": -316.10605575560504,
+    "err_ppm": 181.56873564516545
+   },
+   "n_other_epochs_tested": 1
+  },
+  {
+   "n": 122,
+   "period": 8.680432505882445,
+   "allowed": false,
+   "excluded_by": {
+    "source": "TESS-SPOC",
+    "time": 1684.7251464212052,
+    "depth_ppm": -3.6399746244919484,
+    "err_ppm": 183.90989593169388
+   },
+   "n_other_epochs_tested": 1
+  },
+  {
+   "n": 123,
+   "period": 8.6098598838834,
+   "allowed": false,
+   "excluded_by": {
+    "source": "TESS-SPOC",
+    "time": 1685.0780095312005,
+    "depth_ppm": 656.2254822237712,
+    "err_ppm": 145.32561384702464
+   },
+   "n_other_epochs_tested": 1
+  },
+  {
+   "n": 124,
+   "period": 8.540425529981116,
+   "allowed": false,
+   "excluded_by": {
+    "source": "TESS-SPOC",
+    "time": 1685.4251813007118,
+    "depth_ppm": -414.84094301869055,
+    "err_ppm": 192.44418772156783
+   },
+   "n_other_epochs_tested": 1
+  },
+  {
+   "n": 125,
+   "period": 8.472102125741266,
+   "allowed": false,
+   "excluded_by": {
+    "source": "TESS-SPOC",
+    "time": 1685.766798321911,
+    "depth_ppm": 95.01507142406496,
+    "err_ppm": 172.05738827222686
+   },
+   "n_other_epochs_tested": 1
+  },
+  {
+   "n": 126,
+   "period": 8.404863219981415,
+   "allowed": false,
+   "excluded_by": {
+    "source": "TESS-SPOC",
+    "time": 1686.1029928507103,
+    "depth_ppm": -392.05460614111234,
+    "err_ppm": 124.29315395057957
+   },
+   "n_other_epochs_tested": 1
+  },
+  {
+   "n": 127,
+   "period": 8.338683194627231,
+   "allowed": false,
+   "excluded_by": {
+    "source": "TESS-SPOC",
+    "time": 1686.4338929774813,
+    "depth_ppm": -45.46139942407379,
+    "err_ppm": 185.37941769632639
+   },
+   "n_other_epochs_tested": 1
+  },
+  {
+   "n": 128,
+   "period": 8.273537232169206,
+   "allowed": false,
+   "excluded_by": {
+    "source": "TESS-SPOC",
+    "time": 1686.7596227897714,
+    "depth_ppm": -179.0429821698636,
+    "err_ppm": 173.0879177110732
+   },
+   "n_other_epochs_tested": 1
+  },
+  {
+   "n": 129,
+   "period": 8.20940128463301,
+   "allowed": false,
+   "excluded_by": {
+    "source": "TESS-SPOC",
+    "time": 1687.0803025274522,
+    "depth_ppm": 710.5436268066701,
+    "err_ppm": 153.64875663355792
+   },
+   "n_other_epochs_tested": 1
+  },
+  {
+   "n": 130,
+   "period": 8.146252043981987,
+   "allowed": false,
+   "excluded_by": {
+    "source": "TESS-SPOC",
+    "time": 1687.3960487307074,
+    "depth_ppm": -214.64529347836603,
+    "err_ppm": 193.83382549724013
+   },
+   "n_other_epochs_tested": 1
+  },
+  {
+   "n": 131,
+   "period": 8.084066913875255,
+   "allowed": false,
+   "excluded_by": {
+    "source": "TESS-SPOC",
+    "time": 1687.706974381241,
+    "depth_ppm": -640.7307084733693,
+    "err_ppm": 159.6382765093279
+   },
+   "n_other_epochs_tested": 1
+  },
+  {
+   "n": 132,
+   "period": 8.022823982709532,
+   "allowed": false,
+   "excluded_by": {
+    "source": "TESS-SPOC",
+    "time": 1688.0131890370697,
+    "depth_ppm": 445.85277718312,
+    "err_ppm": 185.62682845194928
+   },
+   "n_other_epochs_tested": 1
+  },
+  {
+   "n": 133,
+   "period": 7.962501997877131,
+   "allowed": false,
+   "excluded_by": {
+    "source": "TESS-SPOC",
+    "time": 1688.3147989612316,
+    "depth_ppm": 279.52149487120437,
+    "err_ppm": 165.64255639618523
+   },
+   "n_other_epochs_tested": 1
+  },
+  {
+   "n": 134,
+   "period": 7.903080341176555,
+   "allowed": false,
+   "excluded_by": {
+    "source": "TESS-SPOC",
+    "time": 1688.6119072447345,
+    "depth_ppm": -216.69467293639056,
+    "err_ppm": 138.17331333719594
+   },
+   "n_other_epochs_tested": 1
+  },
+  {
+   "n": 135,
+   "period": 7.844539005315988,
+   "allowed": false,
+   "excluded_by": {
+    "source": "TESS-SPOC",
+    "time": 1688.9046139240374,
+    "depth_ppm": -251.00130556321432,
+    "err_ppm": 203.74655014947618
+   },
+   "n_other_epochs_tested": 1
+  },
+  {
+   "n": 136,
+   "period": 7.7868585714533705,
+   "allowed": false,
+   "excluded_by": {
+    "source": "TESS-SPOC",
+    "time": 1689.1930160933505,
+    "depth_ppm": 184.0344874148858,
+    "err_ppm": 207.17627179044777
+   },
+   "n_other_epochs_tested": 1
+  },
+  {
+   "n": 137,
+   "period": 7.730020187720134,
+   "allowed": false,
+   "excluded_by": {
+    "source": "TESS-SPOC",
+    "time": 1689.4772080120167,
+    "depth_ppm": 862.3620781986751,
+    "err_ppm": 192.50647890545574
+   },
+   "n_other_epochs_tested": 1
+  },
+  {
+   "n": 138,
+   "period": 7.674005548678684,
+   "allowed": false,
+   "excluded_by": {
+    "source": "TESS-SPOC",
+    "time": 1689.757281207224,
+    "depth_ppm": -1170.8563779594394,
+    "err_ppm": 175.19860515741343
+   },
+   "n_other_epochs_tested": 1
+  },
+  {
+   "n": 139,
+   "period": 7.6187968756666065,
+   "allowed": false,
+   "excluded_by": {
+    "source": "TESS-SPOC",
+    "time": 1690.0333245722843,
+    "depth_ppm": -48.77699184802076,
+    "err_ppm": 231.38376399577092
+   },
+   "n_other_epochs_tested": 1
+  },
+  {
+   "n": 140,
+   "period": 7.564376897983274,
+   "allowed": false,
+   "excluded_by": {
+    "source": "TESS-SPOC",
+    "time": 1690.305424460701,
+    "depth_ppm": 503.99439609660755,
+    "err_ppm": 186.62835919041632
+   },
+   "n_other_epochs_tested": 1
+  },
+  {
+   "n": 141,
+   "period": 7.51072883487701,
+   "allowed": false,
+   "excluded_by": {
+    "source": "TESS-SPOC",
+    "time": 1690.5736647762324,
+    "depth_ppm": 110.21371646402488,
+    "err_ppm": 151.68848840518774
+   },
+   "n_other_epochs_tested": 1
+  },
+  {
+   "n": 142,
+   "period": 7.4578363782933685,
+   "allowed": false,
+   "excluded_by": {
+    "source": "TESS-SPOC",
+    "time": 1690.8381270591506,
+    "depth_ppm": -382.68669551466684,
+    "err_ppm": 164.93443960478777
+   },
+   "n_other_epochs_tested": 1
+  },
+  {
+   "n": 143,
+   "period": 7.4056836763472615,
+   "allowed": false,
+   "excluded_by": {
+    "source": "TESS-SPOC",
+    "time": 1691.098890568881,
+    "depth_ppm": 124.50348229575692,
+    "err_ppm": 137.96131423613627
+   },
+   "n_other_epochs_tested": 1
+  },
+  {
+   "n": 144,
+   "period": 7.354255317483738,
+   "allowed": false,
+   "excluded_by": {
+    "source": "TESS-SPOC",
+    "time": 1684.001777045715,
+    "depth_ppm": 400.035143485078,
+    "err_ppm": 162.24533728820748
+   },
+   "n_other_epochs_tested": 1
+  },
+  {
+   "n": 145,
+   "period": 7.3035363152941954,
+   "allowed": false,
+   "excluded_by": {
+    "source": "TESS-SPOC",
+    "time": 1684.3060910588522,
+    "depth_ppm": -89.78193425335235,
+    "err_ppm": 191.1484261547424
+   },
+   "n_other_epochs_tested": 1
+  },
+  {
+   "n": 146,
+   "period": 7.253512093956564,
+   "allowed": false,
+   "excluded_by": {
+    "source": "TESS-SPOC",
+    "time": 1684.606236386878,
+    "depth_ppm": -803.8108782452147,
+    "err_ppm": 170.47361387704348
+   },
+   "n_other_epochs_tested": 1
+  },
+  {
+   "n": 147,
+   "period": 7.2041684742697845,
+   "allowed": false,
+   "excluded_by": {
+    "source": "TESS-SPOC",
+    "time": 1684.9022981049986,
+    "depth_ppm": 932.0241920129923,
+    "err_ppm": 134.2389666990975
+   },
+   "n_other_epochs_tested": 1
+  },
+  {
+   "n": 148,
+   "period": 7.155491660254448,
+   "allowed": false,
+   "excluded_by": {
+    "source": "TESS-SPOC",
+    "time": 1685.1943589890907,
+    "depth_ppm": -157.43825629721542,
+    "err_ppm": 185.35894774258793
+   },
+   "n_other_epochs_tested": 1
+  },
+  {
+   "n": 149,
+   "period": 7.107468226293009,
+   "allowed": false,
+   "excluded_by": {
+    "source": "TESS-SPOC",
+    "time": 1685.4824995928593,
+    "depth_ppm": -368.69818142959423,
+    "err_ppm": 198.4448910673583
+   },
+   "n_other_epochs_tested": 1
+  },
+  {
+   "n": 150,
+   "period": 7.060085104784389,
+   "allowed": false,
+   "excluded_by": {
+    "source": "TESS-SPOC",
+    "time": 1685.766798321911,
+    "depth_ppm": 95.01507142406496,
+    "err_ppm": 172.05738827222686
+   },
+   "n_other_epochs_tested": 1
+  },
+  {
+   "n": 151,
+   "period": 7.013329574289128,
+   "allowed": false,
+   "excluded_by": {
+    "source": "TESS-SPOC",
+    "time": 1686.0473315048825,
+    "depth_ppm": -202.2504348013765,
+    "err_ppm": 129.149623141945
+   },
+   "n_other_epochs_tested": 1
+  },
+  {
+   "n": 152,
+   "period": 6.967189248142489,
+   "allowed": false,
+   "excluded_by": {
+    "source": "TESS-SPOC",
+    "time": 1686.3241734617625,
+    "depth_ppm": 62.36124103242702,
+    "err_ppm": 175.65502198237155
+   },
+   "n_other_epochs_tested": 1
+  },
+  {
+   "n": 153,
+   "period": 6.921652063514107,
+   "allowed": false,
+   "excluded_by": {
+    "source": "TESS-SPOC",
+    "time": 1686.5973965695327,
+    "depth_ppm": -304.81058272990856,
+    "err_ppm": 217.27310168845372
+   },
+   "n_other_epochs_tested": 1
+  },
+  {
+   "n": 154,
+   "period": 6.8767062708938855,
+   "allowed": false,
+   "excluded_by": {
+    "source": "TESS-SPOC",
+    "time": 1686.867071325254,
+    "depth_ppm": 142.79709510855997,
+    "err_ppm": 170.37792747876955
+   },
+   "n_other_epochs_tested": 1
+  },
+  {
+   "n": 155,
+   "period": 6.832340423984893,
+   "allowed": false,
+   "excluded_by": {
+    "source": "TESS-SPOC",
+    "time": 1687.1332664067081,
+    "depth_ppm": 887.2494659289964,
+    "err_ppm": 154.54333168019963
+   },
+   "n_other_epochs_tested": 1
+  },
+  {
+   "n": 156,
+   "period": 6.788543369984989,
+   "allowed": false,
+   "excluded_by": {
+    "source": "TESS-SPOC",
+    "time": 1687.3960487307074,
+    "depth_ppm": -214.64529347836603,
+    "err_ppm": 193.83382549724013
+   },
+   "n_other_epochs_tested": 1
+  },
+  {
+   "n": 157,
+   "period": 6.745304240239862,
+   "allowed": false,
+   "excluded_by": {
+    "source": "TESS-SPOC",
+    "time": 1687.655483509178,
+    "depth_ppm": -580.0695548044965,
+    "err_ppm": 161.63495464995987
+   },
+   "n_other_epochs_tested": 1
+  },
+  {
+   "n": 158,
+   "period": 6.702612441251002,
+   "allowed": false,
+   "excluded_by": {
+    "source": "TESS-SPOC",
+    "time": 1687.9116343031114,
+    "depth_ppm": -20.501075242540523,
+    "err_ppm": 183.75238347750158
+   },
+   "n_other_epochs_tested": 1
+  },
+  {
+   "n": 159,
+   "period": 6.6604576460230085,
+   "allowed": false,
+   "excluded_by": {
+    "source": "TESS-SPOC",
+    "time": 1688.1645630744792,
+    "depth_ppm": 107.85297053739207,
+    "err_ppm": 156.75261446881694
+   },
+   "n_other_epochs_tested": 1
+  },
+  {
+   "n": 160,
+   "period": 6.618829785735365,
+   "allowed": false,
+   "excluded_by": {
+    "source": "TESS-SPOC",
+    "time": 1688.4143302362052,
+    "depth_ppm": 327.84404763130937,
+    "err_ppm": 127.58653989377537
+   },
+   "n_other_epochs_tested": 1
+  },
+  {
+   "n": 161,
+   "period": 6.577719041724586,
+   "allowed": false,
+   "excluded_by": {
+    "source": "TESS-SPOC",
+    "time": 1688.6609947002698,
+    "depth_ppm": -62.84230462894058,
+    "err_ppm": 141.2236625814254
+   },
+   "n_other_epochs_tested": 1
+  },
+  {
+   "n": 162,
+   "period": 6.537115837763323,
+   "allowed": false,
+   "excluded_by": {
+    "source": "TESS-SPOC",
+    "time": 1688.9046139240374,
+    "depth_ppm": -251.00130556321432,
+    "err_ppm": 203.74655014947618
+   },
+   "n_other_epochs_tested": 1
+  },
+  {
+   "n": 163,
+   "period": 6.497010832623671,
+   "allowed": false,
+   "excluded_by": {
+    "source": "TESS-SPOC",
+    "time": 1689.1452439548752,
+    "depth_ppm": 133.0547353414202,
+    "err_ppm": 208.07625791470625
+   },
+   "n_other_epochs_tested": 1
+  },
+  {
+   "n": 164,
+   "period": 6.457394912912551,
+   "allowed": false,
+   "excluded_by": {
+    "source": "TESS-SPOC",
+    "time": 1689.382939473142,
+    "depth_ppm": 768.3904723332357,
+    "err_ppm": 181.07518410210804
+   },
+   "n_other_epochs_tested": 1
+  },
+  {
+   "n": 165,
+   "period": 6.418259186167626,
+   "allowed": false,
+   "excluded_by": {
+    "source": "TESS-SPOC",
+    "time": 1689.6177538336117,
+    "depth_ppm": -121.92331593552375,
+    "err_ppm": 213.25911935469446
+   },
+   "n_other_epochs_tested": 1
+  },
+  {
+   "n": 166,
+   "period": 6.379594974202761,
+   "allowed": false,
+   "excluded_by": {
+    "source": "TESS-SPOC",
+    "time": 1689.8497391054009,
+    "depth_ppm": -1147.8162034116447,
+    "err_ppm": 185.61080323541495
+   },
+   "n_other_epochs_tested": 1
+  },
+  {
+   "n": 167,
+   "period": 6.341393806692565,
+   "allowed": false,
+   "excluded_by": {
+    "source": "TESS-SPOC",
+    "time": 1690.0789461104619,
+    "depth_ppm": 213.96344337798467,
+    "err_ppm": 241.5350058903664
+   },
+   "n_other_epochs_tested": 1
+  },
+  {
+   "n": 168,
+   "period": 6.303647414986061,
+   "allowed": false,
+   "excluded_by": {
+    "source": "TESS-SPOC",
+    "time": 1684.001777045715,
+    "depth_ppm": 400.035143485078,
+    "err_ppm": 162.24533728820748
+   },
+   "n_other_epochs_tested": 1
+  },
+  {
+   "n": 169,
+   "period": 6.2663477261399905,
+   "allowed": false,
+   "excluded_by": {
+    "source": "TESS-SPOC",
+    "time": 1684.2628748676375,
+    "depth_ppm": 21.466718223228654,
+    "err_ppm": 147.98249064113188
+   },
+   "n_other_epochs_tested": 1
+  },
+  {
+   "n": 170,
+   "period": 6.229486857162696,
+   "allowed": false,
+   "excluded_by": {
+    "source": "TESS-SPOC",
+    "time": 1684.5209009504786,
+    "depth_ppm": -922.9658994077683,
+    "err_ppm": 160.47144964929956
+   },
+   "n_other_epochs_tested": 1
+  },
+  {
+   "n": 171,
+   "period": 6.19305710945999,
+   "allowed": false,
+   "excluded_by": {
+    "source": "TESS-SPOC",
+    "time": 1684.7759091843975,
+    "depth_ppm": 221.72410806853281,
+    "err_ppm": 178.23583991360167
+   },
+   "n_other_epochs_tested": 1
+  },
+  {
+   "n": 172,
+   "period": 6.157050963474758,
+   "allowed": false,
+   "excluded_by": {
+    "source": "TESS-SPOC",
+    "time": 1685.027952206294,
+    "depth_ppm": 883.0209845638315,
+    "err_ppm": 140.77573810105093
+   },
+   "n_other_epochs_tested": 1
+  },
+  {
+   "n": 173,
+   "period": 6.121461073512476,
+   "allowed": false,
+   "excluded_by": {
+    "source": "TESS-SPOC",
+    "time": 1685.2770814360301,
+    "depth_ppm": -402.4879359889599,
+    "err_ppm": 190.39680021361013
+   },
+   "n_other_epochs_tested": 1
+  },
+  {
+   "n": 174,
+   "period": 6.086280262745163,
+   "allowed": false,
+   "excluded_by": {
+    "source": "TESS-SPOC",
+    "time": 1685.523347111401,
+    "depth_ppm": -205.02161374524874,
+    "err_ppm": 192.35331245684765
+   },
+   "n_other_epochs_tested": 1
+  },
+  {
+   "n": 175,
+   "period": 6.051501518386619,
+   "allowed": false,
+   "excluded_by": {
+    "source": "TESS-SPOC",
+    "time": 1685.766798321911,
+    "depth_ppm": 95.01507142406496,
+    "err_ppm": 172.05738827222686
+   },
+   "n_other_epochs_tested": 1
+  },
+  {
+   "n": 176,
+   "period": 6.01711798703215,
+   "allowed": false,
+   "excluded_by": {
+    "source": "TESS-SPOC",
+    "time": 1686.0074830413923,
+    "depth_ppm": -150.3641111801901,
+    "err_ppm": 122.38082073901799
+   },
+   "n_other_epochs_tested": 1
+  },
+  {
+   "n": 177,
+   "period": 5.983122970156262,
+   "allowed": false,
+   "excluded_by": {
+    "source": "TESS-SPOC",
+    "time": 1686.2454481595234,
+    "depth_ppm": 7.15290577635308,
+    "err_ppm": 147.26354672832983
+   },
+   "n_other_epochs_tested": 1
+  },
+  {
+   "n": 178,
+   "period": 5.949509919762125,
+   "allowed": false,
+   "excluded_by": {
+    "source": "TESS-SPOC",
+    "time": 1686.4807395122825,
+    "depth_ppm": -203.29518744022224,
+    "err_ppm": 181.95868313992867
+   },
+   "n_other_epochs_tested": 1
+  },
+  {
+   "n": 179,
+   "period": 5.916272434176863,
+   "allowed": false,
+   "excluded_by": {
+    "source": "TESS-SPOC",
+    "time": 1686.7134019113794,
+    "depth_ppm": -320.2852134960299,
+    "err_ppm": 169.6029348474709
+   },
+   "n_other_epochs_tested": 1
+  },
+  {
+   "n": 180,
+   "period": 5.883404253986991,
+   "allowed": false,
+   "excluded_by": {
+    "source": "TESS-SPOC",
+    "time": 1686.9434791727085,
+    "depth_ppm": 327.19527271030114,
+    "err_ppm": 142.12454734791137
+   },
+   "n_other_epochs_tested": 1
+  },
+  {
+   "n": 181,
+   "period": 5.850899258108609,
+   "allowed": false,
+   "excluded_by": {
+    "source": "TESS-SPOC",
+    "time": 1687.171014143857,
+    "depth_ppm": 720.8349655981605,
+    "err_ppm": 165.56476090043233
+   },
+   "n_other_epochs_tested": 1
+  },
+  {
+   "n": 182,
+   "period": 5.8187514599871335,
+   "allowed": false,
+   "excluded_by": {
+    "source": "TESS-SPOC",
+    "time": 1687.3960487307074,
+    "depth_ppm": -214.64529347836603,
+    "err_ppm": 193.83382549724013
+   },
+   "n_other_epochs_tested": 1
+  },
+  {
+   "n": 183,
+   "period": 5.78695500392163,
+   "allowed": false,
+   "excluded_by": {
+    "source": "TESS-SPOC",
+    "time": 1687.618623923166,
+    "depth_ppm": -562.6061093867429,
+    "err_ppm": 154.26052700208717
+   },
+   "n_other_epochs_tested": 1
+  },
+  {
+   "n": 184,
+   "period": 5.755504161509013,
+   "allowed": false,
+   "excluded_by": {
+    "source": "TESS-SPOC",
+    "time": 1687.8387798200542,
+    "depth_ppm": -329.95854417516847,
+    "err_ppm": 155.80738019866894
+   },
+   "n_other_epochs_tested": 1
+  },
+  {
+   "n": 185,
+   "period": 5.724393328203559,
+   "allowed": false,
+   "excluded_by": {
+    "source": "TESS-SPOC",
+    "time": 1688.0565556531924,
+    "depth_ppm": 364.8318018930619,
+    "err_ppm": 170.2081207921597
+   },
+   "n_other_epochs_tested": 1
+  },
+  {
+   "n": 186,
+   "period": 5.6936170199874105,
+   "allowed": false,
+   "excluded_by": {
+    "source": "TESS-SPOC",
+    "time": 1688.2719898107055,
+    "depth_ppm": 267.28172589052247,
+    "err_ppm": 186.27006281252625
+   },
+   "n_other_epochs_tested": 1
+  },
+  {
+   "n": 187,
+   "period": 5.663169870147906,
+   "allowed": false,
+   "excluded_by": {
+    "source": "TESS-SPOC",
+    "time": 1688.485119859582,
+    "depth_ppm": 17.115682044877012,
+    "err_ppm": 127.0012233813227
+   },
+   "n_other_epochs_tested": 1
+  },
+  {
+   "n": 188,
+   "period": 5.633046626157757,
+   "allowed": false,
+   "excluded_by": {
+    "source": "TESS-SPOC",
+    "time": 1688.695982567513,
+    "depth_ppm": -53.7179516484354,
+    "err_ppm": 139.11273078206895
+   },
+   "n_other_epochs_tested": 1
+  },
+  {
+   "n": 189,
+   "period": 5.603242146654277,
+   "allowed": false,
+   "excluded_by": {
+    "source": "TESS-SPOC",
+    "time": 1688.9046139240374,
+    "depth_ppm": -251.00130556321432,
+    "err_ppm": 203.74655014947618
+   },
+   "n_other_epochs_tested": 1
+  },
+  {
+   "n": 190,
+   "period": 5.573751398513991,
+   "allowed": false,
+   "excluded_by": {
+    "source": "TESS-SPOC",
+    "time": 1689.1110491610193,
+    "depth_ppm": 117.00201463982208,
+    "err_ppm": 191.5671475881882
+   },
+   "n_other_epochs_tested": 1
+  },
+  {
+   "n": 191,
+   "period": 5.544569454019154,
+   "allowed": false,
+   "excluded_by": {
+    "source": "TESS-SPOC",
+    "time": 1689.3153227724833,
+    "depth_ppm": 415.28943848057054,
+    "err_ppm": 200.79180903447545
+   },
+   "n_other_epochs_tested": 1
+  },
+  {
+   "n": 192,
+   "period": 5.515691488112804,
+   "allowed": false,
+   "excluded_by": {
+    "source": "TESS-SPOC",
+    "time": 1684.001777045715,
+    "depth_ppm": 400.035143485078,
+    "err_ppm": 162.24533728820748
+   },
+   "n_other_epochs_tested": 1
+  },
+  {
+   "n": 193,
+   "period": 5.4871127757391625,
+   "allowed": false,
+   "excluded_by": {
+    "source": "TESS-SPOC",
+    "time": 1684.2304067447042,
+    "depth_ppm": 189.32136076188488,
+    "err_ppm": 131.93124969594848
+   },
+   "n_other_epochs_tested": 1
+  },
+  {
+   "n": 194,
+   "period": 5.45882868926628,
+   "allowed": false,
+   "excluded_by": {
+    "source": "TESS-SPOC",
+    "time": 1684.456679436487,
+    "depth_ppm": -629.8721646845751,
+    "err_ppm": 160.58672929192846
+   },
+   "n_other_epochs_tested": 1
+  },
+  {
+   "n": 195,
+   "period": 5.430834695987992,
+   "allowed": false,
+   "excluded_by": {
+    "source": "TESS-SPOC",
+    "time": 1684.6806313827135,
+    "depth_ppm": -273.357096384097,
+    "err_ppm": 204.50518605152942
+   },
+   "n_other_epochs_tested": 1
+  },
+  {
+   "n": 196,
+   "period": 5.403126355702338,
+   "allowed": false,
+   "excluded_by": {
+    "source": "TESS-SPOC",
+    "time": 1684.9022981049986,
+    "depth_ppm": 932.0241920129923,
+    "err_ppm": 134.2389666990975
+   },
+   "n_other_epochs_tested": 1
+  },
+  {
+   "n": 197,
+   "period": 5.375699318363748,
+   "allowed": false,
+   "excluded_by": {
+    "source": "TESS-SPOC",
+    "time": 1685.1217144037073,
+    "depth_ppm": 420.67607474594035,
+    "err_ppm": 189.5641116416284
+   },
+   "n_other_epochs_tested": 1
+  },
+  {
+   "n": 198,
+   "period": 5.348549321806355,
+   "allowed": false,
+   "excluded_by": {
+    "source": "TESS-SPOC",
+    "time": 1685.3389143761665,
+    "depth_ppm": -438.3878198236379,
+    "err_ppm": 188.76302111750206
+   },
+   "n_other_epochs_tested": 1
+  },
+  {
+   "n": 199,
+   "period": 5.321672189535971,
+   "allowed": false,
+   "excluded_by": {
+    "source": "TESS-SPOC",
+    "time": 1685.5539314343296,
+    "depth_ppm": -269.0651834122981,
+    "err_ppm": 198.53532887271533
+   },
+   "n_other_epochs_tested": 1
+  },
+  {
+   "n": 200,
+   "period": 5.295063828588292,
+   "allowed": false,
+   "excluded_by": {
+    "source": "TESS-SPOC",
+    "time": 1685.766798321911,
+    "depth_ppm": 95.01507142406496,
+    "err_ppm": 172.05738827222686
+   },
+   "n_other_epochs_tested": 1
+  },
+  {
+   "n": 201,
+   "period": 5.268720227451037,
+   "allowed": false,
+   "excluded_by": {
+    "source": "TESS-SPOC",
+    "time": 1685.977547131009,
+    "depth_ppm": 5.29643523394796,
+    "err_ppm": 124.37951849041622
+   },
+   "n_other_epochs_tested": 1
+  },
+  {
+   "n": 202,
+   "period": 5.242637454047814,
+   "allowed": false,
+   "excluded_by": {
+    "source": "TESS-SPOC",
+    "time": 1686.186209318235,
+    "depth_ppm": -269.77333679623075,
+    "err_ppm": 120.33305769765843
+   },
+   "n_other_epochs_tested": 1
+  },
+  {
+   "n": 203,
+   "period": 5.216811653781568,
+   "allowed": false,
+   "excluded_by": {
+    "source": "TESS-SPOC",
+    "time": 1686.3928157203648,
+    "depth_ppm": 84.97123487338776,
+    "err_ppm": 189.38770883338736
+   },
+   "n_other_epochs_tested": 1
+  },
+  {
+   "n": 204,
+   "period": 5.19123904763558,
+   "allowed": false,
+   "excluded_by": {
+    "source": "TESS-SPOC",
+    "time": 1686.5973965695327,
+    "depth_ppm": -304.81058272990856,
+    "err_ppm": 217.27310168845372
+   },
+   "n_other_epochs_tested": 1
+  },
+  {
+   "n": 205,
+   "period": 5.165915930330041,
+   "allowed": false,
+   "excluded_by": {
+    "source": "TESS-SPOC",
+    "time": 1686.799981507977,
+    "depth_ppm": -141.0288864146514,
+    "err_ppm": 169.37565493667145
+   },
+   "n_other_epochs_tested": 1
+  },
+  {
+   "n": 206,
+   "period": 5.140838668532322,
+   "allowed": false,
+   "excluded_by": {
+    "source": "TESS-SPOC",
+    "time": 1687.0005996023588,
+    "depth_ppm": 568.4070717453249,
+    "err_ppm": 126.48433673397645
+   },
+   "n_other_epochs_tested": 1
+  },
+  {
+   "n": 207,
+   "period": 5.116003699119123,
+   "allowed": false,
+   "excluded_by": {
+    "source": "TESS-SPOC",
+    "time": 1687.1992793576644,
+    "depth_ppm": 693.9082565377008,
+    "err_ppm": 166.36679686887203
+   },
+   "n_other_epochs_tested": 1
+  },
+  {
+   "n": 208,
+   "period": 5.091407527488742,
+   "allowed": false,
+   "excluded_by": {
+    "source": "TESS-SPOC",
+    "time": 1687.3960487307074,
+    "depth_ppm": -214.64529347836603,
+    "err_ppm": 193.83382549724013
+   },
+   "n_other_epochs_tested": 1
+  },
+  {
+   "n": 209,
+   "period": 5.06704672592181,
+   "allowed": false,
+   "excluded_by": {
+    "source": "TESS-SPOC",
+    "time": 1687.5909351432429,
+    "depth_ppm": -443.3464754673988,
+    "err_ppm": 148.72762344689437
+   },
+   "n_other_epochs_tested": 1
+  },
+  {
+   "n": 210,
+   "period": 5.042917931988849,
+   "allowed": false,
+   "excluded_by": {
+    "source": "TESS-SPOC",
+    "time": 1687.7839654947065,
+    "depth_ppm": -521.8515867262407,
+    "err_ppm": 146.30503501021073
+   },
+   "n_other_epochs_tested": 1
+  },
+  {
+   "n": 211,
+   "period": 5.01901784700312,
+   "allowed": false,
+   "excluded_by": {
+    "source": "TESS-SPOC",
+    "time": 1687.9751661745925,
+    "depth_ppm": 313.57760970252,
+    "err_ppm": 197.35627737510205
+   },
+   "n_other_epochs_tested": 1
+  },
+  {
+   "n": 212,
+   "period": 4.995343234517256,
+   "allowed": false,
+   "excluded_by": {
+    "source": "TESS-SPOC",
+    "time": 1688.1645630744792,
+    "depth_ppm": 107.85297053739207,
+    "err_ppm": 156.75261446881694
+   },
+   "n_other_epochs_tested": 1
+  },
+  {
+   "n": 213,
+   "period": 4.971890918862246,
+   "allowed": false,
+   "excluded_by": {
+    "source": "TESS-SPOC",
+    "time": 1688.3521815997194,
+    "depth_ppm": 319.2905201795382,
+    "err_ppm": 154.0996074129164
+   },
+   "n_other_epochs_tested": 1
+  },
+  {
+   "n": 214,
+   "period": 4.948657783727375,
+   "allowed": false,
+   "excluded_by": {
+    "source": "TESS-SPOC",
+    "time": 1688.5380466807983,
+    "depth_ppm": -153.43451382465733,
+    "err_ppm": 139.48062128658918
+   },
+   "n_other_epochs_tested": 1
+  },
+  {
+   "n": 215,
+   "period": 4.925640770779807,
+   "allowed": false,
+   "excluded_by": {
+    "source": "TESS-SPOC",
+    "time": 1688.722182784379,
+    "depth_ppm": -112.28900222715055,
+    "err_ppm": 139.8406220346843
+   },
+   "n_other_epochs_tested": 1
+  },
+  {
+   "n": 216,
+   "period": 4.902836878322493,
+   "allowed": false,
+   "excluded_by": {
+    "source": "TESS-SPOC",
+    "time": 1684.001777045715,
+    "depth_ppm": 400.035143485078,
+    "err_ppm": 162.24533728820748
+   },
+   "n_other_epochs_tested": 1
+  },
+  {
+   "n": 217,
+   "period": 4.880243159989209,
+   "allowed": false,
+   "excluded_by": {
+    "source": "TESS-SPOC",
+    "time": 1684.2051205107146,
+    "depth_ppm": 290.80520983137956,
+    "err_ppm": 142.90715451020966
+   },
+   "n_other_epochs_tested": 1
+  },
+  {
+   "n": 218,
+   "period": 4.857856723475497,
+   "allowed": false,
+   "excluded_by": {
+    "source": "TESS-SPOC",
+    "time": 1684.4065984393378,
+    "depth_ppm": -496.8606753548155,
+    "err_ppm": 166.40759007739837
+   },
+   "n_other_epochs_tested": 1
+  },
+  {
+   "n": 219,
+   "period": 4.835674729304376,
+   "allowed": false,
+   "excluded_by": {
+    "source": "TESS-SPOC",
+    "time": 1684.606236386878,
+    "depth_ppm": -803.8108782452147,
+    "err_ppm": 170.47361387704348
+   },
+   "n_other_epochs_tested": 1
+  },
+  {
+   "n": 220,
+   "period": 4.81369438962572,
+   "allowed": false,
+   "excluded_by": {
+    "source": "TESS-SPOC",
+    "time": 1684.8040594439858,
+    "depth_ppm": 553.8828002904505,
+    "err_ppm": 174.2434791692164
+   },
+   "n_other_epochs_tested": 1
+  },
+  {
+   "n": 221,
+   "period": 4.791912967048228,
+   "allowed": false,
+   "excluded_by": {
+    "source": "TESS-SPOC",
+    "time": 1685.0000922471834,
+    "depth_ppm": 970.7369661512422,
+    "err_ppm": 136.5262442887092
+   },
+   "n_other_epochs_tested": 1
+  },
+  {
+   "n": 222,
+   "period": 4.770327773502966,
+   "allowed": false,
+   "excluded_by": {
+    "source": "TESS-SPOC",
+    "time": 1685.1943589890907,
+    "depth_ppm": -157.43825629721542,
+    "err_ppm": 185.35894774258793
+   },
+   "n_other_epochs_tested": 1
+  },
+  {
+   "n": 223,
+   "period": 4.748936169137481,
+   "allowed": false,
+   "excluded_by": {
+    "source": "TESS-SPOC",
+    "time": 1685.38688342838,
+    "depth_ppm": -438.53192874288015,
+    "err_ppm": 191.85070838947243
+   },
+   "n_other_epochs_tested": 1
+  },
+  {
+   "n": 224,
+   "period": 4.727735561239546,
+   "allowed": false,
+   "excluded_by": {
+    "source": "TESS-SPOC",
+    "time": 1685.5776888994615,
+    "depth_ppm": -127.23239575873623,
+    "err_ppm": 195.96108450379685
+   },
+   "n_other_epochs_tested": 1
+  },
+  {
+   "n": 225,
+   "period": 4.706723403189593,
+   "allowed": false,
+   "excluded_by": {
+    "source": "TESS-SPOC",
+    "time": 1685.766798321911,
+    "depth_ppm": 95.01507142406496,
+    "err_ppm": 172.05738827222686
+   },
+   "n_other_epochs_tested": 1
+  },
+  {
+   "n": 226,
+   "period": 4.685897193440966,
+   "allowed": false,
+   "excluded_by": {
+    "source": "TESS-SPOC",
+    "time": 1685.9542342096486,
+    "depth_ppm": 79.24446716378597,
+    "err_ppm": 132.87627139467062
+   },
+   "n_other_epochs_tested": 1
+  },
+  {
+   "n": 227,
+   "period": 4.66525447452713,
+   "allowed": false,
+   "excluded_by": {
+    "source": "TESS-SPOC",
+    "time": 1686.1400186798733,
+    "depth_ppm": -249.48555323422994,
+    "err_ppm": 123.98751506198505
+   },
+   "n_other_epochs_tested": 1
+  },
+  {
+   "n": 228,
+   "period": 4.644792832094993,
+   "allowed": false,
+   "excluded_by": {
+    "source": "TESS-SPOC",
+    "time": 1686.3241734617625,
+    "depth_ppm": 62.36124103242702,
+    "err_ppm": 175.65502198237155
+   },
+   "n_other_epochs_tested": 1
+  },
+  {
+   "n": 229,
+   "period": 4.624509893963573,
+   "allowed": false,
+   "excluded_by": {
+    "source": "TESS-SPOC",
+    "time": 1686.5067199049452,
+    "depth_ppm": -313.88597029002875,
+    "err_ppm": 188.78025060170864
+   },
+   "n_other_epochs_tested": 1
+  },
+  {
+   "n": 230,
+   "period": 4.60440332920721,
+   "allowed": false,
+   "excluded_by": {
+    "source": "TESS-SPOC",
+    "time": 1686.6876789877524,
+    "depth_ppm": -298.3163064024241,
+    "err_ppm": 191.35525877290405
+   },
+   "n_other_epochs_tested": 1
+  },
+  {
+   "n": 231,
+   "period": 4.58447084726259,
+   "allowed": false,
+   "excluded_by": {
+    "source": "TESS-SPOC",
+    "time": 1686.867071325254,
+    "depth_ppm": 142.79709510855997,
+    "err_ppm": 170.37792747876955
+   },
+   "n_other_epochs_tested": 1
+  },
+  {
+   "n": 232,
+   "period": 4.564710197058872,
+   "allowed": false,
+   "excluded_by": {
+    "source": "TESS-SPOC",
+    "time": 1687.0449171770874,
+    "depth_ppm": 738.1036958369336,
+    "err_ppm": 139.39487343134488
+   },
+   "n_other_epochs_tested": 1
+  },
+  {
+   "n": 233,
+   "period": 4.545119166170207,
+   "allowed": false,
+   "excluded_by": {
+    "source": "TESS-SPOC",
+    "time": 1687.2212364550855,
+    "depth_ppm": 524.803454473477,
+    "err_ppm": 165.7485653437181
+   },
+   "n_other_epochs_tested": 1
+  },
+  {
+   "n": 234,
+   "period": 4.525695579989993,
+   "allowed": false,
+   "excluded_by": {
+    "source": "TESS-SPOC",
+    "time": 1687.3960487307074,
+    "depth_ppm": -214.64529347836603,
+    "err_ppm": 193.83382549724013
+   },
+   "n_other_epochs_tested": 1
+  },
+  {
+   "n": 235,
+   "period": 4.506437300926206,
+   "allowed": false,
+   "excluded_by": {
+    "source": "TESS-SPOC",
+    "time": 1687.5693732422815,
+    "depth_ppm": -476.72867605830226,
+    "err_ppm": 147.15676909893264
+   },
+   "n_other_epochs_tested": 1
+  },
+  {
+   "n": 236,
+   "period": 4.487342227617196,
+   "allowed": false,
+   "excluded_by": {
+    "source": "TESS-SPOC",
+    "time": 1687.7412289020626,
+    "depth_ppm": -619.6352366476532,
+    "err_ppm": 159.84670720921017
+   },
+   "n_other_epochs_tested": 1
+  },
+  {
+   "n": 237,
+   "period": 4.468408294167335,
+   "allowed": false,
+   "excluded_by": {
+    "source": "TESS-SPOC",
+    "time": 1687.9116343031114,
+    "depth_ppm": -20.501075242540523,
+    "err_ppm": 183.75238347750158
+   },
+   "n_other_epochs_tested": 1
+  },
+  {
+   "n": 238,
+   "period": 4.449633469401926,
+   "allowed": false,
+   "excluded_by": {
+    "source": "TESS-SPOC",
+    "time": 1688.080607726,
+    "depth_ppm": 299.7452918591659,
+    "err_ppm": 166.69336203268233
+   },
+   "n_other_epochs_tested": 1
+  },
+  {
+   "n": 239,
+   "period": 4.431015756140829,
+   "allowed": false,
+   "excluded_by": {
+    "source": "TESS-SPOC",
+    "time": 1688.24816714535,
+    "depth_ppm": 233.6263917843695,
+    "err_ppm": 184.04230958646383
+   },
+   "n_other_epochs_tested": 1
+  },
+  {
+   "n": 240,
+   "period": 4.412553190490243,
+   "allowed": false,
+   "excluded_by": {
+    "source": "TESS-SPOC",
+    "time": 1684.001777045715,
+    "depth_ppm": 400.035143485078,
+    "err_ppm": 162.24533728820748
+   },
+   "n_other_epochs_tested": 1
+  },
+  {
+   "n": 241,
+   "period": 4.394243841152109,
+   "allowed": false,
+   "excluded_by": {
+    "source": "TESS-SPOC",
+    "time": 1684.1848705390962,
+    "depth_ppm": 393.51032181789145,
+    "err_ppm": 136.02427133617348
+   },
+   "n_other_epochs_tested": 1
+  },
+  {
+   "n": 242,
+   "period": 4.376085808750655,
+   "allowed": false,
+   "excluded_by": {
+    "source": "TESS-SPOC",
+    "time": 1684.366450863111,
+    "depth_ppm": -316.10605575560504,
+    "err_ppm": 181.56873564516545
+   },
+   "n_other_epochs_tested": 1
+  },
+  {
+   "n": 243,
+   "period": 4.358077225175549,
+   "allowed": false,
+   "excluded_by": {
+    "source": "TESS-SPOC",
+    "time": 1684.546536698862,
+    "depth_ppm": -935.7039994312144,
+    "err_ppm": 171.15303465283722
+   },
+   "n_other_epochs_tested": 1
+  },
+  {
+   "n": 244,
+   "period": 4.3402162529412225,
+   "allowed": false,
+   "excluded_by": {
+    "source": "TESS-SPOC",
+    "time": 1684.7251464212052,
+    "depth_ppm": -3.6399746244919484,
+    "err_ppm": 183.90989593169388
+   },
+   "n_other_epochs_tested": 1
+  },
+  {
+   "n": 245,
+   "period": 4.322501084561871,
+   "allowed": false,
+   "excluded_by": {
+    "source": "TESS-SPOC",
+    "time": 1684.9022981049986,
+    "depth_ppm": 932.0241920129923,
+    "err_ppm": 134.2389666990975
+   },
+   "n_other_epochs_tested": 1
+  },
+  {
+   "n": 246,
+   "period": 4.3049299419417,
+   "allowed": false,
+   "excluded_by": {
+    "source": "TESS-SPOC",
+    "time": 1685.0780095312005,
+    "depth_ppm": 656.2254822237712,
+    "err_ppm": 145.32561384702464
+   },
+   "n_other_epochs_tested": 1
+  },
+  {
+   "n": 247,
+   "period": 4.287501075779994,
+   "allowed": false,
+   "excluded_by": {
+    "source": "TESS-SPOC",
+    "time": 1685.2522981928175,
+    "depth_ppm": -257.8402613957476,
+    "err_ppm": 190.14945592753344
+   },
+   "n_other_epochs_tested": 1
+  },
+  {
+   "n": 248,
+   "period": 4.270212764990558,
+   "allowed": false,
+   "excluded_by": {
+    "source": "TESS-SPOC",
+    "time": 1685.4251813007118,
+    "depth_ppm": -414.84094301869055,
+    "err_ppm": 192.44418772156783
+   },
+   "n_other_epochs_tested": 1
+  },
+  {
+   "n": 249,
+   "period": 4.253063316135174,
+   "allowed": false,
+   "excluded_by": {
+    "source": "TESS-SPOC",
+    "time": 1685.5966757892656,
+    "depth_ppm": -140.60140719340808,
+    "err_ppm": 192.3537801058789
+   },
+   "n_other_epochs_tested": 1
+  },
+  {
+   "n": 250,
+   "period": 4.236051062870633,
+   "allowed": false,
+   "excluded_by": {
+    "source": "TESS-SPOC",
+    "time": 1685.766798321911,
+    "depth_ppm": 95.01507142406496,
+    "err_ppm": 172.05738827222686
+   },
+   "n_other_epochs_tested": 1
+  },
+  {
+   "n": 251,
+   "period": 4.219174365408997,
+   "allowed": false,
+   "excluded_by": {
+    "source": "TESS-SPOC",
+    "time": 1685.9355652965273,
+    "depth_ppm": 148.66915361322341,
+    "err_ppm": 130.33018628334924
+   },
+   "n_other_epochs_tested": 1
+  },
+  {
+   "n": 252,
+   "period": 4.2024316099907075,
+   "allowed": false,
+   "excluded_by": {
+    "source": "TESS-SPOC",
+    "time": 1686.1029928507103,
+    "depth_ppm": -392.05460614111234,
+    "err_ppm": 124.29315395057957
+   },
+   "n_other_epochs_tested": 1
+  },
+  {
+   "n": 253,
+   "period": 4.185821208370191,
+   "allowed": false,
+   "excluded_by": {
+    "source": "TESS-SPOC",
+    "time": 1686.2690968669153,
+    "depth_ppm": 15.77863595092488,
+    "err_ppm": 141.4706184447491
+   },
+   "n_other_epochs_tested": 1
+  },
+  {
+   "n": 254,
+   "period": 4.169341597313616,
+   "allowed": false,
+   "excluded_by": {
+    "source": "TESS-SPOC",
+    "time": 1686.4338929774813,
+    "depth_ppm": -45.46139942407379,
+    "err_ppm": 185.37941769632639
+   },
+   "n_other_epochs_tested": 1
+  },
+  {
+   "n": 255,
+   "period": 4.152991238108464,
+   "allowed": false,
+   "excluded_by": {
+    "source": "TESS-SPOC",
+    "time": 1686.5973965695327,
+    "depth_ppm": -304.81058272990856,
+    "err_ppm": 217.27310168845372
+   },
+   "n_other_epochs_tested": 1
+  },
+  {
+   "n": 256,
+   "period": 4.136768616084603,
+   "allowed": false,
+   "excluded_by": {
+    "source": "TESS-SPOC",
+    "time": 1686.7596227897714,
+    "depth_ppm": -179.0429821698636,
+    "err_ppm": 173.0879177110732
+   },
+   "n_other_epochs_tested": 1
+  },
+  {
+   "n": 257,
+   "period": 4.12067224014653,
+   "allowed": false,
+   "excluded_by": {
+    "source": "TESS-SPOC",
+    "time": 1686.9205865491522,
+    "depth_ppm": 327.5814968795032,
+    "err_ppm": 151.25608140803428
+   },
+   "n_other_epochs_tested": 1
+  },
+  {
+   "n": 258,
+   "period": 4.104700642316505,
+   "allowed": false,
+   "excluded_by": {
+    "source": "TESS-SPOC",
+    "time": 1687.0803025274522,
+    "depth_ppm": 710.5436268066701,
+    "err_ppm": 153.64875663355792
+   },
+   "n_other_epochs_tested": 1
+  },
+  {
+   "n": 259,
+   "period": 4.088852377288256,
+   "allowed": false,
+   "excluded_by": {
+    "source": "TESS-SPOC",
+    "time": 1687.2387851777348,
+    "depth_ppm": 433.01120236716173,
+    "err_ppm": 171.79246314115156
+   },
+   "n_other_epochs_tested": 1
+  },
+  {
+   "n": 260,
+   "period": 4.073126021990993,
+   "allowed": false,
+   "excluded_by": {
+    "source": "TESS-SPOC",
+    "time": 1687.3960487307074,
+    "depth_ppm": -214.64529347836603,
+    "err_ppm": 193.83382549724013
+   },
+   "n_other_epochs_tested": 1
+  },
+  {
+   "n": 261,
+   "period": 4.057520175163442,
+   "allowed": false,
+   "excluded_by": {
+    "source": "TESS-SPOC",
+    "time": 1687.5521071989829,
+    "depth_ppm": -463.62610564032457,
+    "err_ppm": 162.7258394285864
+   },
+   "n_other_epochs_tested": 1
+  },
+  {
+   "n": 262,
+   "period": 4.042033456937627,
+   "allowed": false,
+   "excluded_by": {
+    "source": "TESS-SPOC",
+    "time": 1687.706974381241,
+    "depth_ppm": -640.7307084733693,
+    "err_ppm": 159.6382765093279
+   },
+   "n_other_epochs_tested": 1
+  },
+  {
+   "n": 263,
+   "period": 4.026664508432161,
+   "allowed": false,
+   "excluded_by": {
+    "source": "TESS-SPOC",
+    "time": 1687.8606638662957,
+    "depth_ppm": -187.43479378069418,
+    "err_ppm": 154.93621963933109
+   },
+   "n_other_epochs_tested": 1
+  },
+  {
+   "n": 264,
+   "period": 4.011411991354766,
+   "allowed": false,
+   "excluded_by": {
+    "source": "TESS-SPOC",
+    "time": 1684.001777045715,
+    "depth_ppm": 400.035143485078,
+    "err_ppm": 162.24533728820748
+   },
+   "n_other_epochs_tested": 1
+  },
+  {
+   "n": 265,
+   "period": 3.9962745876138053,
+   "allowed": false,
+   "excluded_by": {
+    "source": "TESS-SPOC",
+    "time": 1684.1682884868655,
+    "depth_ppm": 409.50324492605716,
+    "err_ppm": 137.03748032862237
+   },
+   "n_other_epochs_tested": 1
+  },
+  {
+   "n": 266,
+   "period": 3.9812509989385654,
+   "allowed": false,
+   "excluded_by": {
+    "source": "TESS-SPOC",
+    "time": 1684.333547962293,
+    "depth_ppm": -162.03608576703664,
+    "err_ppm": 179.6968790016253
+   },
+   "n_other_epochs_tested": 1
+  },
+  {
+   "n": 267,
+   "period": 3.9663399465080835,
+   "allowed": false,
+   "excluded_by": {
+    "source": "TESS-SPOC",
+    "time": 1684.4975695390285,
+    "depth_ppm": -890.9502872943565,
+    "err_ppm": 169.8182831166056
+   },
+   "n_other_epochs_tested": 1
+  },
+  {
+   "n": 268,
+   "period": 3.9515401705882773,
+   "allowed": false,
+   "excluded_by": {
+    "source": "TESS-SPOC",
+    "time": 1684.6603670741463,
+    "depth_ppm": -471.59543122676786,
+    "err_ppm": 200.5536609278877
+   },
+   "n_other_epochs_tested": 1
+  },
+  {
+   "n": 269,
+   "period": 3.9368504301771687,
+   "allowed": false,
+   "excluded_by": {
+    "source": "TESS-SPOC",
+    "time": 1684.8219542186685,
+    "depth_ppm": 700.7621847835433,
+    "err_ppm": 174.41996466066217
+   },
+   "n_other_epochs_tested": 1
+  },
+  {
+   "n": 270,
+   "period": 3.922269502657994,
+   "allowed": false,
+   "excluded_by": {
+    "source": "TESS-SPOC",
+    "time": 1684.9823444213794,
+    "depth_ppm": 1197.1214257505692,
+    "err_ppm": 131.222527100634
+   },
+   "n_other_epochs_tested": 1
+  },
+  {
+   "n": 271,
+   "period": 3.9077961834599937,
+   "allowed": false,
+   "excluded_by": {
+    "source": "TESS-SPOC",
+    "time": 1685.1415509325575,
+    "depth_ppm": 172.0525180086696,
+    "err_ppm": 193.6813204993993
+   },
+   "n_other_epochs_tested": 1
+  },
+  {
+   "n": 272,
+   "period": 3.8934292857266852,
+   "allowed": false,
+   "excluded_by": {
+    "source": "TESS-SPOC",
+    "time": 1685.2995868076239,
+    "depth_ppm": -404.4964825640207,
+    "err_ppm": 190.21816176242547
+   },
+   "n_other_epochs_tested": 1
+  },
+  {
+   "n": 273,
+   "period": 3.8791676399914223,
+   "allowed": false,
+   "excluded_by": {
+    "source": "TESS-SPOC",
+    "time": 1685.4564649107117,
+    "depth_ppm": -411.2978828236802,
+    "err_ppm": 197.02098157377677
+   },
+   "n_other_epochs_tested": 1
+  },
+  {
+   "n": 274,
+   "period": 3.865010093860067,
+   "allowed": false,
+   "excluded_by": {
+    "source": "TESS-SPOC",
+    "time": 1685.6121979181567,
+    "depth_ppm": -103.24981033527081,
+    "err_ppm": 183.30592198118435
+   },
+   "n_other_epochs_tested": 1
+  },
+  {
+   "n": 275,
+   "period": 3.8509555117005756,
+   "allowed": false,
+   "excluded_by": {
+    "source": "TESS-SPOC",
+    "time": 1685.766798321911,
+    "depth_ppm": 95.01507142406496,
+    "err_ppm": 172.05738827222686
+   },
+   "n_other_epochs_tested": 1
+  },
+  {
+   "n": 276,
+   "period": 3.837002774339342,
+   "allowed": false,
+   "excluded_by": {
+    "source": "TESS-SPOC",
+    "time": 1685.9202784328845,
+    "depth_ppm": 265.6455089499188,
+    "err_ppm": 128.78109354050127
+   },
+   "n_other_epochs_tested": 1
+  },
+  {
+   "n": 277,
+   "period": 3.8231507787641097,
+   "allowed": false,
+   "excluded_by": {
+    "source": "TESS-SPOC",
+    "time": 1686.0726503842122,
+    "depth_ppm": -247.8202064288837,
+    "err_ppm": 134.88488591057842
+   },
+   "n_other_epochs_tested": 1
+  },
+  {
+   "n": 278,
+   "period": 3.8093984378333032,
+   "allowed": false,
+   "excluded_by": {
+    "source": "TESS-SPOC",
+    "time": 1686.223926134451,
+    "depth_ppm": -127.3413982560978,
+    "err_ppm": 130.5699869507246
+   },
+   "n_other_epochs_tested": 1
+  },
+  {
+   "n": 279,
+   "period": 3.795744679991607,
+   "allowed": false,
+   "excluded_by": {
+    "source": "TESS-SPOC",
+    "time": 1686.3741174707097,
+    "depth_ppm": 57.824321383792565,
+    "err_ppm": 175.69975387360358
+   },
+   "n_other_epochs_tested": 1
+  },
+  {
+   "n": 280,
+   "period": 3.782188448991637,
+   "allowed": false,
+   "excluded_by": {
+    "source": "TESS-SPOC",
+    "time": 1686.5232360117093,
+    "depth_ppm": -275.88676997103437,
+    "err_ppm": 195.36475937729878
+   },
+   "n_other_epochs_tested": 1
+  },
+  {
+   "n": 281,
+   "period": 3.76872870362156,
+   "allowed": false,
+   "excluded_by": {
+    "source": "TESS-SPOC",
+    "time": 1686.6712932107803,
+    "depth_ppm": -393.63361279043386,
+    "err_ppm": 191.35525877290405
+   },
+   "n_other_epochs_tested": 1
+  },
+  {
+   "n": 282,
+   "period": 3.755364417438505,
+   "allowed": false,
+   "excluded_by": {
+    "source": "TESS-SPOC",
+    "time": 1686.8183003587937,
+    "depth_ppm": -64.43833195346471,
+    "err_ppm": 166.98569817112306
+   },
+   "n_other_epochs_tested": 1
+  },
+  {
+   "n": 283,
+   "period": 3.7420945785076265,
+   "allowed": false,
+   "excluded_by": {
+    "source": "TESS-SPOC",
+    "time": 1686.9642685870335,
+    "depth_ppm": 415.49261246220937,
+    "err_ppm": 142.1292041695061
+   },
+   "n_other_epochs_tested": 1
+  },
+  {
+   "n": 284,
+   "period": 3.7289181891466843,
+   "allowed": false,
+   "excluded_by": {
+    "source": "TESS-SPOC",
+    "time": 1687.1092088700038,
+    "depth_ppm": 796.0275212590684,
+    "err_ppm": 154.7414759130271
+   },
+   "n_other_epochs_tested": 1
+  },
+  {
+   "n": 285,
+   "period": 3.715834265675994,
+   "allowed": false,
+   "excluded_by": {
+    "source": "TESS-SPOC",
+    "time": 1687.2531320281814,
+    "depth_ppm": 390.4332089917917,
+    "err_ppm": 160.90887101412454
+   },
+   "n_other_epochs_tested": 1
+  },
+  {
+   "n": 286,
+   "period": 3.7028418381736308,
+   "allowed": false,
+   "excluded_by": {
+    "source": "TESS-SPOC",
+    "time": 1687.3960487307074,
+    "depth_ppm": -214.64529347836603,
+    "err_ppm": 193.83382549724013
+   },
+   "n_other_epochs_tested": 1
+  },
+  {
+   "n": 287,
+   "period": 3.6899399502357433,
+   "allowed": false,
+   "excluded_by": {
+    "source": "TESS-SPOC",
+    "time": 1687.5379694980243,
+    "depth_ppm": -463.29289271118677,
+    "err_ppm": 169.6828786664883
+   },
+   "n_other_epochs_tested": 1
+  },
+  {
+   "n": 288,
+   "period": 3.677127658741869,
+   "allowed": false,
+   "excluded_by": {
+    "source": "TESS-SPOC",
+    "time": 1684.001777045715,
+    "depth_ppm": 400.035143485078,
+    "err_ppm": 162.24533728820748
+   },
+   "n_other_epochs_tested": 1
+  },
+  {
+   "n": 289,
+   "period": 3.6644040336251154,
+   "allowed": false,
+   "excluded_by": {
+    "source": "TESS-SPOC",
+    "time": 1684.154460547116,
+    "depth_ppm": 417.1603443211547,
+    "err_ppm": 144.45018754965542
+   },
+   "n_other_epochs_tested": 1
+  },
+  {
+   "n": 290,
+   "period": 3.6517681576470977,
+   "allowed": false,
+   "excluded_by": {
+    "source": "TESS-SPOC",
+    "time": 1684.3060910588522,
+    "depth_ppm": -89.78193425335235,
+    "err_ppm": 191.1484261547424
+   },
+   "n_other_epochs_tested": 1
+  },
+  {
+   "n": 291,
+   "period": 3.63921912617752,
+   "allowed": false,
+   "excluded_by": {
+    "source": "TESS-SPOC",
+    "time": 1684.456679436487,
+    "depth_ppm": -629.8721646845751,
+    "err_ppm": 160.58672929192846
+   },
+   "n_other_epochs_tested": 1
+  },
+  {
+   "n": 292,
+   "period": 3.626756046978282,
+   "allowed": false,
+   "excluded_by": {
+    "source": "TESS-SPOC",
+    "time": 1684.606236386878,
+    "depth_ppm": -803.8108782452147,
+    "err_ppm": 170.47361387704348
+   },
+   "n_other_epochs_tested": 1
+  },
+  {
+   "n": 293,
+   "period": 3.614378039992008,
+   "allowed": false,
+   "excluded_by": {
+    "source": "TESS-SPOC",
+    "time": 1684.7547724707133,
+    "depth_ppm": 151.558770926874,
+    "err_ppm": 172.34603276568234
+   },
+   "n_other_epochs_tested": 1
+  },
+  {
+   "n": 294,
+   "period": 3.6020842371348922,
+   "allowed": false,
+   "excluded_by": {
+    "source": "TESS-SPOC",
+    "time": 1684.9022981049986,
+    "depth_ppm": 932.0241920129923,
+    "err_ppm": 134.2389666990975
+   },
+   "n_other_epochs_tested": 1
+  },
+  {
+   "n": 295,
+   "period": 3.589873782093757,
+   "allowed": false,
+   "excluded_by": {
+    "source": "TESS-SPOC",
+    "time": 1685.0488235654923,
+    "depth_ppm": 747.1726913979015,
+    "err_ppm": 134.76296011164445
+   },
+   "n_other_epochs_tested": 1
+  },
+  {
+   "n": 296,
+   "period": 3.577745830127224,
+   "allowed": false,
+   "excluded_by": {
+    "source": "TESS-SPOC",
+    "time": 1685.1943589890907,
+    "depth_ppm": -157.43825629721542,
+    "err_ppm": 185.35894774258793
+   },
+   "n_other_epochs_tested": 1
+  },
+  {
+   "n": 297,
+   "period": 3.5656995478709037,
+   "allowed": false,
+   "excluded_by": {
+    "source": "TESS-SPOC",
+    "time": 1685.3389143761665,
+    "depth_ppm": -438.3878198236379,
+    "err_ppm": 188.76302111750206
+   },
+   "n_other_epochs_tested": 1
+  },
+  {
+   "n": 298,
+   "period": 3.5537341131465046,
+   "allowed": false,
+   "excluded_by": {
+    "source": "TESS-SPOC",
+    "time": 1685.4824995928593,
+    "depth_ppm": -368.69818142959423,
+    "err_ppm": 198.4448910673583
+   },
+   "n_other_epochs_tested": 1
+  },
+  {
+   "n": 299,
+   "period": 3.541848714774777,
+   "allowed": false,
+   "excluded_by": {
+    "source": "TESS-SPOC",
+    "time": 1685.62512437332,
+    "depth_ppm": -48.83517113229985,
+    "err_ppm": 183.30592198118435
+   },
+   "n_other_epochs_tested": 1
+  },
+  {
+   "n": 300,
+   "period": 3.5300425523921946,
+   "allowed": false,
+   "excluded_by": {
+    "source": "TESS-SPOC",
+    "time": 1685.766798321911,
+    "depth_ppm": 95.01507142406496,
+    "err_ppm": 172.05738827222686
+   },
+   "n_other_epochs_tested": 1
+  },
+  {
+   "n": 301,
+   "period": 3.51831483627129,
+   "allowed": false,
+   "excluded_by": {
+    "source": "TESS-SPOC",
+    "time": 1685.9075309153618,
+    "depth_ppm": 326.1489903307879,
+    "err_ppm": 134.49833253688058
+   },
+   "n_other_epochs_tested": 1
+  },
+  {
+   "n": 302,
+   "period": 3.506664787144564,
+   "allowed": false,
+   "excluded_by": {
+    "source": "TESS-SPOC",
+    "time": 1686.0473315048825,
+    "depth_ppm": -202.2504348013765,
+    "err_ppm": 129.149623141945
+   },
+   "n_other_epochs_tested": 1
+  },
+  {
+   "n": 303,
+   "period": 3.4950916360318756,
+   "allowed": false,
+   "excluded_by": {
+    "source": "TESS-SPOC",
+    "time": 1686.186209318235,
+    "depth_ppm": -269.77333679623075,
+    "err_ppm": 120.33305769765843
+   },
+   "n_other_epochs_tested": 1
+  },
+  {
+   "n": 304,
+   "period": 3.4835946240712445,
+   "allowed": false,
+   "excluded_by": {
+    "source": "TESS-SPOC",
+    "time": 1686.3241734617625,
+    "depth_ppm": 62.36124103242702,
+    "err_ppm": 175.65502198237155
+   },
+   "n_other_epochs_tested": 1
+  },
+  {
+   "n": 305,
+   "period": 3.472173002352978,
+   "allowed": false,
+   "excluded_by": {
+    "source": "TESS-SPOC",
+    "time": 1686.4612329223817,
+    "depth_ppm": -123.61971235086422,
+    "err_ppm": 180.38242175047085
+   },
+   "n_other_epochs_tested": 1
+  },
+  {
+   "n": 306,
+   "period": 3.4608260317570534,
+   "allowed": false,
+   "excluded_by": {
+    "source": "TESS-SPOC",
+    "time": 1686.5973965695327,
+    "depth_ppm": -304.81058272990856,
+    "err_ppm": 217.27310168845372
+   },
+   "n_other_epochs_tested": 1
+  },
+  {
+   "n": 307,
+   "period": 3.4495529827936755,
+   "allowed": false,
+   "excluded_by": {
+    "source": "TESS-SPOC",
+    "time": 1686.7326731570934,
+    "depth_ppm": -232.64449157056612,
+    "err_ppm": 168.68034840103624
+   },
+   "n_other_epochs_tested": 1
+  },
+  {
+   "n": 308,
+   "period": 3.4383531354469428,
+   "allowed": false,
+   "excluded_by": {
+    "source": "TESS-SPOC",
+    "time": 1686.867071325254,
+    "depth_ppm": 142.79709510855997,
+    "err_ppm": 170.37792747876955
+   },
+   "n_other_epochs_tested": 1
+  },
+  {
+   "n": 309,
+   "period": 3.427225779021548,
+   "allowed": false,
+   "excluded_by": {
+    "source": "TESS-SPOC",
+    "time": 1687.0005996023588,
+    "depth_ppm": 568.4070717453249,
+    "err_ppm": 126.48433673397645
+   },
+   "n_other_epochs_tested": 1
+  },
+  {
+   "n": 310,
+   "period": 3.4161702119924464,
+   "allowed": false,
+   "excluded_by": {
+    "source": "TESS-SPOC",
+    "time": 1687.1332664067081,
+    "depth_ppm": 887.2494659289964,
+    "err_ppm": 154.54333168019963
+   },
+   "n_other_epochs_tested": 1
+  },
+  {
+   "n": 311,
+   "period": 3.4051857418574225,
+   "allowed": false,
+   "excluded_by": {
+    "source": "TESS-SPOC",
+    "time": 1687.2650800483284,
+    "depth_ppm": 334.5504945063693,
+    "err_ppm": 176.141576527165
+   },
+   "n_other_epochs_tested": 1
+  },
+  {
+   "n": 312,
+   "period": 3.3942716849924945,
+   "allowed": false,
+   "excluded_by": {
+    "source": "TESS-SPOC",
+    "time": 1684.001777045715,
+    "depth_ppm": 400.035143485078,
+    "err_ppm": 162.24533728820748
+   },
+   "n_other_epochs_tested": 1
+  },
+  {
+   "n": 313,
+   "period": 3.3834273665100905,
+   "allowed": false,
+   "excluded_by": {
+    "source": "TESS-SPOC",
+    "time": 1684.1427531859863,
+    "depth_ppm": 583.1076795572709,
+    "err_ppm": 143.74572798491755
+   },
+   "n_other_epochs_tested": 1
+  },
+  {
+   "n": 314,
+   "period": 3.372652120119931,
+   "allowed": false,
+   "excluded_by": {
+    "source": "TESS-SPOC",
+    "time": 1684.2828313890582,
+    "depth_ppm": 80.66574626497402,
+    "err_ppm": 146.44749389282006
+   },
+   "n_other_epochs_tested": 1
+  },
+  {
+   "n": 315,
+   "period": 3.361945287992566,
+   "allowed": false,
+   "excluded_by": {
+    "source": "TESS-SPOC",
+    "time": 1684.422020206714,
+    "depth_ppm": -585.3318710341559,
+    "err_ppm": 152.0163955661775
+   },
+   "n_other_epochs_tested": 1
+  },
+  {
+   "n": 316,
+   "period": 3.351306220625501,
+   "allowed": false,
+   "excluded_by": {
+    "source": "TESS-SPOC",
+    "time": 1684.5603280824857,
+    "depth_ppm": -866.4198742750484,
+    "err_ppm": 171.15303465283722
+   },
+   "n_other_epochs_tested": 1
+  },
+  {
+   "n": 317,
+   "period": 3.340734276711856,
+   "allowed": false,
+   "excluded_by": {
+    "source": "TESS-SPOC",
+    "time": 1684.6977633533631,
+    "depth_ppm": -87.77714911856194,
+    "err_ppm": 182.69189780898398
+   },
+   "n_other_epochs_tested": 1
+  },
+  {
+   "n": 318,
+   "period": 3.3302288230115042,
+   "allowed": false,
+   "excluded_by": {
+    "source": "TESS-SPOC",
+    "time": 1684.834334251468,
+    "depth_ppm": 751.7894887559828,
+    "err_ppm": 165.46930732013107
+   },
+   "n_other_epochs_tested": 1
+  },
+  {
+   "n": 319,
+   "period": 3.3197892342246345,
+   "allowed": false,
+   "excluded_by": {
+    "source": "TESS-SPOC",
+    "time": 1684.970048905697,
+    "depth_ppm": 1163.3436860012391,
+    "err_ppm": 140.5827953543089
+   },
+   "n_other_epochs_tested": 1
+  },
+  {
+   "n": 320,
+   "period": 3.3094148928676823,
+   "allowed": false,
+   "excluded_by": {
+    "source": "TESS-SPOC",
+    "time": 1685.1049153433376,
+    "depth_ppm": 477.205194670649,
+    "err_ppm": 174.61464204707246
+   },
+   "n_other_epochs_tested": 1
+  },
+  {
+   "n": 321,
+   "period": 3.2991051891515837,
+   "allowed": false,
+   "excluded_by": {
+    "source": "TESS-SPOC",
+    "time": 1685.2389414916468,
+    "depth_ppm": -289.54856374685534,
+    "err_ppm": 200.43512552427026
+   },
+   "n_other_epochs_tested": 1
+  },
+  {
+   "n": 322,
+   "period": 3.288859520862293,
+   "allowed": false,
+   "excluded_by": {
+    "source": "TESS-SPOC",
+    "time": 1685.3721351794075,
+    "depth_ppm": -333.36358320090744,
+    "err_ppm": 193.73298464172532
+   },
+   "n_other_epochs_tested": 1
+  },
+  {
+   "n": 323,
+   "period": 3.278677293243524,
+   "allowed": false,
+   "excluded_by": {
+    "source": "TESS-SPOC",
+    "time": 1685.5045041384515,
+    "depth_ppm": -323.52323051110244,
+    "err_ppm": 194.83098462391814
+   },
+   "n_other_epochs_tested": 1
+  },
+  {
+   "n": 324,
+   "period": 3.2685579188816614,
+   "allowed": false,
+   "excluded_by": {
+    "source": "TESS-SPOC",
+    "time": 1685.6360560051558,
+    "depth_ppm": -63.38965429830701,
+    "err_ppm": 177.90674067928109
+   },
+   "n_other_epochs_tested": 1
+  },
+  {
+   "n": 325,
+   "period": 3.258500817592795,
+   "allowed": false,
+   "excluded_by": {
+    "source": "TESS-SPOC",
+    "time": 1685.766798321911,
+    "depth_ppm": 95.01507142406496,
+    "err_ppm": 172.05738827222686
+   },
+   "n_other_epochs_tested": 1
+  },
+  {
+   "n": 326,
+   "period": 3.2485054163118354,
+   "allowed": false,
+   "excluded_by": {
+    "source": "TESS-SPOC",
+    "time": 1685.8967385385636,
+    "depth_ppm": 287.5828210622267,
+    "err_ppm": 150.95887917376353
+   },
+   "n_other_epochs_tested": 1
+  },
+  {
+   "n": 327,
+   "period": 3.238571148983665,
+   "allowed": false,
+   "excluded_by": {
+    "source": "TESS-SPOC",
+    "time": 1686.0258840138297,
+    "depth_ppm": -137.94523745769283,
+    "err_ppm": 122.47283350507679
+   },
+   "n_other_epochs_tested": 1
+  },
+  {
+   "n": 328,
+   "period": 3.2286974564562754,
+   "allowed": false,
+   "excluded_by": {
+    "source": "TESS-SPOC",
+    "time": 1686.1542420166859,
+    "depth_ppm": -226.5179470561929,
+    "err_ppm": 122.01243187483273
+   },
+   "n_other_epochs_tested": 1
+  },
+  {
+   "n": 329,
+   "period": 3.2188837863758613,
+   "allowed": false,
+   "excluded_by": {
+    "source": "TESS-SPOC",
+    "time": 1686.281819727731,
+    "depth_ppm": 89.55421325096412,
+    "err_ppm": 153.48142995626225
+   },
+   "n_other_epochs_tested": 1
+  },
+  {
+   "n": 330,
+   "period": 3.209129593083813,
+   "allowed": false,
+   "excluded_by": {
+    "source": "TESS-SPOC",
+    "time": 1686.4086242405278,
+    "depth_ppm": -34.11648518603094,
+    "err_ppm": 184.71699671233685
+   },
+   "n_other_epochs_tested": 1
+  },
+  {
+   "n": 331,
+   "period": 3.199434337515584,
+   "allowed": false,
+   "excluded_by": {
+    "source": "TESS-SPOC",
+    "time": 1686.5346625629147,
+    "depth_ppm": -287.6014477637412,
+    "err_ppm": 210.90244289906403
+   },
+   "n_other_epochs_tested": 1
+  },
+  {
+   "n": 332,
+   "period": 3.1897974871013806,
+   "allowed": false,
+   "excluded_by": {
+    "source": "TESS-SPOC",
+    "time": 1686.6599416182994,
+    "depth_ppm": -337.97398171819816,
+    "err_ppm": 202.76564261660405
+   },
+   "n_other_epochs_tested": 1
+  },
+  {
+   "n": 333,
+   "period": 3.1802185156686438,
+   "allowed": false,
+   "excluded_by": {
+    "source": "TESS-SPOC",
+    "time": 1686.784468246925,
+    "depth_ppm": -92.05475637252825,
+    "err_ppm": 170.2460362119594
+   },
+   "n_other_epochs_tested": 1
+  },
+  {
+   "n": 334,
+   "period": 3.1706969033462826,
+   "allowed": false,
+   "excluded_by": {
+    "source": "TESS-SPOC",
+    "time": 1686.9082492071157,
+    "depth_ppm": 351.79195666279475,
+    "err_ppm": 173.07899900115652
+   },
+   "n_other_epochs_tested": 1
+  },
+  {
+   "n": 335,
+   "period": 3.161232136470622,
+   "allowed": false,
+   "excluded_by": {
+    "source": "TESS-SPOC",
+    "time": 1687.0312911764993,
+    "depth_ppm": 683.1054645305423,
+    "err_ppm": 143.53907095646792
+   },
+   "n_other_epochs_tested": 1
+  },
+  {
+   "n": 336,
+   "period": 3.1518237074930306,
+   "allowed": false,
+   "excluded_by": {
+    "source": "TESS-SPOC",
+    "time": 1684.001777045715,
+    "depth_ppm": 400.035143485078,
+    "err_ppm": 162.24533728820748
+   },
+   "n_other_epochs_tested": 1
+  },
+  {
+   "n": 337,
+   "period": 3.1424711148891937,
+   "allowed": false,
+   "excluded_by": {
+    "source": "TESS-SPOC",
+    "time": 1684.1327133421687,
+    "depth_ppm": 577.2700134438758,
+    "err_ppm": 136.3691713054036
+   },
+   "n_other_epochs_tested": 1
+  },
+  {
+   "n": 338,
+   "period": 3.1331738630699952,
+   "allowed": false,
+   "excluded_by": {
+    "source": "TESS-SPOC",
+    "time": 1684.2628748676375,
+    "depth_ppm": 21.466718223228654,
+    "err_ppm": 147.98249064113188
+   },
+   "n_other_epochs_tested": 1
+  },
+  {
+   "n": 339,
+   "period": 3.1239314622939776,
+   "allowed": false,
+   "excluded_by": {
+    "source": "TESS-SPOC",
+    "time": 1684.3922684785016,
+    "depth_ppm": -387.5745108555817,
+    "err_ppm": 165.78489472535028
+   },
+   "n_other_epochs_tested": 1
+  },
+  {
+   "n": 340,
+   "period": 3.114743428581348,
+   "allowed": false,
+   "excluded_by": {
+    "source": "TESS-SPOC",
+    "time": 1684.5209009504786,
+    "depth_ppm": -922.9658994077683,
+    "err_ppm": 160.47144964929956
+   },
+   "n_other_epochs_tested": 1
+  },
+  {
+   "n": 341,
+   "period": 3.1056092836294966,
+   "allowed": false,
+   "excluded_by": {
+    "source": "TESS-SPOC",
+    "time": 1684.6487789798043,
+    "depth_ppm": -552.5785975954989,
+    "err_ppm": 184.6449574931013
+   },
+   "n_other_epochs_tested": 1
+  },
+  {
+   "n": 342,
+   "period": 3.096528554729995,
+   "allowed": false,
+   "excluded_by": {
+    "source": "TESS-SPOC",
+    "time": 1684.7759091843975,
+    "depth_ppm": 221.72410806853281,
+    "err_ppm": 178.23583991360167
+   },
+   "n_other_epochs_tested": 1
+  },
+  {
+   "n": 343,
+   "period": 3.0875007746870504,
+   "allowed": false,
+   "excluded_by": {
+    "source": "TESS-SPOC",
+    "time": 1684.9022981049986,
+    "depth_ppm": 932.0241920129923,
+    "err_ppm": 134.2389666990975
+   },
+   "n_other_epochs_tested": 1
+  },
+  {
+   "n": 344,
+   "period": 3.078525481737379,
+   "allowed": false,
+   "excluded_by": {
+    "source": "TESS-SPOC",
+    "time": 1685.027952206294,
+    "depth_ppm": 883.0209845638315,
+    "err_ppm": 140.77573810105093
+   },
+   "n_other_epochs_tested": 1
+  },
+  {
+   "n": 345,
+   "period": 3.0696022194714736,
+   "allowed": false,
+   "excluded_by": {
+    "source": "TESS-SPOC",
+    "time": 1685.1528778780166,
+    "depth_ppm": 41.63328655826248,
+    "err_ppm": 185.35239713270198
+   },
+   "n_other_epochs_tested": 1
+  },
+  {
+   "n": 346,
+   "period": 3.060730536756238,
+   "allowed": false,
+   "excluded_by": {
+    "source": "TESS-SPOC",
+    "time": 1685.2770814360301,
+    "depth_ppm": -402.4879359889599,
+    "err_ppm": 190.39680021361013
+   },
+   "n_other_epochs_tested": 1
+  },
+  {
+   "n": 347,
+   "period": 3.051909987658958,
+   "allowed": false,
+   "excluded_by": {
+    "source": "TESS-SPOC",
+    "time": 1685.400569123392,
+    "depth_ppm": -429.1048520088658,
+    "err_ppm": 177.04795354249438
+   },
+   "n_other_epochs_tested": 1
+  },
+  {
+   "n": 348,
+   "period": 3.0431401313725814,
+   "allowed": false,
+   "excluded_by": {
+    "source": "TESS-SPOC",
+    "time": 1685.523347111401,
+    "depth_ppm": -205.02161374524874,
+    "err_ppm": 192.35331245684765
+   },
+   "n_other_epochs_tested": 1
+  },
+  {
+   "n": 349,
+   "period": 3.0344205321422875,
+   "allowed": false,
+   "excluded_by": {
+    "source": "TESS-SPOC",
+    "time": 1685.6454215006254,
+    "depth_ppm": -94.32673240339362,
+    "err_ppm": 168.7771534930379
+   },
+   "n_other_epochs_tested": 1
+  },
+  {
+   "n": 350,
+   "period": 3.0257507591933095,
+   "allowed": false,
+   "excluded_by": {
+    "source": "TESS-SPOC",
+    "time": 1685.766798321911,
+    "depth_ppm": 95.01507142406496,
+    "err_ppm": 172.05738827222686
+   },
+   "n_other_epochs_tested": 1
+  },
+  {
+   "n": 351,
+   "period": 3.0171303866599954,
+   "allowed": false,
+   "excluded_by": {
+    "source": "TESS-SPOC",
+    "time": 1685.8874835373774,
+    "depth_ppm": 214.75635133549886,
+    "err_ppm": 159.1246304050833
+   },
+   "n_other_epochs_tested": 1
+  },
+  {
+   "n": 352,
+   "period": 3.008558993516075,
+   "allowed": false,
+   "excluded_by": {
+    "source": "TESS-SPOC",
+    "time": 1686.0074830413923,
+    "depth_ppm": -150.3641111801901,
+    "err_ppm": 122.38082073901799
+   },
+   "n_other_epochs_tested": 1
+  },
+  {
+   "n": 353,
+   "period": 3.000036163506114,
+   "allowed": false,
+   "excluded_by": {
+    "source": "TESS-SPOC",
+    "time": 1686.1268026615317,
+    "depth_ppm": -328.5244860304903,
+    "err_ppm": 125.46529279866775
+   },
+   "n_other_epochs_tested": 1
+  },
+  {
+   "n": 354,
+   "period": 2.991561485078131,
+   "allowed": false,
+   "excluded_by": {
+    "source": "TESS-SPOC",
+    "time": 1686.2454481595234,
+    "depth_ppm": 7.15290577635308,
+    "err_ppm": 147.26354672832983
+   },
+   "n_other_epochs_tested": 1
+  },
+  {
+   "n": 355,
+   "period": 2.9831345513173475,
+   "allowed": false,
+   "excluded_by": {
+    "source": "TESS-SPOC",
+    "time": 1686.3634252321744,
+    "depth_ppm": 70.62917784184108,
+    "err_ppm": 185.20380219052643
+   },
+   "n_other_epochs_tested": 1
+  },
+  {
+   "n": 356,
+   "period": 2.9747549598810625,
+   "allowed": false,
+   "excluded_by": {
+    "source": "TESS-SPOC",
+    "time": 1686.4807395122825,
+    "depth_ppm": -203.29518744022224,
+    "err_ppm": 181.95868313992867
+   },
+   "n_other_epochs_tested": 1
+  },
+  {
+   "n": 357,
+   "period": 2.966422312934617,
+   "allowed": false,
+   "excluded_by": {
+    "source": "TESS-SPOC",
+    "time": 1686.5973965695327,
+    "depth_ppm": -304.81058272990856,
+    "err_ppm": 217.27310168845372
+   },
+   "n_other_epochs_tested": 1
+  },
+  {
+   "n": 358,
+   "period": 2.9581362170884313,
+   "allowed": false,
+   "excluded_by": {
+    "source": "TESS-SPOC",
+    "time": 1686.7134019113794,
+    "depth_ppm": -320.2852134960299,
+    "err_ppm": 169.6029348474709
+   },
+   "n_other_epochs_tested": 1
+  },
+  {
+   "n": 359,
+   "period": 2.9498962833360958,
+   "allowed": false,
+   "excluded_by": {
+    "source": "TESS-SPOC",
+    "time": 1686.828760983912,
+    "depth_ppm": -80.79440487451794,
+    "err_ppm": 176.0183809647208
+   },
+   "n_other_epochs_tested": 1
+  },
+  {
+   "n": 360,
+   "period": 2.9417021269934955,
+   "allowed": false,
+   "excluded_by": {
+    "source": "TESS-SPOC",
+    "time": 1684.001777045715,
+    "depth_ppm": 400.035143485078,
+    "err_ppm": 162.24533728820748
+   },
+   "n_other_epochs_tested": 1
+  },
+  {
+   "n": 361,
+   "period": 2.9335533676389427,
+   "allowed": false,
+   "excluded_by": {
+    "source": "TESS-SPOC",
+    "time": 1684.1240084360331,
+    "depth_ppm": 647.9592783334987,
+    "err_ppm": 132.50148743467707
+   },
+   "n_other_epochs_tested": 1
+  },
+  {
+   "n": 362,
+   "period": 2.9254496290543046,
+   "allowed": false,
+   "excluded_by": {
+    "source": "TESS-SPOC",
+    "time": 1684.2455645148027,
+    "depth_ppm": 117.09650040891972,
+    "err_ppm": 142.2855267675101
+   },
+   "n_other_epochs_tested": 1
+  },
+  {
+   "n": 363,
+   "period": 2.9173905391671027,
+   "allowed": false,
+   "excluded_by": {
+    "source": "TESS-SPOC",
+    "time": 1684.366450863111,
+    "depth_ppm": -316.10605575560504,
+    "err_ppm": 181.56873564516545
+   },
+   "n_other_epochs_tested": 1
+  },
+  {
+   "n": 364,
+   "period": 2.9093757299935668,
+   "allowed": false,
+   "excluded_by": {
+    "source": "TESS-SPOC",
+    "time": 1684.4866730007138,
+    "depth_ppm": -827.4898742198777,
+    "err_ppm": 161.10376889633727
+   },
+   "n_other_epochs_tested": 1
+  },
+  {
+   "n": 365,
+   "period": 2.901404837582626,
+   "allowed": false,
+   "excluded_by": {
+    "source": "TESS-SPOC",
+    "time": 1684.606236386878,
+    "depth_ppm": -803.8108782452147,
+    "err_ppm": 170.47361387704348
+   },
+   "n_other_epochs_tested": 1
+  },
+  {
+   "n": 366,
+   "period": 2.893477501960815,
+   "allowed": false,
+   "excluded_by": {
+    "source": "TESS-SPOC",
+    "time": 1684.7251464212052,
+    "depth_ppm": -3.6399746244919484,
+    "err_ppm": 183.90989593169388
+   },
+   "n_other_epochs_tested": 1
+  },
+  {
+   "n": 367,
+   "period": 2.885593367078088,
+   "allowed": false,
+   "excluded_by": {
+    "source": "TESS-SPOC",
+    "time": 1684.8434084444461,
+    "depth_ppm": 812.8715026677336,
+    "err_ppm": 155.628829961403
+   },
+   "n_other_epochs_tested": 1
+  },
+  {
+   "n": 368,
+   "period": 2.8777520807545063,
+   "allowed": false,
+   "excluded_by": {
+    "source": "TESS-SPOC",
+    "time": 1684.9610277392999,
+    "depth_ppm": 1060.1660977296312,
+    "err_ppm": 136.4885677811335
+   },
+   "n_other_epochs_tested": 1
+  },
+  {
+   "n": 369,
+   "period": 2.8699532946278006,
+   "allowed": false,
+   "excluded_by": {
+    "source": "TESS-SPOC",
+    "time": 1685.0780095312005,
+    "depth_ppm": 656.2254822237712,
+    "err_ppm": 145.32561384702464
+   },
+   "n_other_epochs_tested": 1
+  },
+  {
+   "n": 370,
+   "period": 2.8621966641017793,
+   "allowed": false,
+   "excluded_by": {
+    "source": "TESS-SPOC",
+    "time": 1685.1943589890907,
+    "depth_ppm": -157.43825629721542,
+    "err_ppm": 185.35894774258793
+   },
+   "n_other_epochs_tested": 1
+  },
+  {
+   "n": 371,
+   "period": 2.854481848295575,
+   "allowed": false,
+   "excluded_by": {
+    "source": "TESS-SPOC",
+    "time": 1685.3100812261837,
+    "depth_ppm": -433.9320216388831,
+    "err_ppm": 200.5075478332044
+   },
+   "n_other_epochs_tested": 1
+  },
+  {
+   "n": 372,
+   "period": 2.8468085099937053,
+   "allowed": false,
+   "excluded_by": {
+    "source": "TESS-SPOC",
+    "time": 1685.4251813007118,
+    "depth_ppm": -414.84094301869055,
+    "err_ppm": 192.44418772156783
+   },
+   "n_other_epochs_tested": 1
+  },
+  {
+   "n": 373,
+   "period": 2.8391763155969394,
+   "allowed": false,
+   "excluded_by": {
+    "source": "TESS-SPOC",
+    "time": 1685.5396642166634,
+    "depth_ppm": -246.98468404438233,
+    "err_ppm": 188.08431972810143
+   },
+   "n_other_epochs_tested": 1
+  },
+  {
+   "n": 374,
+   "period": 2.831584935073953,
+   "allowed": false,
+   "excluded_by": {
+    "source": "TESS-SPOC",
+    "time": 1685.653534924508,
+    "depth_ppm": -68.22460685640408,
+    "err_ppm": 163.50489879932763
+   },
+   "n_other_epochs_tested": 1
+  },
+  {
+   "n": 375,
+   "period": 2.8240340419137557,
+   "allowed": false,
+   "excluded_by": {
+    "source": "TESS-SPOC",
+    "time": 1685.766798321911,
+    "depth_ppm": 95.01507142406496,
+    "err_ppm": 172.05738827222686
+   },
+   "n_other_epochs_tested": 1
+  },
+  {
+   "n": 376,
+   "period": 2.8165233130788785,
+   "allowed": false,
+   "excluded_by": {
+    "source": "TESS-SPOC",
+    "time": 1685.879459254434,
+    "depth_ppm": 175.69889286339622,
+    "err_ppm": 150.95887917376353
+   },
+   "n_other_epochs_tested": 1
+  },
+  {
+   "n": 377,
+   "period": 2.8090524289593057,
+   "allowed": false,
+   "excluded_by": {
+    "source": "TESS-SPOC",
+    "time": 1685.9915225162279,
+    "depth_ppm": 1.333436357775497,
+    "err_ppm": 129.53367092851974
+   },
+   "n_other_epochs_tested": 1
+  },
+  {
+   "n": 378,
+   "period": 2.8016210733271385,
+   "allowed": false,
+   "excluded_by": {
+    "source": "TESS-SPOC",
+    "time": 1686.1029928507103,
+    "depth_ppm": -392.05460614111234,
+    "err_ppm": 124.29315395057957
+   },
+   "n_other_epochs_tested": 1
+  },
+  {
+   "n": 379,
+   "period": 2.7942289332919743,
+   "allowed": false,
+   "excluded_by": {
+    "source": "TESS-SPOC",
+    "time": 1686.2138749512378,
+    "depth_ppm": -86.43147795206474,
+    "err_ppm": 123.86956584682596
+   },
+   "n_other_epochs_tested": 1
+  },
+  {
+   "n": 380,
+   "period": 2.7868756992569956,
+   "allowed": false,
+   "excluded_by": {
+    "source": "TESS-SPOC",
+    "time": 1686.3241734617625,
+    "depth_ppm": 62.36124103242702,
+    "err_ppm": 175.65502198237155
+   },
+   "n_other_epochs_tested": 1
+  },
+  {
+   "n": 381,
+   "period": 2.7795610648757436,
+   "allowed": false,
+   "excluded_by": {
+    "source": "TESS-SPOC",
+    "time": 1686.4338929774813,
+    "depth_ppm": -45.46139942407379,
+    "err_ppm": 185.37941769632639
+   },
+   "n_other_epochs_tested": 1
+  },
+  {
+   "n": 382,
+   "period": 2.772284727009577,
+   "allowed": false,
+   "excluded_by": {
+    "source": "TESS-SPOC",
+    "time": 1686.5430380454736,
+    "depth_ppm": -297.6716308280558,
+    "err_ppm": 200.0796250963942
+   },
+   "n_other_epochs_tested": 1
+  },
+  {
+   "n": 383,
+   "period": 2.765046385685792,
+   "allowed": false,
+   "excluded_by": {
+    "source": "TESS-SPOC",
+    "time": 1686.6516131653304,
+    "depth_ppm": -360.6867020387039,
+    "err_ppm": 192.3603785688517
+   },
+   "n_other_epochs_tested": 1
+  },
+  {
+   "n": 384,
+   "period": 2.757845744056402,
+   "allowed": false,
+   "excluded_by": {
+    "source": "TESS-SPOC",
+    "time": 1684.001777045715,
+    "depth_ppm": 400.035143485078,
+    "err_ppm": 162.24533728820748
+   },
+   "n_other_epochs_tested": 1
+  },
+  {
+   "n": 385,
+   "period": 2.750682508357554,
+   "allowed": false,
+   "excluded_by": {
+    "source": "TESS-SPOC",
+    "time": 1684.1163888168965,
+    "depth_ppm": 635.4720433473515,
+    "err_ppm": 139.6688312179202
+   },
+   "n_other_epochs_tested": 1
+  },
+  {
+   "n": 386,
+   "period": 2.7435563878695812,
+   "allowed": false,
+   "excluded_by": {
+    "source": "TESS-SPOC",
+    "time": 1684.2304067447042,
+    "depth_ppm": 189.32136076188488,
+    "err_ppm": 131.93124969594848
+   },
+   "n_other_epochs_tested": 1
+  },
+  {
+   "n": 387,
+   "period": 2.73646709487767,
+   "allowed": false,
+   "excluded_by": {
+    "source": "TESS-SPOC",
+    "time": 1684.3438354325747,
+    "depth_ppm": -191.97626935640866,
+    "err_ppm": 186.95818922477545
+   },
+   "n_other_epochs_tested": 1
+  },
+  {
+   "n": 388,
+   "period": 2.72941434463314,
+   "allowed": false,
+   "excluded_by": {
+    "source": "TESS-SPOC",
+    "time": 1684.456679436487,
+    "depth_ppm": -629.8721646845751,
+    "err_ppm": 160.58672929192846
+   },
+   "n_other_epochs_tested": 1
+  },
+  {
+   "n": 389,
+   "period": 2.722397855315317,
+   "allowed": false,
+   "excluded_by": {
+    "source": "TESS-SPOC",
+    "time": 1684.5689432655722,
+    "depth_ppm": -877.6572144402195,
+    "err_ppm": 171.12713432365916
+   },
+   "n_other_epochs_tested": 1
+  },
+  {
+   "n": 390,
+   "period": 2.715417347993996,
+   "allowed": false,
+   "excluded_by": {
+    "source": "TESS-SPOC",
+    "time": 1684.6806313827135,
+    "depth_ppm": -273.357096384097,
+    "err_ppm": 204.50518605152942
+   },
+   "n_other_epochs_tested": 1
+  },
+  {
+   "n": 391,
+   "period": 2.7084725465924766,
+   "allowed": false,
+   "excluded_by": {
+    "source": "TESS-SPOC",
+    "time": 1684.7917482051378,
+    "depth_ppm": 433.0708355393398,
+    "err_ppm": 178.23583991360167
+   },
+   "n_other_epochs_tested": 1
+  },
+  {
+   "n": 392,
+   "period": 2.701563177851169,
+   "allowed": false,
+   "excluded_by": {
+    "source": "TESS-SPOC",
+    "time": 1684.9022981049986,
+    "depth_ppm": 932.0241920129923,
+    "err_ppm": 134.2389666990975
+   },
+   "n_other_epochs_tested": 1
+  },
+  {
+   "n": 393,
+   "period": 2.6946889712917517,
+   "allowed": false,
+   "excluded_by": {
+    "source": "TESS-SPOC",
+    "time": 1685.0122854099493,
+    "depth_ppm": 961.7383036129023,
+    "err_ppm": 143.8002593145013
+   },
+   "n_other_epochs_tested": 1
+  },
+  {
+   "n": 394,
+   "period": 2.687849659181874,
+   "allowed": false,
+   "excluded_by": {
+    "source": "TESS-SPOC",
+    "time": 1685.1217144037073,
+    "depth_ppm": 420.67607474594035,
+    "err_ppm": 189.5641116416284
+   },
+   "n_other_epochs_tested": 1
+  },
+  {
+   "n": 395,
+   "period": 2.681044976500401,
+   "allowed": false,
+   "excluded_by": {
+    "source": "TESS-SPOC",
+    "time": 1685.230589326611,
+    "depth_ppm": -233.29413904660257,
+    "err_ppm": 181.42179682494762
+   },
+   "n_other_epochs_tested": 1
+  },
+  {
+   "n": 396,
+   "period": 2.6742746609031776,
+   "allowed": false,
+   "excluded_by": {
+    "source": "TESS-SPOC",
+    "time": 1685.3389143761665,
+    "depth_ppm": -438.3878198236379,
+    "err_ppm": 188.76302111750206
+   },
+   "n_other_epochs_tested": 1
+  },
+  {
+   "n": 397,
+   "period": 2.6675384526893158,
+   "allowed": false,
+   "excluded_by": {
+    "source": "TESS-SPOC",
+    "time": 1685.4466937075883,
+    "depth_ppm": -367.7653091977984,
+    "err_ppm": 207.67834953840008
+   },
+   "n_other_epochs_tested": 1
+  },
+  {
+   "n": 398,
+   "period": 2.6608360947679857,
+   "allowed": false,
+   "excluded_by": {
+    "source": "TESS-SPOC",
+    "time": 1685.5539314343296,
+    "depth_ppm": -269.0651834122981,
+    "err_ppm": 198.53532887271533
+   },
+   "n_other_epochs_tested": 1
+  },
+  {
+   "n": 399,
+   "period": 2.6541673326257103,
+   "allowed": false,
+   "excluded_by": {
+    "source": "TESS-SPOC",
+    "time": 1685.660631628606,
+    "depth_ppm": -24.504326451291192,
+    "err_ppm": 172.3492962670685
+   },
+   "n_other_epochs_tested": 1
+  },
+  {
+   "n": 400,
+   "period": 2.647531914294146,
+   "allowed": false,
+   "excluded_by": {
+    "source": "TESS-SPOC",
+    "time": 1685.766798321911,
+    "depth_ppm": 95.01507142406496,
+    "err_ppm": 172.05738827222686
+   },
+   "n_other_epochs_tested": 1
+  }
+ ],
+ "spacing_d": 1059.0127657176583,
+ "events": [
+  1728.1273089506174,
+  2787.1400746682757
+ ]
+}

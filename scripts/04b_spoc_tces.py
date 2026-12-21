@@ -4,6 +4,9 @@
 For each signal that survived the automated vetting (or for --tics), download
 the SPOC multi-sector Data Validation xml (cached in data/dv/<TIC>/), list the
 threshold-crossing events and say whether one matches the signal's period.
+Also lists the TESS-SPOC full-frame Data Validation products MAST has for the
+star (multi-sector searches of the FFI light curves; their threshold-crossing
+events are not parsed).
 Writes results/spoc_tce_crossmatch.json (results/spoc_tce_crossmatch_<list>.json for other target lists).
 """
 import argparse
@@ -24,14 +27,19 @@ def main():
     a = ap.parse_args()
     tag = cfg.list_tag(a.targets)
     s = pd.read_csv(cfg.RESULTS / f"signals{tag}.csv")
-    s = s[s.kind == "periodic"]
     s = s[s.tic.isin(a.tics)] if a.tics else s[s.disposition.str.startswith("survives")]
     out = {}
     for _, r in s.iterrows():
-        m = crossmatch.match_spoc_tce(int(r.tic), float(r.period_d))
+        m = crossmatch.match_spoc_tce(int(r.tic), float(r.period_d))     # period is NaN for a single dip
         out[f"{int(r.tic)}/{r.label}"] = m
         if not m["checked"]:
-            print(f"TIC {int(r.tic)} P={r.period_d:.4f} d: not checked ({m['error']})")
+            print(f"TIC {int(r.tic)} {r.label}: not checked ({m['error']})")
+            continue
+        ffi = m.get("ffi_dv_runs")
+        print(f"TIC {int(r.tic)}: TESS-SPOC full-frame Data Validation products at MAST: "
+              + ("listing not available" if ffi is None else (", ".join(ffi) if ffi else "none")))
+        if r.kind != "periodic":
+            print(f"TIC {int(r.tic)} {r.label} (single dip): {m['n_tces']} TCEs in {m['n_runs']} multi-sector SPOC runs")
             continue
         print(f"TIC {int(r.tic)} P={r.period_d:.4f} d ({r.disposition}): {m['n_tces']} TCEs in {m['n_runs']} multi-sector "
               f"SPOC runs; {len(m['matches'])} match this period")

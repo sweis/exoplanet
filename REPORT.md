@@ -15,6 +15,10 @@ A second list of 25 less-searched stars, searched in full-frame data, is in
 **One signal is worth your attention as a possible CTOI. Everything else is a
 false positive, noise, or too weak to call.**
 
+Note added 2026-12-21: ExoFOP accepts a CTOI only for a candidate published in
+the refereed literature; see "Submitting a CTOI" in
+[`REPORT_FFI2.md`](REPORT_FFI2.md).
+
 | signal | what it is | my call |
 |---|---|---|
 | **TIC 198206613** (TOI-1741 host), **P = 198.31 d**, 548 +- 49 ppm, 5 events | A real, strictly periodic dimming on or within about 20 arcsec of the target. Already flagged by SPOC as a threshold-crossing event (never made a TOI or CTOI). If on the target: a 1.6 R_Earth planet receiving about a third of Earth's insolation. | **Credible candidate with open questions.** Read the verdict before deciding. |
@@ -562,6 +566,8 @@ P = 247.00049 d, T0 = 1421.5431 BTJD, duration 8.3 h, depth 149 +- 27 ppm, 3 tra
 **Verdict:** **Not credible: stellar variability or chance alignment.** Three dips (sectors 31, 67, 95) of unequal depth (chi2_red 2.4) that are broad and not box-shaped when looked at individually; 44 % of the S/N comes from one of them and the rest is under 6 sigma. The period is within 1.5 % of two thirds of a year, and the inverted light curve of this F star yields a fake long-period peak of S/N 12.4. The pixel data show no dimming at the target (-14 +- 167 ppm). SPOC did not flag it.
 
 SPOC's own multi-sector searches (3 runs, 3 threshold-crossing events) did not flag this period.
+
+TESS-SPOC full-frame Data Validation products at MAST for this star: none (the full-frame pipeline search of sectors 56-69 did not include this star or found nothing on it).
 
 - `known_alias`: pass - period ratio to the known planet 0.4726: not a low-order alias
 - `depth_snr`: warn - depth from 3 individual transits 149+-27 ppm (error includes transit-to-transit scatter, chi2_red=2.4): 5.5 sigma; TLS S/N 8.6
@@ -1387,6 +1393,8 @@ If it is a planet on the target (K dwarf, 0.61 R_sun, 4324 K, 62 pc): about 1.6 
 
 SPOC's own multi-sector search flagged this period as a threshold-crossing event: s0014-s0060 TCE 2 (P=198.315 d, MES 9.0, 3 transits); s0014-s0078 TCE 2 (P=198.313 d, MES 8.4, 4 transits); s0014-s0086 TCE 2 (P=198.312 d, MES 7.6, 5 transits).
 
+TESS-SPOC full-frame Data Validation products at MAST for this star: s0056-s0069 (a full-frame pipeline search flagged something on this star; its events were not parsed).
+
 - `known_alias`: pass - period ratio to the known planet 18.1256: not a low-order alias
 - `depth_snr`: pass - depth from 4 individual transits 548+-49 ppm (error includes transit-to-transit scatter, chi2_red=0.6): 11.1 sigma; TLS S/N 10.3
 - `odd_even`: - - too few transits for odd/even (1 odd, 3 even)
@@ -1495,6 +1503,8 @@ P = 36.99170 d, T0 = 1691.5561 BTJD, duration 4.8 h, depth 256 +- 48 ppm, 23 tra
 **Verdict:** **Noise.** 256 +- 48 ppm (5.3 sigma) from 23 transits, SDE 10.0, TLS S/N 7.1: at the threshold on every measure. The same search on the inverted light curve returns a stronger fake signal (SDE 11.0, S/N 8.0), which is the false-alarm level of this light curve. SPOC did not flag it. It survives only because nothing fails outright.
 
 SPOC's own multi-sector searches (9 runs, 10 threshold-crossing events) did not flag this period.
+
+TESS-SPOC full-frame Data Validation products at MAST for this star: s0056-s0069 (a full-frame pipeline search flagged something on this star; its events were not parsed).
 
 - `known_alias`: pass - period ratio to the known planet 6.5195: not a low-order alias
 - `depth_snr`: warn - depth from 23 individual transits 256+-48 ppm (error includes transit-to-transit scatter, chi2_red=1.7): 5.3 sigma; TLS S/N 7.1
@@ -1791,6 +1801,8 @@ P = 2.47340 d, T0 = 1325.7532 BTJD, duration 1.5 h, depth 65 +- 12 ppm, 351 tran
 **Verdict:** **Marginal; not CTOI grade.** A 65 +- 12 ppm, 1.5 h dip every 2.4734 d on LHS 1815 (0.44 R_Earth if real), from 351 transits. It passes odd/even, secondary, shape, per-sector consistency and the inverted control, and its depth is the same in SAP flux and with detrending windows of 0.75 and 3 d. Against it: the transit-by-transit significance is 5.7 sigma, below the 7 sigma I require; the depth shrinks with time (76, 76, 67, 41 ppm in the four observing years); a search of the second half of the data alone does not recover it (it prefers 2.5014 d); SPOC's multi-sector searches, which reach MES 7.1, did not flag it in any of 10 runs; the centroid shifts by 2.8 sigma; a Tmag 14.4 star 34 arcsec away could produce it with 0.3 % eclipses; and the pixel data cannot localise a 65 ppm signal. The period is not near a resonance with TOI-704 b (ratio 1.54). I would not submit this. It would become interesting if future sectors raise the significance instead of diluting it.
 
 SPOC's own multi-sector searches (10 runs, 13 threshold-crossing events) did not flag this period.
+
+TESS-SPOC full-frame Data Validation products at MAST for this star: s0056-s0069 (a full-frame pipeline search flagged something on this star; its events were not parsed).
 
 - `known_alias`: pass - period ratio to the known planet 0.6485: not a low-order alias
 - `depth_snr`: warn - depth from 351 individual transits 65+-12 ppm (error includes transit-to-transit scatter, chi2_red=1.3): 5.7 sigma; TLS S/N 7.8

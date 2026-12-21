@@ -116,6 +116,28 @@ def mast_spoc_sectors(tics: list[int], refresh: bool = False) -> pd.DataFrame:
     return have[have["tic"].isin([int(t) for t in tics])].reset_index(drop=True)
 
 
+MULTISECTOR = r"-s\d{4}-s\d{4}[-_]"      # obs_id of a multi-sector Data Validation product, not a light curve
+
+
+def single_sector(obs: pd.DataFrame) -> pd.DataFrame:
+    """Drop multi-sector Data Validation products from a MAST listing. The
+    TESS-SPOC (HLSP) query returns them next to the light curves, labelled
+    with the last sector of the run."""
+    return obs[~obs["obs_id"].astype(str).str.contains(MULTISECTOR, regex=True)]
+
+
+def tess_spoc_dv_runs(tic: int) -> list[str]:
+    """Sector ranges (e.g. 's0056-s0069') of the TESS-SPOC full-frame Data
+    Validation products MAST lists for this star: multi-sector transit
+    searches of the FFI light curves that produced a threshold-crossing event."""
+    import re
+
+    obs = mast_spoc_sectors([tic])
+    obs = obs[(obs["tic"] == int(tic)) & (obs["provenance"] == "TESS-SPOC")]
+    runs = [re.search(r"-(s\d{4}-s\d{4})[-_]", str(o)) for o in obs["obs_id"]]
+    return sorted({m.group(1) for m in runs if m})
+
+
 def tic_params(tic: int, refresh: bool = False) -> dict:
     """TIC-8 stellar parameters for one star (cached as JSON)."""
     import json

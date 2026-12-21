@@ -12,6 +12,16 @@ independent CTOI), but selected for little attention instead of most data:
 
 Ranked by fewest 2-min sectors, then most TESS-SPOC FFI sectors (any cadence),
 then longest baseline. Writes targets_ffi.csv.
+
+Only 41 hosts pass these cuts. A later batch is built with
+
+    python scripts/01b_build_targets_ffi.py --exclude targets_ffi.csv \
+        --min-200s 0 -o targets_ffi2.csv
+
+which drops the hosts already searched, keeps the hosts that pass the original
+cuts first (tier 1), and then fills up with hosts that have >= MIN_SECTORS
+TESS-SPOC FFI sectors of any cadence but fewer than 3 at 200 s (tier 2), in the
+same ranking order.
 """
 import argparse
 import sys
@@ -30,7 +40,12 @@ if __name__ == "__main__":
     ap.add_argument("-n", type=int, default=cfg.N_TARGETS)
     ap.add_argument("--refresh", action="store_true")
     ap.add_argument("-o", default=str(cfg.ROOT / "targets_ffi.csv"))
+    ap.add_argument("--min-200s", type=int, default=MIN_200S,
+                    help="minimum 200-s FFI sectors; below MIN_200S the extra hosts are ranked after the others")
+    ap.add_argument("--exclude", nargs="*", default=[], help="target lists whose hosts are left out")
     a = ap.parse_args()
+    out_path = Path(a.o) if Path(a.o).is_absolute() else cfg.ROOT / a.o
+    tag = out_path.stem.replace("targets", "")          # '_ffi', '_ffi2', ...
     log = []
     s = selection.single_toi_hosts(a.refresh, log)
     s = s[s["exofop_n_sectors"] >= cfg.MIN_SECTORS]
@@ -40,9 +55,18 @@ if __name__ == "__main__":
     log.append(f"  ... with SPOC or TESS-SPOC light curves at MAST: {len(s)}")
     s = s[s["n_120s"] <= MAX_2MIN]
     log.append(f"  ... <= {MAX_2MIN} sectors of SPOC 2-min data: {len(s)} ({int((s['n_120s'] == 0).sum())} with none)")
-    s = s[s["n_ffi_200s"] >= MIN_200S]
-    log.append(f"  ... >= {MIN_200S} sectors of TESS-SPOC 200-s FFI light curves: {len(s)}")
-    s = s.sort_values(["n_120s", "n_ffi", "ffi_baseline_days", "TESS Mag"], ascending=[True, False, False, True])
+    s = s[s["n_ffi"] >= cfg.MIN_SECTORS]
+    log.append(f"  ... >= {cfg.MIN_SECTORS} sectors of TESS-SPOC FFI light curves (any cadence): {len(s)}")
+    s = s[s["n_ffi_200s"] >= a.min_200s].copy()
+    s["tier"] = (s["n_ffi_200s"] < MIN_200S).astype(int) + 1
+    log.append(f"  ... >= {a.min_200s} sectors of TESS-SPOC 200-s FFI light curves: {len(s)} "
+               f"({int((s['tier'] == 1).sum())} with >= {MIN_200S})")
+    for f in a.exclude:
+        done = pd.read_csv(f if Path(f).is_absolute() else cfg.ROOT / f)["tic"]
+        s = s[~s["TIC ID"].isin(done)]
+        log.append(f"  ... not already in {Path(f).name}: {len(s)} ({int((s['tier'] == 1).sum())} in tier 1)")
+    s = s.sort_values(["tier", "n_120s", "n_ffi", "ffi_baseline_days", "TESS Mag"],
+                      ascending=[True, True, False, False, True])
     out = pd.DataFrame({
         "tic": s["TIC ID"].astype("int64"), "toi": s["TOI"], "planet_name": s["nea_names"].fillna(""),
         "disposition": s["TFOPWG Disposition"], "tmag": s["TESS Mag"].round(3),
@@ -55,10 +79,13 @@ if __name__ == "__main__":
         "n_ffi_200s": s["n_ffi_200s"].astype(int), "baseline_days": s["ffi_baseline_days"],
         "sectors": s["ffi_sectors"], "ra": s["RA"], "dec": s["Dec"], "toi_source": s["Source"],
         "toi_snr": s["Planet SNR"].round(1), "toi_comment": s["Comments"].fillna(""),
-        "lc_source": "TESS-SPOC",
+        "lc_source": "TESS-SPOC", "tier": s["tier"].astype(int),
     })
-    out.to_csv(cfg.CATALOGS / "targets_ffi_all_ranked.csv", index=False)
-    out.head(a.n).to_csv(a.o, index=False)
-    log.append(f"wrote top {min(a.n, len(out))} of {len(out)} eligible hosts to {a.o}")
-    (cfg.ROOT / "results" / "phase1b_selection_log.txt").write_text("\n".join(log) + "\n")
+    if tag == "_ffi":
+        out = out.drop(columns="tier")
+    out.to_csv(cfg.CATALOGS / f"targets{tag}_all_ranked.csv", index=False)
+    out.head(a.n).to_csv(out_path, index=False)
+    log.append(f"wrote top {min(a.n, len(out))} of {len(out)} eligible hosts to {out_path}")
+    logname = "phase1b_selection_log.txt" if tag == "_ffi" else f"phase1b_selection_log{tag}.txt"
+    (cfg.ROOT / "results" / logname).write_text("\n".join(log) + "\n")
     print("\n".join(log))

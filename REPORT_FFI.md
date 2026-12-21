@@ -16,6 +16,19 @@ The first list (25 heavily observed stars, 2-min data) is in
 public list. Both are worth considering as CTOIs. Everything else is a false
 positive, noise, or a re-detection of something already known.**
 
+Note added 2026-12-21: ExoFOP accepts a CTOI only for a candidate published in
+the refereed literature; see "Submitting a CTOI" in
+[`REPORT_FFI2.md`](REPORT_FFI2.md), which also reports a second batch of 25
+full-frame stars.
+
+Two further notes from 2026-12-21. (1) MAST also holds TESS-SPOC full-frame
+Data Validation products (a pipeline transit search of sectors 56-69) for
+some stars. Neither candidate star has one; TIC 430930679 does, and its
+events were not parsed. (2) The target builder counted such a product as a
+200-s sector, so three stars of this list (TIC 288769849, 410399327,
+453677947) have two real 200-s sectors, not the three the selection asked
+for. The search used the real light curves; no result changes.
+
 | signal | what it is | my call |
 |---|---|---|
 | **TIC 459189798** (TOI-5777), **P = 2.9221 d**, 611 +- 73 ppm, 60 transits | A strictly periodic 1.2 h dip on the target (within about 8 arcsec), inside the orbit of the validated 6.92 d planet TOI-5777 b. If on the target: a 1.8 R_Earth planet. | **Credible candidate.** One caveat: the dip is twice as deep in the last two sectors as before. |
@@ -363,6 +376,8 @@ Follow-up numbers: `results/141524447/periodic_it1_short_P9.160d/followup.json`,
 
 SPOC's own multi-sector searches (0 runs, 0 threshold-crossing events) did not flag this period.
 
+TESS-SPOC full-frame Data Validation products at MAST for this star: none (the full-frame pipeline search of sectors 56-69 did not include this star or found nothing on it).
+
 - `known_alias`: pass - period ratio to the known planet 0.2774: not a low-order alias
 - `depth_snr`: pass - depth from 23 individual transits 290+-41 ppm (error includes transit-to-transit scatter, chi2_red=0.7): 7.1 sigma; TLS S/N 7.3
 - `odd_even`: pass - odd 283+-52 ppm, even 301+-66 ppm (0.2 sigma)
@@ -701,6 +716,8 @@ P = 18.64898 d, T0 = 1755.5386 BTJD, duration 14.1 h, depth 400 +- 71 ppm, 7 tra
 
 SPOC's own multi-sector searches (0 runs, 0 threshold-crossing events) did not flag this period.
 
+TESS-SPOC full-frame Data Validation products at MAST for this star: s0056-s0069 (a full-frame pipeline search flagged something on this star; its events were not parsed).
+
 - `known_alias`: pass - period ratio to the known planet 7.2835: not a low-order alias
 - `depth_snr`: warn - depth from 7 individual transits 400+-71 ppm (error includes transit-to-transit scatter, chi2_red=10.6): 5.6 sigma; TLS S/N 9.8
 - `odd_even`: pass - odd 369+-91 ppm, even 438+-132 ppm (0.4 sigma)
@@ -807,6 +824,8 @@ If you submit it as a CTOI: quote the 611 ppm depth with the sector-73/74 caveat
 Follow-up numbers: `results/459189798/periodic_it1_short_P2.922d/followup.json`, produced by `scripts/07_followup_ffi.py`.
 
 SPOC's own multi-sector searches (0 runs, 0 threshold-crossing events) did not flag this period.
+
+TESS-SPOC full-frame Data Validation products at MAST for this star: none (the full-frame pipeline search of sectors 56-69 did not include this star or found nothing on it).
 
 - `known_alias`: pass - period ratio to the known planet 0.4224: not a low-order alias
 - `depth_snr`: pass - depth from 60 individual transits 611+-73 ppm (error includes transit-to-transit scatter, chi2_red=0.9): 8.4 sigma; TLS S/N 8.0

@@ -8,5 +8,6 @@ hosts with exactly one TOI: 7577
   ... ExoFOP lists >= 3 observed sectors: 1595
   ... with SPOC or TESS-SPOC light curves at MAST: 1543
   ... <= 2 sectors of SPOC 2-min data: 281 (75 with none)
-  ... >= 3 sectors of TESS-SPOC 200-s FFI light curves: 41
+  ... >= 3 sectors of TESS-SPOC FFI light curves (any cadence): 189
+  ... >= 3 sectors of TESS-SPOC 200-s FFI light curves: 41 (41 with >= 3)
 wrote top 25 of 41 eligible hosts to /home/user/targets_ffi.csv

@@ -49,7 +49,7 @@ def coverage(tics, refresh: bool = False) -> pd.DataFrame:
     rows = []
     for tic, g in obs.groupby("tic"):
         spoc = g[(g["provenance"] == "SPOC") & (g["exptime"] == 120)]
-        ffi = g[g["provenance"] == "TESS-SPOC"]
+        ffi = catalogs.single_sector(g[g["provenance"] == "TESS-SPOC"])
         f = {int(e): set(ffi.loc[ffi["exptime"].round() == e, "sector"].astype(int)) for e in (1800, 600, 200)}
         allffi = sorted(f[1800] | f[600] | f[200])
         rows.append(dict(tic=int(tic), n_120s=spoc["sector"].nunique(), n_ffi=len(allffi),

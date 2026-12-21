@@ -15,6 +15,10 @@ A second list of 25 less-searched stars, searched in full-frame data, is in
 **One signal is worth your attention as a possible CTOI. Everything else is a
 false positive, noise, or too weak to call.**
 
+Note added 2026-12-21: ExoFOP accepts a CTOI only for a candidate published in
+the refereed literature; see "Submitting a CTOI" in
+[`REPORT_FFI2.md`](REPORT_FFI2.md).
+
 | signal | what it is | my call |
 |---|---|---|
 | **TIC 198206613** (TOI-1741 host), **P = 198.31 d**, 548 +- 49 ppm, 5 events | A real, strictly periodic dimming on or within about 20 arcsec of the target. Already flagged by SPOC as a threshold-crossing event (never made a TOI or CTOI). If on the target: a 1.6 R_Earth planet receiving about a third of Earth's insolation. | **Credible candidate with open questions.** Read the verdict before deciding. |

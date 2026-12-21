@@ -186,6 +186,13 @@ def main():
             else:
                 md.append(f"SPOC's own multi-sector searches ({m['n_runs']} runs, {m['n_tces']} threshold-crossing events) "
                           "did not flag this period.\n")
+            ffi = m.get("ffi_dv_runs")
+            if ffi is not None:
+                md.append("TESS-SPOC full-frame Data Validation products at MAST for this star: "
+                          + (", ".join(ffi) + " (a full-frame pipeline search flagged something on this star; "
+                             "its events were not parsed).\n" if ffi else
+                             "none (the full-frame pipeline search of sectors 56-69 did not include this star or "
+                             "found nothing on it).\n"))
         for k, v in r["tests"].items():
             md.append(f"- `{k}`: {MARK.get(v.get('status'), v.get('status'))} - {v.get('note', '')}")
         md.append(f"\nPlots and parameters: `results/{r['tic']}/{r['label']}/`\n")

@@ -7,7 +7,9 @@ are supported: SPOC 2-min and TESS-SPOC full-frame-image (FFI) light curves.
 
 **Nothing here submits or uploads anything.** All output is local files.
 The findings are in [`REPORT.md`](REPORT.md) (25 heavily observed stars, 2-min
-data) and [`REPORT_FFI.md`](REPORT_FFI.md) (25 less-searched stars, FFI data).
+data), [`REPORT_FFI.md`](REPORT_FFI.md) (25 less-searched stars, FFI data) and
+[`REPORT_FFI2.md`](REPORT_FFI2.md) (25 more FFI stars; it also lists what ExoFOP
+requires for a CTOI submission).
 
 ## Layout
 
@@ -15,6 +17,7 @@ data) and [`REPORT_FFI.md`](REPORT_FFI.md) (25 less-searched stars, FFI data).
 requirements.txt        pinned environment (Python 3.11)
 targets.csv             target list (Phase 1 output): 2-min data
 targets_ffi.csv         second target list: little 2-min data, FFI light curves
+targets_ffi2.csv        third target list: the rest of that pool plus 9 stars with no 2-min data
 pipeline/               library code
   config.py             paths and thresholds (SDE, S/N, mask padding, ...)
   catalogs.py           ExoFOP TOI/CTOI, NASA Exoplanet Archive, MAST queries (cached)
@@ -32,7 +35,8 @@ pipeline/               library code
   plots.py, style.py    diagnostic plots
 scripts/
   01_build_targets.py   Phase 1: build targets.csv
-  01b_build_targets_ffi.py   hosts with little 2-min data but FFI light curves (targets_ffi.csv)
+  01b_build_targets_ffi.py   hosts with little 2-min data but FFI light curves (targets_ffi.csv);
+                             --exclude <lists> --min-200s 0 -o targets_ffi2.csv builds a further batch
   02_validate.py        Phase 2: known-planet recovery + injection-recovery
   02b_validation_report.py   -> results/validation/VALIDATION.md
   02c_vetting_selftest.py    synthetic planet / EB signals through the vetting tests
@@ -43,10 +47,14 @@ scripts/
   03b_refresh_singles.py     redo the single-dip search of finished targets (no TLS rerun)
   04_vet.py             Phase 3b: vet every signal
   04b_spoc_tces.py      were the survivors already flagged by SPOC's own multi-sector search?
+  04c_retry_fpp.py      redo only the TRICERATOPS step where MAST requests failed, then rerun 04_vet.py
   05_report.py          Phase 3c: build the report (uses results/report_head*.md, results/verdicts.json)
   06_followup_198206613.py   manual follow-up checks of the 198.31 d signal (2-min list)
   07_followup_ffi.py         manual follow-up of a full-frame signal: other reductions (SAP, QLP,
-                             2-min), detrending windows, early-sectors-predict-late-sectors test
+                             2-min), detrending windows, early-sectors-predict-late-sectors test,
+                             QLP sectors the search never used (--qlp-extra)
+  08_followup_duo.py         manual follow-up of two single dips on one star: are they one transit
+                             shape, and which periods (spacing / N) do the data still allow?
 data/                   download cache and intermediate products (git-ignored)
 results/                validation results, per-candidate plots + JSON, signals.csv
 ```
@@ -82,8 +90,8 @@ A target list is a CSV with at least these columns:
 
 Output files are named after the target list: `targets.csv` writes
 `results/signals.csv` and `REPORT.md`; `targets_ffi.csv` writes
-`results/signals_ffi.csv` and `REPORT_FFI.md`; any other `<name>.csv` writes
-`results/signals_<name>.csv` and `REPORT_<name>.md` (and reads
+`results/signals_ffi.csv` and `REPORT_FFI.md`; any other `targets_<name>.csv`
+writes `results/signals_<name>.csv` and `REPORT_<NAME>.md` (and reads
 `results/report_head_<name>.md` if it exists).
 
 Either build one from the catalogs:
@@ -93,7 +101,10 @@ python scripts/01_build_targets.py -n 25 -o my_targets.csv
 ```
 
 (`--refresh` re-downloads the catalogs; the selection cuts live in
-`pipeline/config.py`), or write the CSV by hand. Then:
+`pipeline/config.py`), or write the CSV by hand. `targets_ffi.csv` and
+`targets_ffi2.csv` were built before a sector-count fix (a multi-sector Data
+Validation product was counted as a 200-s sector) and are kept as searched;
+rerunning `01b_build_targets_ffi.py` now selects a slightly different set. Then:
 
 ```bash
 python -W ignore scripts/03_run_search.py --targets my_targets.csv

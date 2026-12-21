@@ -18,6 +18,7 @@ dimming on a neighbouring star):
   H  (--split N) fit the ephemeris on sectors <= N only and test the later sectors at the predicted times
 
   python -W ignore scripts/07_followup_ffi.py --tic 459189798 --label periodic_it1_short_P2.922d
+  python -W ignore scripts/07_followup_ffi.py --tic 229155120 --label periodic_it1_short_P7.735d --qlp-extra 96
 
 Writes results/<TIC>/<label>/followup.json and followup.png.
 """
@@ -98,6 +99,8 @@ def main():
     ap.add_argument("--tic", type=int, required=True)
     ap.add_argument("--label", required=True)
     ap.add_argument("--split", type=int, help="only run test H: fit on sectors <= this one, predict the later ones")
+    ap.add_argument("--qlp-extra", type=int, nargs="*", default=[],
+                    help="sectors without a TESS-SPOC light curve to try in QLP (data the search never saw)")
     a = ap.parse_args()
     tic = a.tic
     if a.split:
@@ -158,15 +161,24 @@ def main():
     except Exception as e:  # noqa: BLE001
         print("  D  2-min check failed:", repr(e)[:200])
     # E: QLP
-    q = load_qlp(tic, [int(s) for s in lc["sectors"]])
+    searched = [int(s) for s in lc["sectors"]]
+    q = load_qlp(tic, sorted(set(searched) | set(a.qlp_extra)))
     res["qlp"] = None
     if q is not None:
         tq, fq, sq = flat_of(q, masks, cand)
-        r = box_depth(tq, fq, P, t0, dur)
-        res["qlp"] = dict(sectors=q["sectors"], **(r or {}))
+        j = np.isin(sq, searched)
+        r = box_depth(tq[j], fq[j], P, t0, dur)
+        res["qlp"] = dict(sectors=[x for x in q["sectors"] if x in searched], **(r or {}))
         if r:
-            print(f"  E  QLP SAP flux, {len(q['sectors'])} sectors: {r['depth_ppm']:.0f} +- {r['err_ppm']:.0f} ppm "
+            print(f"  E  QLP SAP flux, {len(res['qlp']['sectors'])} sectors: {r['depth_ppm']:.0f} +- {r['err_ppm']:.0f} ppm "
                   f"({r['snr']:.1f} sigma, {r['n_events']} events)")
+        extra = [x for x in q["sectors"] if x not in searched]
+        if extra:                       # sectors the search never used: an out-of-sample test
+            rx = box_depth(tq[~j], fq[~j], P, t0, dur)
+            res["qlp_unsearched"] = dict(sectors=extra, **(rx or {}))
+            if rx:
+                print(f"  E  QLP, sectors not used in the search {extra}: {rx['depth_ppm']:.0f} +- {rx['err_ppm']:.0f} ppm "
+                      f"({rx['snr']:.1f} sigma, {rx['n_events']} events)")
     else:
         print("  E  no QLP light curves found")
     # F: same box at other periods (same duration, best of 40 phases each)
@@ -210,8 +222,13 @@ def main():
                       f"needs eclipses of at least {100 * r_['eclipse_needed']:.1f} %")
     except Exception as e:  # noqa: BLE001
         print("  G  neighbour list failed:", repr(e)[:200])
-    (rdir / "followup.json").write_text(json.dumps(res, indent=1))
-    print("wrote", rdir / "followup.json")
+    fj = rdir / "followup.json"
+    if fj.exists():
+        prev = json.loads(fj.read_text())
+        if "split_prediction" in prev:
+            res["split_prediction"] = prev["split_prediction"]
+    fj.write_text(json.dumps(res, indent=1))
+    print("wrote", fj)
 
 
 

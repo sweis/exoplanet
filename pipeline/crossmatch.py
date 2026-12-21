@@ -278,5 +278,11 @@ def match_spoc_tce(tic: int, period: float, tol=0.01) -> dict:
         tces = spoc_tces(tic)
     except Exception as e:  # noqa: BLE001  (network)
         return dict(checked=False, error=repr(e)[:200])
-    hits = [t for t in tces if t.get("period") and period_match(period, t["period"], tol)]
-    return dict(checked=True, n_runs=len({t["run"] for t in tces}), n_tces=len(tces), matches=hits)
+    hits = [t for t in tces if t.get("period") and period and np.isfinite(period)
+            and period_match(period, t["period"], tol)]
+    try:
+        ffi_runs = catalogs.tess_spoc_dv_runs(tic)
+    except Exception:  # noqa: BLE001
+        ffi_runs = None
+    return dict(checked=True, n_runs=len({t["run"] for t in tces}), n_tces=len(tces), matches=hits,
+                ffi_dv_runs=ffi_runs)
