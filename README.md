@@ -2,6 +2,51 @@
 
 This repo used Claude to conduct an amateur exoplanet search.
 
+## Findings so far (21 December 2026)
+
+The search looked at 100 stars that are already known to have one planet or
+planet candidate, using public data from NASA's TESS space telescope, and
+asked whether a second planet shows up as an extra, regular dimming of the
+star.
+
+**No new planet has been confirmed.** The search flagged 327 dips. Almost
+all are noise, the star's own variability or instrument artefacts. What is
+left:
+
+- **Four signals that look like possible new planets and are in no public
+  list that was checked.** Each is a weak signal seen by TESS only.
+  - TIC 459189798 (TOI-5777): dims every 2.92 days. About 1.8 times the
+    size of Earth if it is a planet. The dip is deeper in the latest data
+    than before, which a planet should not do.
+  - TIC 141524447 (TOI-7526): dims every 9.16 days. About 2.3 times Earth.
+    Faint signal.
+  - TIC 229155120 (TOI-7874): dims every 7.73 days. About 3.1 times Earth.
+    The faintest of the four.
+  - TIC 269130683 (TOI-7263): two clear dips almost three years apart, from
+    something about the size of Jupiter. How often it repeats is unknown
+    (12 possible periods between 59 and 1059 days), and it could be a
+    second star grazing the first.
+- **One signal the TESS team's software had already flagged but never
+  listed as a candidate:** TIC 198206613 (TOI-1741), dimming every 198 days,
+  about 1.6 times Earth.
+- **Two real signals that turned out to be published already** by another
+  survey (the RAVEN catalogue): TIC 468350765 every 9.13 days and
+  TIC 172463434 every 5.20 days. Finding them independently is a useful
+  check that the method works, not a discovery.
+
+How far to trust this: most signals like these turn out not to be planets.
+None of them has been confirmed or statistically validated, and the
+false-positive estimates in the reports are optimistic because one of the
+tools they need was unreachable. Telling a planet from a faint neighbouring
+star takes other telescopes. Nothing has been submitted to any catalogue;
+the usual one (ExoFOP) accepts only candidates published in a peer-reviewed
+paper.
+
+Details: [`REPORT.md`](REPORT.md), [`REPORT_FFI.md`](REPORT_FFI.md),
+[`REPORT_FFI2.md`](REPORT_FFI2.md), [`REPORT_FFI3.md`](REPORT_FFI3.md).
+
+## About the code
+
 Search public TESS light curves of stars with exactly one known planet or TOI
 for (a) additional periodic transit signals after masking the known planet and
 (b) single transit-like dips, then vet every signal. Two kinds of light curve
