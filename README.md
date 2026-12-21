@@ -4,12 +4,12 @@ This repo used Claude to conduct an amateur exoplanet search.
 
 ## Findings so far (21 December 2026)
 
-The search looked at 100 stars that are already known to have one planet or
+The search looked at 125 stars that are already known to have one planet or
 planet candidate, using public data from NASA's TESS space telescope, and
 asked whether a second planet shows up as an extra, regular dimming of the
 star.
 
-**No new planet has been confirmed.** The search flagged 327 dips. Almost
+**No new planet has been confirmed.** The search flagged 365 dips. Almost
 all are noise, the star's own variability or instrument artefacts. Nine
 signals are left. For someone who knows the field, the one-page
 [`SUMMARY.md`](SUMMARY.md) has them in standard terms (period, epoch,
@@ -57,9 +57,15 @@ official candidate lists.**
 - TIC 260004324 (TOI-704): a very shallow dip every 2.47 days that fades in
   the later data. Too weak to call.
 
-**By-products:** three known planet candidates (TOI-5122.01, TOI-3128.01,
-TOI-7733.01) show signs of being double stars or stellar variability
-rather than planets.
+**By-products:** four known planet candidates (TOI-5122.01, TOI-3128.01,
+TOI-7733.01, TOI-7050.01) show signs of being double stars or stellar
+variability rather than planets.
+
+**The latest batch of 25 stars added nothing to this list.** Two signals
+passed the automatic tests and both failed the checks by hand: one is no
+stronger than the noise at neighbouring periods, the other appears in only
+one of three ways of measuring the same images. The strongest peaks came
+from two stars that pulsate every one to two hours.
 
 How far to trust this: most signals like these turn out not to be planets.
 None of them has been confirmed or statistically validated, and the
@@ -71,7 +77,8 @@ candidates published in a peer-reviewed paper.
 
 Details: [`SUMMARY.md`](SUMMARY.md) (one page for reviewers), then
 [`REPORT.md`](REPORT.md), [`REPORT_FFI.md`](REPORT_FFI.md),
-[`REPORT_FFI2.md`](REPORT_FFI2.md), [`REPORT_FFI3.md`](REPORT_FFI3.md).
+[`REPORT_FFI2.md`](REPORT_FFI2.md), [`REPORT_FFI3.md`](REPORT_FFI3.md),
+[`REPORT_FFI4.md`](REPORT_FFI4.md).
 
 ## About the code
 
@@ -87,7 +94,8 @@ data), [`REPORT_FFI.md`](REPORT_FFI.md) (25 less-searched stars, FFI data),
 [`REPORT_FFI2.md`](REPORT_FFI2.md) (25 more FFI stars; it also lists what ExoFOP
 requires for a CTOI submission) and [`REPORT_FFI3.md`](REPORT_FFI3.md) (25 FFI
 stars with no 2-min data; no new candidate, two signals already in the RAVEN
-catalogue).
+catalogue) and [`REPORT_FFI4.md`](REPORT_FFI4.md) (25 FFI stars with one 2-min
+sector; no candidate).
 
 ## Layout
 
@@ -97,6 +105,7 @@ targets.csv             target list (Phase 1 output): 2-min data
 targets_ffi.csv         second target list: little 2-min data, FFI light curves
 targets_ffi2.csv        third target list: the rest of that pool plus 9 stars with no 2-min data
 targets_ffi3.csv        fourth target list: 25 more stars with no 2-min data, 3 to 5 FFI sectors
+targets_ffi4.csv        fifth target list: 25 stars with one 2-min sector, 3 to 9 FFI sectors
 pipeline/               library code
   config.py             paths and thresholds (SDE, S/N, mask padding, ...)
   catalogs.py           ExoFOP TOI/CTOI, NASA Exoplanet Archive, MAST queries (cached)
@@ -137,13 +146,15 @@ scripts/
   08_followup_duo.py         manual follow-up of two single dips on one star: are they one transit
                              shape, and which periods (spacing / N) do the data still allow?
   10_cutout_lc.py            light curve from full-frame image cutouts (MAST TESScut) for sectors
-                             that have no pipeline light curve
+                             that have no pipeline light curve; --compare tests a dip against
+                             TESS-SPOC, QLP and the cutout photometry
   11_duo_period.py           period of a two-dip candidate: every open period against the cutout
                              light curves, joint fit and ephemeris once one is confirmed
   11b_vet_manual_period.py   standard vetting tests and TRICERATOPS on a period found that way
-  09_extra_checks.py         hand checks used in the third FFI batch: depth at another catalogue's
-                             ephemeris, per-event depths against the spacecraft orbit, ephemeris
-                             from TESS-SPOC plus unsearched QLP sectors, stellar variability
+  09_extra_checks.py         hand checks used in the third and fourth FFI batches: depth at another
+                             catalogue's ephemeris, per-event depths against the spacecraft orbit,
+                             ephemeris from TESS-SPOC plus unsearched QLP sectors, stellar
+                             variability, fast pulsations
 data/                   download cache and intermediate products (git-ignored)
 results/                validation results, per-candidate plots + JSON, signals.csv
 ```

@@ -3,9 +3,9 @@
 Status 2026-12-21. One page; the long reports are linked at the end.
 
 **What this is.** A residual transit search in public TESS light curves of
-100 single-TOI host stars (Tmag < 12): the known signal is masked and the
+125 single-TOI host stars (Tmag < 12): the known signal is masked and the
 residuals are searched for further periodic transits (TLS) and single dips.
-25 stars have many sectors of SPOC 2-min data; 75 have little or no 2-min
+25 stars have many sectors of SPOC 2-min data; 100 have little or no 2-min
 data and were searched in TESS-SPOC full-frame (FFI) light curves. The work
 was done by an AI model (Claude) directed by a non-astronomer. **No expert
 has checked it, nothing is validated, nothing has been submitted anywhere.**
@@ -33,8 +33,10 @@ counting out-of-sample data where they exist; (3) is seen at more than 5
 sigma in a second reduction of the same images (QLP, or 2-min against FFI);
 (4) is not a harmonic of the known signal. The TRICERATOPS result is not a
 criterion; it is given for each (one signal in A has FPP 0.50). Table C
-lists signals that miss one criterion but are not explained away. Of 327
-flagged peaks and dips, nine signals are on this page.
+lists signals that miss one criterion but are not explained away. Of 365
+flagged peaks and dips, nine signals are on this page. The latest batch of
+25 stars added none: its two survivors of the automated tests were rejected
+by hand (see the end of section C).
 
 Epochs are BTJD = BJD - 2457000. Depth errors include the transit-to-transit
 scatter. N = transits with data / sectors.
@@ -107,6 +109,12 @@ scatter. N = transits with data / sectors.
 | TIC 395745531, TOI-7844 | 25.709 | 839 +- 123 | 6.8 (4 transits) | NFPP 0.29: a star 13 arcsec away (Tmag 15.3) is not excluded. Seen in QLP (5.7 sigma) and at 3.6 sigma in an unsearched QLP sector, so probably a real dimming somewhere in the aperture. |
 | TIC 260004324, LHS 1815 / TOI-704 | 2.4734 | 65 +- 12 | 5.7 (351 transits) | Below 7 sigma, depth shrinks with time, not recovered in the second half of the data alone, SPOC does not flag it. 0.44 R_Earth if real. |
 
+Rejected by hand in the fourth FFI batch, for the record: TIC 380671216
+(TOI-5495 host), 5.576 d, 321 +- 55 ppm: control periods reach 7.5 sigma
+against 7.1 for the signal, and sectors 22-49 predict only 2.7 sigma in
+sector 72. TIC 6785559 (TOI-5085 host), single 985 ppm dip at BTJD 2527.508
+in TESS-SPOC: 194 +- 176 ppm in QLP and 408 +- 178 ppm in cutout photometry.
+
 ## D. Notes on known TOIs (by-products, not candidates)
 
 - **TOI-5122.01** (TIC 116668723): a second dip of 458 +- 53 ppm at phase
@@ -117,6 +125,17 @@ scatter. N = transits with data / sectors.
 - **TOI-7733.01** (TIC 296882354): a 300-400 ppm modulation at 1.18 d,
   within 0.4 % of the 1.184 d TOI period, drifting in phase. No secondary,
   no odd/even difference. A hint of a stellar companion, no more.
+- **TOI-7050.01** (TIC 50592053, 1.418 d, V-shaped): out of transit the
+  star varies at half the TOI period, 290-350 ppm semi-amplitude, minimum
+  at transit phase in all four sectors. Read as ellipsoidal variation this
+  needs a companion of very roughly 25 Jupiter masses or more (TIC stellar
+  parameters, no dilution): a grazing eclipsing binary or a brown-dwarf or
+  low-mass-star companion rather than a planet. No secondary (97 +- 41 ppm).
+- **Pulsators.** TOI-4492 (TIC 298297931): modes at 25.27, 27.51 and 28.74
+  cycles/day, 900-2100 ppm semi-amplitude (ExoFOP notes "underlying
+  variability"; host or visual companion not separated). TOI-6283 host
+  (TIC 361218772, 7100 K): 14.02 cycles/day, 620-940 ppm. Around both, the
+  residual search is blind to shallow transits.
 
 ## Method in six lines
 
@@ -130,13 +149,14 @@ scatter. N = transits with data / sectors.
    survivors.
 5. Follow-up of survivors by hand: SAP flux, other detrending windows, QLP
    light curves, QLP sectors the search never used, early-sectors-predict-
-   late-sectors test, control periods.
+   late-sectors test, control periods; single dips also against photometry
+   on FFI cutouts; a fast-variability periodogram for very strong peaks.
 6. Cross-match with ExoFOP, MAST Data Validation products, NEA, RAVEN.
 
 ## Where the details are
 
 [`REPORT.md`](REPORT.md) (2-min list), [`REPORT_FFI.md`](REPORT_FFI.md),
-[`REPORT_FFI2.md`](REPORT_FFI2.md), [`REPORT_FFI3.md`](REPORT_FFI3.md) (FFI
-lists): every signal with pass/fail per test and a verdict. Plots and JSON
+[`REPORT_FFI2.md`](REPORT_FFI2.md), [`REPORT_FFI3.md`](REPORT_FFI3.md),
+[`REPORT_FFI4.md`](REPORT_FFI4.md) (FFI lists): every signal with pass/fail per test and a verdict. Plots and JSON
 per signal under `results/<TIC>/<signal>/`. For TIC 269130683:
 `results/269130683/duo_t1728.14_t2787.16/period.png`.

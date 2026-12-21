@@ -1,5 +1,5 @@
 #!/usr/bin/env python
-"""Extra hand checks used in the third full-frame batch. Each writes a JSON
+"""Extra hand checks used in the third and fourth full-frame batches. Each writes a JSON
 file under results/<TIC>/ so that the numbers quoted in the report can be
 regenerated.
 
@@ -23,10 +23,16 @@ regenerated.
              period. Tests whether a broad, V-shaped residual "dip" near the
              known period is the minimum of a rotational modulation.
 
+  pulsation  fast variability of the star or a blended neighbour: the
+             strongest Lomb-Scargle peaks above 3 cycles/day in each sector
+             at its own cadence. A coherent pulsation makes TLS report a
+             strong "transit" signal at a multiple of the pulsation period.
+
   python -W ignore scripts/09_extra_checks.py ephemeris --tic 172463434 --period 5.19523 --t0 2223.66743 --duration-h 1.8 --name raven_c4
   python -W ignore scripts/09_extra_checks.py events --tic 468350765 --label periodic_it1_short_P9.130d --qlp-extra 58 59 73 85
   python -W ignore scripts/09_extra_checks.py refine --tic 468350765 --label periodic_it1_short_P9.130d --qlp-extra 58 59 73 85 --duration-h 2.5
   python -W ignore scripts/09_extra_checks.py rotation --tic 296882354 --label periodic_it1_short_P1.188d
+  python -W ignore scripts/09_extra_checks.py pulsation --tic 298297931
 """
 import argparse
 import importlib.util
@@ -62,12 +68,17 @@ def ephemeris(a):
     for name, masks in (("known_masked", out["masks"]), ("known_not_masked", [])):
         t, f, sec = fu.flat_of(lc, masks, cand)
         r = fu.box_depth(t, f, P, t0, dur)
+        if r is None:                       # the ephemeris is the masked one: nothing left in the window
+            print(f"  {name}: no data left in the transit window")
+            continue
         r["per_sector"] = {int(s): fu.box_depth(t[sec == s], f[sec == s], P, t0, dur) for s in np.unique(sec)}
         res[name] = r
         print(f"  {name}: {r['depth_ppm']:.0f} +- {r['err_ppm']:.0f} ppm ({r['snr']:.1f} sigma, {r['n_events']} events); "
               + ", ".join(f"s{s} {v['depth_ppm']:.0f}+-{v['err_ppm']:.0f}" for s, v in r["per_sector"].items() if v))
     # how the same box does at nearby periods (noise level of this measurement)
     t, f, sec = fu.flat_of(lc, out["masks"], cand)
+    if "known_masked" not in res:
+        t, f, sec = fu.flat_of(lc, [], cand)
     ctl = [fu.box_depth(t, f, P * (1 + x), t0, dur) for x in np.r_[np.linspace(-0.2, -0.02, 40), np.linspace(0.02, 0.2, 40)]]
     snr = np.array([c["snr"] for c in ctl if c])
     res["control_periods"] = dict(n=int(len(snr)), max_snr=float(snr.max()), rms_snr=float(np.std(snr)))
@@ -260,6 +271,42 @@ def rotation(a):
     print("  ->", dest.relative_to(cfg.ROOT))
 
 
+def pulsation(a):
+    """Fast variability: Lomb-Scargle of each sector at its own cadence, from
+    3 cycles/day to the Nyquist frequency, after a 0.5 d biweight."""
+    from astropy.timeseries import LombScargle
+    from wotan import flatten
+    tic = a.tic
+    lc = lcio.load_stitched(tic, verbose=False)
+    t, sec, f = lc["time"], lc["sector"], lc["flux"]
+    res = dict(tic=tic, sectors={})
+    for s in np.unique(sec):
+        j = (sec == s) & np.isfinite(f)
+        x = t[j]
+        cad = float(np.median(np.diff(x)))
+        y = flatten(x, f[j] / np.nanmedian(f[j]), method="biweight", window_length=0.5) - 1
+        ok = np.isfinite(y) & (np.abs(y) < 5 * np.nanstd(y))
+        x, y = x[ok], y[ok]
+        fr = np.linspace(3.0, 0.5 / cad, 40000)
+        ls = LombScargle(x, y)
+        pw = ls.power(fr)
+        pk = []
+        for i in np.argsort(pw)[::-1]:
+            if all(abs(fr[i] - q["freq_per_day"]) > 0.3 for q in pk):
+                th = ls.model_parameters(fr[i])
+                pk.append(dict(freq_per_day=float(fr[i]), period_min=float(1440 / fr[i]), power=float(pw[i]),
+                               semi_amp_ppm=float(1e6 * np.hypot(th[1], th[2])),
+                               fap=float(ls.false_alarm_probability(pw[i]))))
+            if len(pk) == 3:
+                break
+        res["sectors"][int(s)] = dict(cadence_s=cad * 86400, rms_ppm=float(1e6 * np.std(y)), peaks=pk)
+        print(f"  sector {s} ({cad * 86400:.0f} s, rms {1e6 * np.std(y):.0f} ppm): " + "; ".join(
+            f"{q['freq_per_day']:.3f}/d ({q['period_min']:.1f} min), {q['semi_amp_ppm']:.0f} ppm, FAP {q['fap']:.0e}" for q in pk))
+    dest = cfg.RESULTS / str(tic) / "pulsation_check.json"
+    dest.write_text(json.dumps(res, indent=1))
+    print("  ->", dest.relative_to(cfg.ROOT))
+
+
 def main():
     ap = argparse.ArgumentParser()
     sub = ap.add_subparsers(dest="cmd", required=True)
@@ -282,8 +329,10 @@ def main():
     r = sub.add_parser("rotation")
     r.add_argument("--tic", type=int, required=True)
     r.add_argument("--label")
+    p = sub.add_parser("pulsation")
+    p.add_argument("--tic", type=int, required=True)
     a = ap.parse_args()
-    dict(ephemeris=ephemeris, events=events, refine=refine, rotation=rotation)[a.cmd](a)
+    dict(ephemeris=ephemeris, events=events, refine=refine, rotation=rotation, pulsation=pulsation)[a.cmd](a)
 
 
 if __name__ == "__main__":

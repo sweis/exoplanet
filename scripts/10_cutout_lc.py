@@ -17,8 +17,9 @@ The result is saved as data/tesscut/<TIC>/lc_s<sector>.npz and can be read
 with load(tic, sectors) as a light-curve dict (time, flux, sector) like the
 ones of pipeline.lcio. `--compare` prints, for a sector that also has a
 TESS-SPOC light curve, the scatter of both after the same detrending and the
-depth of a box at a given time in both: the check that this photometry
-recovers a known dip.
+depth of a box at a given time in both (and in the QLP light curve, if there
+is one): the check that this photometry recovers a known dip, or that a dip
+in the pipeline light curve is in the pixels at all.
 
   python -W ignore scripts/10_cutout_lc.py --tic 269130683 --ra 299.624333 --dec 42.804442 --sectors 54 74 75
   python -W ignore scripts/10_cutout_lc.py --tic 269130683 --sectors 54 --compare 2787.140 --duration-h 4.76
@@ -168,6 +169,18 @@ def compare(tic, sector, tc, dur):
     print(f"  sector {sector}, box of {dur * 24:.2f} h at BTJD {tc:.3f}")
     r, (n, _) = box(tr, fr, tc, dur), box_noise(tr, fr, dur, [tc])
     print(f"    TESS-SPOC light curve : {r[0]:6.0f} +- {n:.0f} ppm; point scatter {1e6 * np.std(fr):.0f} ppm")
+    import importlib.util
+    sp = importlib.util.spec_from_file_location("followup_ffi", Path(__file__).with_name("07_followup_ffi.py"))
+    fu = importlib.util.module_from_spec(sp)
+    sp.loader.exec_module(fu)
+    q = fu.load_qlp(tic, [sector])
+    if q is not None:
+        tq, fq, _ = flat(q, [tc])
+        r, (n, _) = box(tq, fq, tc, dur), box_noise(tq, fq, dur, [tc])
+        print(f"    QLP light curve       : {r[0]:6.0f} +- {n:.0f} ppm; point scatter {1e6 * np.std(fq):.0f} ppm" if r else
+              "    QLP light curve       : no data at that time")
+    else:
+        print("    QLP light curve       : none")
     for ap in APERTURES:
         for drop in (True, False):
             lc = load(tic, [sector], ap, drop)
