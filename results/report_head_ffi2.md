@@ -14,14 +14,33 @@ data) and [`REPORT_FFI.md`](REPORT_FFI.md) (first 25 full-frame stars).
 
 ## Bottom line
 
-**Two new candidates: a duo-transit of a Jupiter-size object with an unknown
-period, and a weak 7.7-day signal. One further signal is probably real but
-cannot be tied to the target star. Everything else is noise, stellar
-variability or a light-curve artefact.**
+**Two new candidates: a Jupiter-size object on an 81.46-day orbit (found as
+two single dips; period added on 2026-12-21, see the update below), and a
+weak 7.7-day signal. One further signal is probably real but cannot be tied
+to the target star. Everything else is noise, stellar variability or a
+light-curve artefact.**
+
+**Update 2026-12-21, TIC 269130683.** The period is no longer open. Light
+curves cut from the full-frame images of sectors 74, 75 and 81 (no pipeline
+light curve exists for 74-75) show a third full transit at the time
+predicted by spacing/13 (BTJD 3357.406, 2699 +- 377 ppm, 7.2 sigma), the
+egress of a fourth right after a data gap (BTJD 3520.33), and no transit at
+the two other predicted times, which removes seven of the other eleven
+periods. **P = 81.4637 +- 0.0005 d, T0 = BTJD 3357.3985 +- 0.0060**, about
+1 R_Jup on a high-impact-parameter chord, period ratio 1.655 (near 5:3) to
+the known 49.2 d candidate. With a period TRICERATOPS can be run: **FPP
+0.50, NFPP 0.13** (lower bounds), most of it eclipsing-binary scenarios on
+the target itself. So: a secure periodic signal that is either a giant
+planet or a grazing or low-mass stellar companion; radial velocities would
+decide. The per-event significance quoted below (13 sigma) used the point
+scatter; against the red noise of each sector the three events are 8.3, 7.4
+and 7.2 sigma. Details in the verdict under
+[Signal by signal](#signal-by-signal); the text below this paragraph is
+kept as written before the period was found, except where marked.
 
 | signal | what it is | my call |
 |---|---|---|
-| **TIC 269130683** (TOI-7263 host), **two dips** at BTJD 1728.127 and 2787.140, 3490 ppm, 4.8 h | Two dips of the same shape 1059 d apart, in both the TESS-SPOC and the QLP light curves, on the target within about 10 arcsec, and not transits of the known 49.2 d candidate. If on the target: 10 R_Earth. Period = 1059.013 d / N; 12 values from 58.8 d to 1059 d remain. | **Credible duo-transit candidate.** The detection is secure (two events of about 13 sigma each); what it is and its period are open. |
+| **TIC 269130683** (TOI-7263 host), **two dips** at BTJD 1728.127 and 2787.140, 3490 ppm, 4.8 h | Two dips of the same shape 1059 d apart, in both the TESS-SPOC and the QLP light curves, on the target within about 10 arcsec, and not transits of the known 49.2 d candidate. If on the target: 10 R_Earth. Period = 1059.013 d / 13 = 81.46 d (update above). | **Credible candidate.** The detection is secure; the period is now known (81.4637 d, see the update above); what it is, is open (FPP 0.50). |
 | **TIC 229155120** (TOI-7874 host), **P = 7.7349 d**, 550 +- 74 ppm, 12 transits | A periodic 3.7 h dip in all 5 sectors, inside the orbit of the 29.5 d candidate TOI-7874.01. If on the target: 3.1 R_Earth. | **Credible candidate, weak** (7.4 sigma). Weaker than both candidates of the first full-frame list. |
 | TIC 395745531 (TOI-7844 host), P = 25.709 d, 839 +- 123 ppm, 4 transits | Seen in both reductions and, at 3.6 sigma, in a QLP sector the search never used. But TRICERATOPS gives a 29 % chance that it is an eclipsing binary on a neighbour, and the light curve produces dips this strong at other periods. | Not a candidate as it stands. Needs the neighbours resolved. |
 | TIC 410449566 (TOI-7546 host), P = 5.737 d, 2186 ppm | Passed the automated tests with warnings. 11 h "transits" of very unequal depth, and an equally strong brightening signal at the same period. | Not credible: stellar variability. |
@@ -61,9 +80,9 @@ What limits them:
 3. **TESS is the only data.** Nothing here can separate the target from a
    star closer than about 10 arcsec.
 
-Cheapest next data, both already taken by TESS but not yet available as
-light curves: sectors 74-75 for TIC 269130683 (they test 8 of the 12
-periods) and the TESS-SPOC light curve of sector 96 for TIC 229155120.
+Cheapest next data: for TIC 269130683 the sectors 74-75 named here before
+have now been used (update above); what is left is spectroscopy. For
+TIC 229155120, the TESS-SPOC light curve of sector 96 once it exists.
 
 ## Submitting a CTOI: what ExoFOP requires
 
@@ -88,7 +107,8 @@ login, so its fields were not seen.
   the fitted transit) to the host star's page under the same tag.
 - A candidate needs at least two of period, epoch and depth; the TOI working
   group considers a CTOI only with all four of period, epoch, depth and
-  duration. **A duo-transit without a period does not qualify for that.**
+  duration. A duo-transit without a period does not qualify for that;
+  TIC 269130683 now has all four.
 - Upload is a web form on the target page ("Add new" next to Planet
   Parameters) or a pipe-delimited file `params_planet_YYYYMMDD_nnn.txt` with
   46 columns: target `TIC<id>.01`, flag `newctoi`, disposition `PC`, period
@@ -121,6 +141,12 @@ Unchanged from the first full-frame list: see
 [`results/validation/VALIDATION_FFI.md`](results/validation/VALIDATION_FFI.md).
 New in this batch:
 
+- `scripts/10_cutout_lc.py`, `scripts/11_duo_period.py` and
+  `scripts/11b_vet_manual_period.py` (added 2026-12-21): light curves from
+  full-frame cutouts for sectors without a pipeline light curve, the test of
+  every open period of a duo-transit against them, the joint fit and
+  ephemeris once a period is found, and the standard vetting tests on that
+  period.
 - `scripts/08_followup_duo.py` for two-event candidates: joint and separate
   transit fits, the QLP light curves, the list of periods the data still
   allow, and the fit of a circular orbit with the catalogue stellar density

@@ -10,39 +10,67 @@ asked whether a second planet shows up as an extra, regular dimming of the
 star.
 
 **No new planet has been confirmed.** The search flagged 327 dips. Almost
-all are noise, the star's own variability or instrument artefacts. What is
-left:
+all are noise, the star's own variability or instrument artefacts. Nine
+signals are left. For someone who knows the field, the one-page
+[`SUMMARY.md`](SUMMARY.md) has them in standard terms (period, epoch,
+depth, duration, false-positive probability).
 
-- **Four signals that look like possible new planets and are in no public
-  list that was checked.** Each is a weak signal seen by TESS only.
-  - TIC 459189798 (TOI-5777): dims every 2.92 days. About 1.8 times the
-    size of Earth if it is a planet. The dip is deeper in the latest data
-    than before, which a planet should not do.
-  - TIC 141524447 (TOI-7526): dims every 9.16 days. About 2.3 times Earth.
-    Faint signal.
-  - TIC 229155120 (TOI-7874): dims every 7.73 days. About 3.1 times Earth.
-    The faintest of the four.
-  - TIC 269130683 (TOI-7263): two clear dips almost three years apart, from
-    something about the size of Jupiter. How often it repeats is unknown
-    (12 possible periods between 59 and 1059 days), and it could be a
-    second star grazing the first.
-- **One signal the TESS team's software had already flagged but never
-  listed as a candidate:** TIC 198206613 (TOI-1741), dimming every 198 days,
-  about 1.6 times Earth.
-- **Two real signals that turned out to be published already** by another
-  survey (the RAVEN catalogue): TIC 468350765 every 9.13 days and
-  TIC 172463434 every 5.20 days. Finding them independently is a useful
-  check that the method works, not a discovery.
+**Four signals that look like possible new planets and are in no public
+list that was checked.** All are seen by TESS only.
+
+- **TIC 269130683 (TOI-7263): something about the size of Jupiter crossing
+  the star every 81.46 days.** This is the clearest signal. It was first
+  seen as two dips almost three years apart with an unknown period. Looking
+  at TESS images from later years that have no ready-made brightness
+  record showed a third dip exactly when an 81.46-day period predicted one,
+  the tail end of a fourth, and nothing at the times other periods
+  predicted. So the period is settled. What the object is, is not: the
+  statistical tool gives it about even odds of being a planet or a small
+  companion star grazing the larger one. A few spectra of the star would
+  tell. The star's known candidate planet orbits every 49.2 days, so this
+  may be a pair of giant planets.
+
+  ![TIC 269130683 transits](results/269130683/duo_t1728.14_t2787.16/period.png)
+
+- TIC 459189798 (TOI-5777): dims every 2.92 days. About 1.8 times the size
+  of Earth if it is a planet. The dip is deeper in the latest data than
+  before, which a planet should not do.
+- TIC 141524447 (TOI-7526): dims every 9.16 days. About 2.3 times Earth.
+  Faint signal.
+- TIC 229155120 (TOI-7874): dims every 7.73 days. About 3.1 times Earth.
+  The faintest of the four.
+
+**Three real signals that others had already seen, but that are not on the
+official candidate lists.**
+
+- TIC 198206613 (TOI-1741): dims every 198 days, about 1.6 times Earth. The
+  TESS team's software flagged it but it was never listed as a candidate.
+- TIC 468350765 (TOI-7155) every 9.13 days and TIC 172463434 (TOI-7570)
+  every 5.20 days, both a little over twice the size of Earth. Both are in
+  a catalogue published by another survey (RAVEN). Finding them
+  independently is a useful check that the method works, not a discovery.
+
+**Two weaker signals that could not be settled.**
+
+- TIC 395745531 (TOI-7844): a dip every 25.7 days that is probably real,
+  but may come from a fainter star next to the target.
+- TIC 260004324 (TOI-704): a very shallow dip every 2.47 days that fades in
+  the later data. Too weak to call.
+
+**By-products:** three known planet candidates (TOI-5122.01, TOI-3128.01,
+TOI-7733.01) show signs of being double stars or stellar variability
+rather than planets.
 
 How far to trust this: most signals like these turn out not to be planets.
 None of them has been confirmed or statistically validated, and the
 false-positive estimates in the reports are optimistic because one of the
 tools they need was unreachable. Telling a planet from a faint neighbouring
-star takes other telescopes. Nothing has been submitted to any catalogue;
-the usual one (ExoFOP) accepts only candidates published in a peer-reviewed
-paper.
+star takes other telescopes. No expert has checked this work. Nothing has
+been submitted to any catalogue; the usual one (ExoFOP) accepts only
+candidates published in a peer-reviewed paper.
 
-Details: [`REPORT.md`](REPORT.md), [`REPORT_FFI.md`](REPORT_FFI.md),
+Details: [`SUMMARY.md`](SUMMARY.md) (one page for reviewers), then
+[`REPORT.md`](REPORT.md), [`REPORT_FFI.md`](REPORT_FFI.md),
 [`REPORT_FFI2.md`](REPORT_FFI2.md), [`REPORT_FFI3.md`](REPORT_FFI3.md).
 
 ## About the code
@@ -108,6 +136,11 @@ scripts/
                              QLP sectors the search never used (--qlp-extra)
   08_followup_duo.py         manual follow-up of two single dips on one star: are they one transit
                              shape, and which periods (spacing / N) do the data still allow?
+  10_cutout_lc.py            light curve from full-frame image cutouts (MAST TESScut) for sectors
+                             that have no pipeline light curve
+  11_duo_period.py           period of a two-dip candidate: every open period against the cutout
+                             light curves, joint fit and ephemeris once one is confirmed
+  11b_vet_manual_period.py   standard vetting tests and TRICERATOPS on a period found that way
   09_extra_checks.py         hand checks used in the third FFI batch: depth at another catalogue's
                              ephemeris, per-event depths against the spacecraft orbit, ephemeris
                              from TESS-SPOC plus unsearched QLP sectors, stellar variability
