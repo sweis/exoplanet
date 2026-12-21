@@ -7,9 +7,11 @@ are supported: SPOC 2-min and TESS-SPOC full-frame-image (FFI) light curves.
 
 **Nothing here submits or uploads anything.** All output is local files.
 The findings are in [`REPORT.md`](REPORT.md) (25 heavily observed stars, 2-min
-data), [`REPORT_FFI.md`](REPORT_FFI.md) (25 less-searched stars, FFI data) and
+data), [`REPORT_FFI.md`](REPORT_FFI.md) (25 less-searched stars, FFI data),
 [`REPORT_FFI2.md`](REPORT_FFI2.md) (25 more FFI stars; it also lists what ExoFOP
-requires for a CTOI submission).
+requires for a CTOI submission) and [`REPORT_FFI3.md`](REPORT_FFI3.md) (25 FFI
+stars with no 2-min data; no new candidate, two signals already in the RAVEN
+catalogue).
 
 ## Layout
 
@@ -18,6 +20,7 @@ requirements.txt        pinned environment (Python 3.11)
 targets.csv             target list (Phase 1 output): 2-min data
 targets_ffi.csv         second target list: little 2-min data, FFI light curves
 targets_ffi2.csv        third target list: the rest of that pool plus 9 stars with no 2-min data
+targets_ffi3.csv        fourth target list: 25 more stars with no 2-min data, 3 to 5 FFI sectors
 pipeline/               library code
   config.py             paths and thresholds (SDE, S/N, mask padding, ...)
   catalogs.py           ExoFOP TOI/CTOI, NASA Exoplanet Archive, MAST queries (cached)
@@ -45,9 +48,11 @@ scripts/
                              -> results/validation/VALIDATION_FFI.md
   03_run_search.py      Phase 3a: search every target
   03b_refresh_singles.py     redo the single-dip search of finished targets (no TLS rerun)
-  04_vet.py             Phase 3b: vet every signal
+  04_vet.py             Phase 3b: vet every signal (--also TIC/label vets a peak below the S/N cut)
   04b_spoc_tces.py      were the survivors already flagged by SPOC's own multi-sector search?
   04c_retry_fpp.py      redo only the TRICERATOPS step where MAST requests failed, then rerun 04_vet.py
+  04d_raven_crossmatch.py    are the signals in the RAVEN catalogue (Lafarga et al. 2026)? Needs its
+                             tables in data/catalogs/raven/ (https://zenodo.org/records/19661443)
   05_report.py          Phase 3c: build the report (uses results/report_head*.md, results/verdicts.json)
   06_followup_198206613.py   manual follow-up checks of the 198.31 d signal (2-min list)
   07_followup_ffi.py         manual follow-up of a full-frame signal: other reductions (SAP, QLP,
@@ -55,6 +60,9 @@ scripts/
                              QLP sectors the search never used (--qlp-extra)
   08_followup_duo.py         manual follow-up of two single dips on one star: are they one transit
                              shape, and which periods (spacing / N) do the data still allow?
+  09_extra_checks.py         hand checks used in the third FFI batch: depth at another catalogue's
+                             ephemeris, per-event depths against the spacecraft orbit, ephemeris
+                             from TESS-SPOC plus unsearched QLP sectors, stellar variability
 data/                   download cache and intermediate products (git-ignored)
 results/                validation results, per-candidate plots + JSON, signals.csv
 ```

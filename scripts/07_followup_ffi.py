@@ -20,7 +20,7 @@ dimming on a neighbouring star):
   python -W ignore scripts/07_followup_ffi.py --tic 459189798 --label periodic_it1_short_P2.922d
   python -W ignore scripts/07_followup_ffi.py --tic 229155120 --label periodic_it1_short_P7.735d --qlp-extra 96
 
-Writes results/<TIC>/<label>/followup.json and followup.png.
+Writes results/<TIC>/<label>/followup.json.
 """
 import argparse
 import json

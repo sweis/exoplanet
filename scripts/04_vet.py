@@ -10,6 +10,9 @@ vetted. Writes results/signals.csv and results/vetting_summary.json.
   python scripts/04_vet.py                 # all targets with a finished search
   python scripts/04_vet.py --tics 123 456  # some targets
   python scripts/04_vet.py --no-deep       # light-curve tests only (no pixel files, no TRICERATOPS)
+  python scripts/04_vet.py --targets targets_ffi3.csv --tics 172463434 --also 172463434/periodic_it1_short_P5.195d
+      # also vet a periodic peak below the S/N cut (e.g. one that another survey lists); it stays
+      # marked as below threshold, and later runs keep it because its candidate.json exists
 """
 import argparse
 import json
@@ -50,6 +53,8 @@ def main():
     ap.add_argument("--tics", type=int, nargs="*")
     ap.add_argument("--no-deep", action="store_true")
     ap.add_argument("--force", action="store_true", help="redo candidates that already have a candidate.json")
+    ap.add_argument("--also", nargs="*", default=[], metavar="TIC/LABEL",
+                    help="periodic peaks below the candidate threshold to vet anyway")
     a = ap.parse_args()
     T = pd.read_csv(a.targets).set_index("tic")
     tag = cfg.list_tag(a.targets)                 # each target list has its own signal table
@@ -68,7 +73,9 @@ def main():
             if not s.get("detected"):
                 continue
             label = f"periodic_it{s['iteration']}_{s.get('regime', 'all')}_P{s['period']:.3f}d"
-            if s.get("above_threshold"):
+            requested = (f"{tic}/{label}" in a.also
+                         or (cfg.RESULTS / str(tic) / label / "candidate.json").exists())
+            if s.get("above_threshold") or requested:
                 todo.append(("periodic", s, label))
             else:
                 rows.append(dict(tic=int(tic), toi_known=out["toi"], label=label, kind="periodic", period_d=s["period"],
@@ -98,7 +105,12 @@ def main():
                         lc = lcio.load_stitched(int(tic), verbose=False)
                     f = vetting.vet_periodic if kind == "periodic" else vetting.vet_single
                     rec = f(int(tic), row, out, s, label, lc=lc, deep=not a.no_deep)
-                rows.append(flat(rec, kind))
+                extra = None
+                if kind == "periodic" and not s.get("above_threshold"):
+                    # vetted on request: keep the fact that the search itself would not have called it a candidate
+                    extra = dict(reasons=";".join([f"below candidate threshold (S/N={s['snr']:.1f}), vetted on request"]
+                                                  + rec.get("disposition_reasons", [])))
+                rows.append(flat(rec, kind, extra))
                 print(f"    {label}: {rec['disposition']} {rec.get('disposition_reasons', [])} "
                       f"[{time.time() - t0:.0f}s]", flush=True)
             except Exception:  # noqa: BLE001

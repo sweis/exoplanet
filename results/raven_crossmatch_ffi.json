@@ -1,0 +1,7 @@
+{
+ "targets": "targets_ffi.csv",
+ "n_targets": 25,
+ "n_targets_with_raven_row": 7,
+ "signals_in_raven": [],
+ "raven_not_in_signals": []
+}

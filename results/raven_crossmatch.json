@@ -1,0 +1,24 @@
+{
+ "targets": "targets.csv",
+ "n_targets": 25,
+ "n_targets_with_raven_row": 10,
+ "signals_in_raven": [
+  {
+   "tic": 38846515,
+   "raven_candidate": 1,
+   "raven_period": 2.849349597358155,
+   "raven_t0_btjd": 1603.1351212181364,
+   "raven_depth_ppm": 7106.544086062927,
+   "raven_duration_h": 2.8493496822753888,
+   "raven_prob_nsfp": 0.9980526,
+   "raven_status": "vetted",
+   "label": "periodic_it3_short_P1.425d",
+   "period": 1.4246980260797824,
+   "snr": 4.044407287584943,
+   "disposition": "below candidate threshold",
+   "period_ratio": 0.5,
+   "is_known_planet": true
+  }
+ ],
+ "raven_not_in_signals": []
+}

@@ -72,6 +72,8 @@ def main():
             if "SDE>9" in r_ or "more than" in r_:
                 continue
             for t_ in str(r_).split(";"):
+                if t_.startswith("below candidate threshold"):      # vetted on request (04_vet.py --also), not a test
+                    continue
                 fails[t_] = fails.get(t_, 0) + 1
         if fails:
             md.append("Tests that failed or warned, counted over all vetted signals (a signal can appear under several): "
@@ -126,7 +128,8 @@ def main():
                   f"{f(r['depth_ppm'], '.0f')}+-{f(r['depth_err_ppm'], '.0f')} | {f(r['rp_rearth'])} | "
                   f"{r['n_transits']} | {f(r['sde'])} | {f(r['snr_tls'])} | "
                   + " | ".join(MARK.get(t.get(k, {}).get("status"), str(t.get(k, {}).get("status"))) for k in TESTS_P)
-                  + f" | {f(tri.get('fpp'), '.3f')} | {r['disposition']} |")
+                  + f" | {f(tri.get('fpp'), '.3f')} | {r['disposition']}"
+                  + (" (S/N below the cut; vetted on request)" if (r.get("snr_tls") or 99) < cfg.SNR_MIN else "") + " |")
     if not per:
         md.append("| (none) |" + " |" * (9 + len(TESTS_P)))
     md.append("")
