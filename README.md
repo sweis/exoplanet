@@ -106,3 +106,7 @@ python scripts/07_tables_and_figures.py --targets my_targets.csv
 
 This work uses data from the TESS mission, MAST, ExoFOP and the NASA Exoplanet Archive. The full
 acknowledgements and references are in [REPORT.md](REPORT.md#acknowledgements).
+
+## License
+
+The code and results are released under the [MIT license](LICENSE).
