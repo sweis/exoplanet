@@ -10,7 +10,7 @@
 | `<TIC>/lightcurve.png` | Normalised, detrended and masked light curve |
 | `<TIC>/vetting.png` | Folded transit, odd and even transits, full orbit, periodogram, depth per sector, depth in subsets and other data, difference image |
 | `269130683/period_aliases.csv`, `transits.csv` | Periods allowed by the separation of the two transits found in the search; depth at every predicted transit time |
-| `198206613/neighbour.json`, `neighbour.png` | Test of a bright neighbouring star as the source of the signal |
+| `198206613/neighbours.json`, `neighbours.png` | Tests of two neighbouring stars as the source of the signal |
 | `validation/` | Injection-recovery tests and tests of the vetting procedure |
 
 Times are BJD (TDB); BTJD = BJD - 2457000.

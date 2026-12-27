@@ -104,14 +104,3 @@ def load(tic: int, sectors, ra=None, dec=None, aperture=APERTURES[0]) -> dict | 
     out["sectors"] = np.array(got, np.int16)
     out["sector_cadence_d"] = np.array([np.median(np.diff(out["time"][out["sector"] == s])) for s in got])
     return out
-
-
-def append(lc: dict, extra: dict | None) -> dict:
-    """Light curve `lc` with the sectors of `extra` added (time, flux and sector only)."""
-    keys = ("time", "flux", "sector")
-    if extra is None:
-        return {k: lc[k] for k in (*keys, "sectors", "sector_cadence_d")}
-    out = {k: np.concatenate([lc[k], extra[k]]) for k in (*keys, "sectors", "sector_cadence_d")}
-    order = np.argsort(out["time"])
-    out.update({k: out[k][order] for k in keys})
-    return out

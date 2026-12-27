@@ -33,6 +33,8 @@ def difference_images(rec, out, lc, v, cand) -> list[dict]:
 if __name__ == "__main__":
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--tics", type=int, nargs="*")
+    ap.add_argument("--edge-cut", type=float, help="days removed at the ends of every segment in the sectors that were not "
+                                                   "searched (default: as in the search)")
     a = ap.parse_args()
     for rec in vetting.candidates(a.tics):
         tic, dur = rec["tic"], rec["duration_h"] / 24
@@ -44,7 +46,7 @@ if __name__ == "__main__":
         v = vetting.signal_lightcurve(lc, out, rec, cand)
         res = dict(tic=tic, tce=rec["id"], last_season=independent.predict_last_season(v, P, t0, dur),
                    depths=independent.depths(tic, out, cand, vetting.other_signals(out, rec),
-                                          max(err["err_plus"], err["err_minus"])),
+                                          max(err["err_plus"], err["err_minus"]), a.edge_cut),
                    other_periods=independent.other_periods(v, P, t0, dur))
         res["half_period"] = independent.half_period(tic, out, cand, vetting.other_signals(out, rec))
         res["difference_images"] = difference_images(rec, out, lc, v, cand)

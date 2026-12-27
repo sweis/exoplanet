@@ -35,7 +35,7 @@ def observed_sectors(tic: int, ra: float, dec: float) -> list[int]:
     return read_json(path)
 
 
-def mean_depth(lc, masks, cand, others=(), window=dt.WINDOW_D, sectors=None) -> dict | None:
+def mean_depth(lc, masks, cand, others=(), window=dt.WINDOW_D, sectors=None, edge_cut=None) -> dict | None:
     """Weighted mean depth of the transits of `cand` in light curve lc.
 
     masks: known transits; others: other signals of the star (vetting.other_signals).
@@ -48,7 +48,7 @@ def mean_depth(lc, masks, cand, others=(), window=dt.WINDOW_D, sectors=None) -> 
                   sector_cadence_d=lc["sector_cadence_d"])
         if not j.any():
             return None
-    v = vt.prepare(lc, masks, cand, *others, window=window)
+    v = vt.prepare(lc, masks, cand, *others, window=window, edge_cut=edge_cut)
     if len(v["t"]) < 100:
         return None
     P, t0, dur = cand["period"], cand["t0"], cand["duration_d"]
@@ -71,7 +71,7 @@ def split_last_season(lc) -> tuple[list[int], list[int]] | None:
     return tuple([int(s) for s in np.unique(lc["sector"][j])] for j in (early, ~early))
 
 
-def _depth_later(lc, masks, cand, others, period_err, sectors=None) -> dict | None:
+def _depth_later(lc, masks, cand, others, period_err, sectors=None, edge_cut=None) -> dict | None:
     """Depth in sectors that were not used to determine the ephemeris.
 
     The period may differ from cand["period"] by up to twice its error, in steps that
@@ -86,7 +86,7 @@ def _depth_later(lc, masks, cand, others, period_err, sectors=None) -> dict | No
     n = np.max(np.abs(t - cand["t0"])) / cand["period"]
     k = int(np.ceil(2 * period_err * n / (0.125 * cand["duration_d"])))
     rows = [(j, mean_depth(lc, masks, dict(cand, period=cand["period"] + 2 * period_err * j / max(k, 1)), others,
-                           sectors=sectors)) for j in range(-k, k + 1)]
+                           sectors=sectors, edge_cut=edge_cut)) for j in range(-k, k + 1)]
     rows = [(j, r) for j, r in rows if r is not None]
     if not rows:
         return None
@@ -94,11 +94,12 @@ def _depth_later(lc, masks, cand, others, period_err, sectors=None) -> dict | No
     return dict(r, period_shift_sigma=2 * j / max(k, 1))
 
 
-def depths(tic: int, out: dict, cand: dict, others=(), period_err=0.0) -> list[dict]:
+def depths(tic: int, out: dict, cand: dict, others=(), period_err=0.0, edge_cut=None) -> list[dict]:
     """Depth of the signal in every available reduction, one row each.
 
     cand: period, t0 (near the middle of the data) and duration_d; period_err: error of the
-    period; others: other signals of the star, which are masked (vetting.other_signals).
+    period; others: other signals of the star, which are masked (vetting.other_signals);
+    edge_cut: days removed at the ends of every segment in the sectors that were not searched.
 
     Sectors without a light curve from any pipeline are extracted from full-frame-image
     cutouts (cutouts.py) if a transit is predicted in them.
@@ -137,11 +138,11 @@ def depths(tic: int, out: dict, cand: dict, others=(), period_err=0.0) -> list[d
         got = [int(s) for s in qlp["sectors"]]
         covered |= set(got)
         add("QLP, searched sectors", mean_depth(qlp, masks, cand, others, sectors=[s for s in got if s in searched]))
-        add("QLP, other sectors", _depth_later(qlp, masks, cand, others, period_err, [s for s in got if s not in searched]))
+        add("QLP, other sectors", _depth_later(qlp, masks, cand, others, period_err, [s for s in got if s not in searched], edge_cut))
     rest = [s for s in observed if s not in covered]
     if rest:
         add("FFI cutouts, other sectors",
-            _depth_later(cutouts.load(tic, rest, star["ra"], star["dec"]), masks, cand, others, period_err))
+            _depth_later(cutouts.load(tic, rest, star["ra"], star["dec"]), masks, cand, others, period_err, edge_cut=edge_cut))
     return rows
 
 

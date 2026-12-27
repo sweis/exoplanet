@@ -124,7 +124,7 @@
   38,
   65
  ],
- "cutout_sectors": [],
+ "qlp_sectors": [],
  "n_transits": 3,
  "red_noise_factor": {
   "12": 1.0228583952562205,

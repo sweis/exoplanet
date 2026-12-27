@@ -20,7 +20,7 @@ import numpy as np
 import pandas as pd
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
-from pipeline import config as cfg, crossmatch as xm, cutouts, lightcurves, plots, vetting  # noqa: E402
+from pipeline import config as cfg, crossmatch as xm, lightcurves, plots, vetting  # noqa: E402
 from pipeline.detrend import WINDOW_D  # noqa: E402
 from pipeline.utils import read_json, write_json  # noqa: E402
 
@@ -101,7 +101,7 @@ def candidate(rec, figures) -> tuple[dict, dict | None]:
     write_json(res / "parameters.json", dict(
         tic=tic, toi_of_known_planet=rec["toi"], disposition=rec["disposition"],
         parameters={k: dict(v, unit=UNITS.get(k, "")) for k, v in fit["parameters"].items()},
-        star=fit["star"], sectors=fit["sectors"], cutout_sectors=fit["cutout_sectors"], n_transits=fit["n_transits"],
+        star=fit["star"], sectors=fit["sectors"], qlp_sectors=fit["qlp_sectors"], n_transits=fit["n_transits"],
         red_noise_factor=fit["red_noise_factor"]))
     write_json(res / "vetting.json", dict(
         tic=tic, disposition=rec["disposition"], comment=rec["comment"] if isinstance(rec["comment"], str) else "",
@@ -125,10 +125,10 @@ def candidate(rec, figures) -> tuple[dict, dict | None]:
     folded = None
     if figures:
         lc = lightcurves.load_stitched(tic, verbose=False)
-        if fit["cutout_sectors"]:
-            lc = cutouts.append(lc, cutouts.load(tic, fit["cutout_sectors"], star["ra"], star["dec"]))
+        if fit["qlp_sectors"]:
+            lc = lightcurves.append(lc, lightcurves.load_qlp(tic, fit["qlp_sectors"]))
         cand = dict(period=p["period_d"]["value"], t0=p["t0_btjd"]["value"], duration_d=p["t14_h"]["value"] / 24)
-        v = vetting.signal_lightcurve(lc, out, rec, cand)
+        v = vetting.signal_lightcurve(lc, out, rec, cand, fit["edge_cut_d"])
         name = f"TIC {tic}, P = {cand['period']:.4f} d (host of TOI-{rec['toi']:.2f})"
         with np.load(cfg.PRODUCTS / str(tic) / f"fit_{rec['id']}.npz") as z:
             model = dict(best=z["best"], half_range=float(z["half_range"]))

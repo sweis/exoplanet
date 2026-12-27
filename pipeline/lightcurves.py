@@ -182,7 +182,8 @@ def load_stitched(tic: int, refresh: bool = False, verbose: bool = True, source:
 
 
 QLP_DL = ("https://mast.stsci.edu/api/v0.1/Download/file/?uri=mast:HLSP/qlp/s{sector:04d}/{a}/{b}/{c}/{d}/"
-          "hlsp_qlp_tess_ffi_s{sector:04d}-{t16}_tess_v01_llc.fits")
+          "hlsp_qlp_tess_ffi_s{sector:04d}-{t16}_tess_{version}_llc.fits")
+QLP_VERSIONS = ("v01", "v02")       # sectors 74-79 are available as v02 only
 
 
 def load_qlp(tic: int, sectors) -> dict | None:
@@ -193,9 +194,12 @@ def load_qlp(tic: int, sectors) -> dict | None:
     t16 = f"{int(tic):016d}"
     parts, got = {k: [] for k in ("time", "flux", "sector")}, []
     for s in sectors:
-        url = QLP_DL.format(sector=int(s), a=t16[0:4], b=t16[4:8], c=t16[8:12], d=t16[12:16], t16=t16)
-        dest = cfg.LC_CACHE / str(tic) / "qlp" / url.rsplit("/", 1)[-1]
-        if not download(url, dest):
+        for version in QLP_VERSIONS:
+            url = QLP_DL.format(sector=int(s), a=t16[0:4], b=t16[4:8], c=t16[8:12], d=t16[12:16], t16=t16, version=version)
+            dest = cfg.LC_CACHE / str(tic) / "qlp" / url.rsplit("/", 1)[-1]
+            if download(url, dest):
+                break
+        else:
             continue
         d = fits.getdata(dest, 1)
         t, f = np.asarray(d["TIME"], float), np.asarray(d["SAP_FLUX"], float)
@@ -213,4 +217,15 @@ def load_qlp(tic: int, sectors) -> dict | None:
     out = {k: v[order] for k, v in out.items()}
     out["sectors"] = np.array(got, np.int16)
     out["sector_cadence_d"] = np.array([np.median(np.diff(out["time"][out["sector"] == s])) for s in got])
+    return out
+
+
+def append(lc: dict, extra: dict | None) -> dict:
+    """Light curve `lc` with the sectors of `extra` added (time, flux and sector only)."""
+    keys = ("time", "flux", "sector")
+    if extra is None:
+        return {k: lc[k] for k in (*keys, "sectors", "sector_cadence_d")}
+    out = {k: np.concatenate([lc[k], extra[k]]) for k in (*keys, "sectors", "sector_cadence_d")}
+    order = np.argsort(out["time"])
+    out.update({k: out[k][order] for k in keys})
     return out

@@ -88,7 +88,7 @@ def main():
     known = np.concatenate([predicted(m["period"], m["t0"], tmin, tmax) for m in out["masks"]])
     data = {}
     for name, lc in sets.items():
-        v = vt.prepare(lc, out["masks"], events)
+        v = vt.prepare(lc, out["masks"], events, edge_cut=dt.EDGE_CUT_D)      # smaller than in the search of FFI data
         avoid = np.concatenate([predicted(dT, e1, tmin, tmax), known])
         data[name] = (v, {int(s): box_noise(v, s, dur, avoid) for s in np.unique(v["sector"])})
     expected = np.mean([depth_at(data[lightcurves.lc_source(a.tic)][0], e, dur, None)[0] for e in (e1, e2)])

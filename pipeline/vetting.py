@@ -120,10 +120,11 @@ def other_signals(out: dict, sig: dict) -> tuple[list[dict], list[dict]]:
                   if (s["iteration"] < sig["iteration"]) == earlier] for earlier in (True, False))
 
 
-def signal_lightcurve(lc: dict, out: dict, sig: dict, cand: dict | None = None) -> dict:
-    """Detrended light curve for vetting `sig`, with the other signals of the target removed."""
+def signal_lightcurve(lc: dict, out: dict, sig: dict, cand: dict | None = None, edge_cut=None) -> dict:
+    """Detrended light curve for vetting `sig`, with the other signals of the target removed
+    (edge_cut: see vetting_tests.prepare)."""
     cand = cand or dict(period=sig["period"], t0=sig["t0"], duration_d=sig["duration_d"])
-    return vt.prepare(lc, out["masks"], cand, *other_signals(out, sig))
+    return vt.prepare(lc, out["masks"], cand, *other_signals(out, sig), edge_cut=edge_cut)
 
 
 def test_period_alias(P, t0, dur, known) -> dict:

@@ -1,8 +1,8 @@
 #!/usr/bin/env python
-"""Is the 198.3 d signal of TIC 198206613 caused by the red giant TIC 198206610?
+"""Tests of two neighbours of TIC 198206613 as the source of the 198.3 d signal.
 
-The SPOC Data Validation reports give a centroid offset towards this giant (Tmag 9.9,
-93 arcsec south-west). Two tests:
+TIC 198206610 is a red giant (Tmag 9.9, 93 arcsec away). The SPOC Data Validation reports give
+a centroid offset towards it.
 
 1. The light curve of the giant at the transit times, and the fraction of its variability
    that leaks into the light curve of the target.
@@ -10,7 +10,11 @@ The SPOC Data Validation reports give a centroid offset towards this giant (Tmag
    baseline, the light curve of the giant and a box of the duration of the transit. The
    maps of the box depth are fitted with a point source at every offset from the target.
 
-Writes results/198206613/neighbour.json and neighbour.png.
+TIC 198206622 is an eclipsing binary with a similar period (202.7 d in VSX; Tmag 12.1, 126 arcsec away).
+
+3. The light curve of the binary at the transit times.
+
+Writes results/198206613/neighbours.json and neighbours.png.
 """
 import argparse
 import re
@@ -25,24 +29,24 @@ sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 from pipeline import config as cfg, lightcurves, style, vetting  # noqa: E402
 from pipeline.utils import read_json, write_json  # noqa: E402
 
-TIC, GIANT = 198206613, 198206610
+TIC, GIANT, BINARY = 198206613, 198206610, 198206622
 RA_GIANT, DEC_GIANT = 247.006950720204, 63.4790480547536
 PRF_SIGMA_PX = (0.76, 1.0)
 WINDOW_D = 1.5                  # data used on each side of mid-transit
 
 
-def giant_lightcurve(sectors):
+def neighbour_lightcurve(tic, sectors):
     """{sector: (time, normalised flux, detrended flux)} from TESS-SPOC, else QLP."""
     from astropy.io import fits
     from astroquery.mast import Observations
     from wotan import flatten
 
-    d = cfg.DATA / "neighbours" / str(GIANT)
+    d = cfg.DATA / "neighbours" / str(tic)
     d.mkdir(parents=True, exist_ok=True)
     if not list(d.glob("*.fits")):
         with warnings.catch_warnings():
             warnings.simplefilter("ignore")
-            tab = Observations.query_criteria(target_name=str(GIANT), obs_collection="HLSP", dataproduct_type="timeseries",
+            tab = Observations.query_criteria(target_name=str(tic), obs_collection="HLSP", dataproduct_type="timeseries",
                                               provenance_name=["QLP", "TESS-SPOC"])
             for p in Observations.get_product_list(tab[[int(x) in sectors for x in tab["sequence_number"]]]):
                 if re.search(r"_ll?c\.fits$", str(p["productFilename"])):
@@ -60,6 +64,16 @@ def giant_lightcurve(sectors):
     return out
 
 
+def depth_at(t, y, tc, dur):
+    """Depth at time tc relative to a quadratic baseline, and its error; NaN without data."""
+    x = t - tc
+    inn, out = np.abs(x) < dur / 2, (np.abs(x) > dur) & (np.abs(x) < 3 * dur)
+    if inn.sum() <= 3 or out.sum() <= 6:
+        return np.nan, np.nan
+    c = np.polyfit(x[out], y[out], 2)
+    return float(np.mean(np.polyval(c, x[inn]) - y[inn])), float(np.std(y[out] - np.polyval(c, x[out])) / np.sqrt(inn.sum()))
+
+
 def leakage(giant, v, transits, dur):
     """Depth of the giant at each transit time, and the leakage of its light into the target."""
     rows = []
@@ -67,11 +81,7 @@ def leakage(giant, v, transits, dur):
         if sec not in giant:
             continue
         t, y, flat = giant[sec]
-        x = t - tc
-        inn, out = np.abs(x) < dur / 2, (np.abs(x) > dur) & (np.abs(x) < 3 * dur)
-        depth = np.nan
-        if inn.sum() > 3 and out.sum() > 6:
-            depth = float(np.mean(np.polyval(np.polyfit(x[out], y[out], 2), x[inn]) - y[inn]))
+        depth, _ = depth_at(t, y, tc, dur)
         j = (v["sector"] == sec) & (np.abs(v["t"] - tc) > dur)
         g = np.interp(v["t"][j], t, flat) - 1
         i = np.clip(np.searchsorted(t, v["t"][j])[:, None] + [-1, 0], 0, len(t) - 1)      # neighbouring cadences
@@ -175,19 +185,27 @@ def main():
             transits.append((t0 + n * P, int(np.median(v["sector"][j]))))
     offset = ((RA_GIANT - ra) * np.cos(np.radians(dec)) * 3600, (DEC_GIANT - dec) * 3600)
     maps = depth_maps(transits, dur, out["known"])
-    res = dict(tic=TIC, neighbour=GIANT, separation_arcsec=float(np.hypot(*offset)),
-               leakage=leakage(giant_lightcurve({s for _, s in transits}), v, transits, dur),
-               localisation=[localise(maps, s, ra, dec, offset) for s in PRF_SIGMA_PX])
-    write_json(cfg.RESULTS / str(TIC) / "neighbour.json", res)
-    figure(maps, ra, dec, cfg.RESULTS / str(TIC) / "neighbour.png")
-    for r in res["leakage"]:
+    sectors = {s for _, s in transits}
+    binary = neighbour_lightcurve(BINARY, sectors)
+    depths = [(s, *depth_at(*binary[s][:2], tc, dur)) for tc, s in transits if s in binary]
+    res = dict(tic=TIC,
+               giant=dict(tic=GIANT, separation_arcsec=float(np.hypot(*offset)),
+                          leakage=leakage(neighbour_lightcurve(GIANT, sectors), v, transits, dur),
+                          localisation=[localise(maps, s, ra, dec, offset) for s in PRF_SIGMA_PX]),
+               eclipsing_binary=dict(tic=BINARY, transit_times=[dict(sector=s, depth_ppm=d * 1e6, err_ppm=e * 1e6)
+                                                                for s, d, e in depths if np.isfinite(d)]))
+    write_json(cfg.RESULTS / str(TIC) / "neighbours.json", res)
+    figure(maps, ra, dec, cfg.RESULTS / str(TIC) / "neighbours.png")
+    for r in res["giant"]["leakage"]:
         print(f"sector {r['sector']}: scatter of the giant {r['scatter_ppm']:.0f} ppm, its depth at the transit time "
               f"{r['depth_giant_ppm']:.0f} ppm, leakage {r['leakage']:.3f} +- {r['leakage_err']:.3f}, "
               f"leaked depth {r['leaked_depth_ppm']:.0f} ppm")
-    for r in res["localisation"]:
+    for r in res["giant"]["localisation"]:
         print(f"PRF sigma {r['prf_sigma_px']} px: {r['detection_sigma_at_target']:.1f} sigma at the target in {r['n_transits']} "
               f"transits, best position {r['best_offset_arcsec']:.0f} arcsec away; dchi2 {r['dchi2_target']:.1f} at the target, "
               f"{r['dchi2_giant']:.1f} at the giant")
+    for r in res["eclipsing_binary"]["transit_times"]:
+        print(f"sector {r['sector']}: depth of the eclipsing binary at the transit time {r['depth_ppm']:.0f} +- {r['err_ppm']:.0f} ppm")
 
 
 if __name__ == "__main__":

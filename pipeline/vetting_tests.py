@@ -36,7 +36,7 @@ def _res(status, note, **kw):
 # light curve prepared for one signal
 # --------------------------------------------------------------------------
 def prepare(lc: dict, masks: list[dict], cand: dict, other: list[dict] | None = None,
-            other_soft: list[dict] | None = None, window=dt.WINDOW_D) -> dict:
+            other_soft: list[dict] | None = None, window=dt.WINDOW_D, edge_cut=None) -> dict:
     """Detrended light curve at native cadence for vetting one signal.
 
     The known planet and the signal itself are masked in the detrending, so that the
@@ -44,7 +44,8 @@ def prepare(lc: dict, masks: list[dict], cand: dict, other: list[dict] | None = 
 
     other: signals masked before this one was found (earlier iterations); their
     transits are removed. other_soft: signals found with or after it; their transits
-    are removed only outside the transit windows of this signal.
+    are removed only outside the transit windows of this signal. edge_cut: days removed at
+    the ends of every segment, if not the values used for the search.
     """
     t, sec = lc["time"], lc["sector"]
     m_known = np.zeros(len(t), bool)
@@ -58,7 +59,7 @@ def prepare(lc: dict, masks: list[dict], cand: dict, other: list[dict] | None = 
     for o in other_soft or []:
         m_soft |= dt.transit_mask(t, o["period"], o["t0"], o["duration_d"], 2.0)
     m_other |= m_soft & ~m_cand
-    flat, trend = dt.detrend(t, lc["flux"], sec, mask=m_known | m_cand | m_other, window=window)
+    flat, trend = dt.detrend(t, lc["flux"], sec, mask=m_known | m_cand | m_other, window=window, edge_cut=edge_cut)
     keep = dt.clip_upward(t, flat, sec) & ~m_known & ~m_other
     sig = np.zeros(len(t))
     for s in np.unique(sec):
@@ -389,7 +390,7 @@ def test_shape(v: dict, period, t0, dur, depth, star: dict):
                 if status == "pass":
                     status = "warn"
                 notes.append(f"no fit with stellar density within x{RHO_TOLERANCE:.0f} of TIC ({rho_tic:.2f} rho_sun) "
-                             f"is acceptable (dchi2={dchi:.1f}; non-grazing fit wants {rho_fit:.2f}): large "
+                             f"is acceptable (dchi2={dchi:.1f}; non-grazing fit requires {rho_fit:.2f}): large "
                              f"eccentricity, or the transit is on a different star")
             else:
                 notes.append(f"duration consistent with the TIC stellar density ({rho_tic:.2f} rho_sun; fit with "

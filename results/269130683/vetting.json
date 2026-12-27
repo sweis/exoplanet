@@ -1,7 +1,7 @@
 {
  "tic": 269130683,
  "disposition": "APC",
- "comment": "Three transits (S15 S54 S75); grazing: giant planet or eclipsing binary",
+ "comment": "Four transits (S15 S54 S75 S81); grazing: giant planet or eclipsing binary",
  "period_d": 81.46299166666667,
  "t0_btjd": 1728.1256388888887,
  "duration_h": 4.76,
@@ -330,9 +330,9 @@
      54
     ],
     "n_transits": 2,
-    "depth_ppm": 2767.4449814142545,
-    "err_ppm": 255.82342611047284,
-    "snr": 10.81779344249413
+    "depth_ppm": 2807.844988410137,
+    "err_ppm": 257.63145820190095,
+    "snr": 10.89868841331357
    },
    {
     "data": "TESS-SPOC SAP",
@@ -341,9 +341,9 @@
      54
     ],
     "n_transits": 2,
-    "depth_ppm": 2507.0871193970743,
-    "err_ppm": 254.66702935030813,
-    "snr": 9.844568909422671
+    "depth_ppm": 2569.755515503047,
+    "err_ppm": 256.66796752196115,
+    "snr": 10.011983732575326
    },
    {
     "data": "TESS-SPOC PDCSAP, 0.75 d window",
@@ -352,9 +352,9 @@
      54
     ],
     "n_transits": 2,
-    "depth_ppm": 2798.7673140011843,
-    "err_ppm": 196.40580950167234,
-    "snr": 14.249921227392988
+    "depth_ppm": 2811.1246466258403,
+    "err_ppm": 198.00706168047003,
+    "snr": 14.197092885314552
    },
    {
     "data": "TESS-SPOC PDCSAP, 3 d window",
@@ -363,9 +363,9 @@
      54
     ],
     "n_transits": 2,
-    "depth_ppm": 2795.1989187282034,
-    "err_ppm": 282.69482269922565,
-    "snr": 9.88769052096213
+    "depth_ppm": 2828.7075099300337,
+    "err_ppm": 284.3685130185652,
+    "snr": 9.947330243786025
    },
    {
     "data": "TESS-SPOC PDCSAP, S14-S41",
@@ -373,9 +373,9 @@
      15
     ],
     "n_transits": 1,
-    "depth_ppm": 2903.012703815877,
-    "err_ppm": 334.1932797919631,
-    "snr": 8.686628006472828
+    "depth_ppm": 2860.8291802125764,
+    "err_ppm": 334.9156868177468,
+    "snr": 8.541938442463497
    },
    {
     "data": "TESS-SPOC PDCSAP, S54-S55",
@@ -383,9 +383,9 @@
      54
     ],
     "n_transits": 1,
-    "depth_ppm": 2575.5676909312574,
-    "err_ppm": 397.5862451713629,
-    "snr": 6.478010047407869
+    "depth_ppm": 2731.050454128692,
+    "err_ppm": 403.2064659137023,
+    "snr": 6.773330005856638
    },
    {
     "data": "QLP, searched sectors",
@@ -394,27 +394,28 @@
      54
     ],
     "n_transits": 2,
-    "depth_ppm": 2703.0653364754257,
-    "err_ppm": 300.9425996726732,
-    "snr": 8.981996365471268
+    "depth_ppm": 2753.2530410128443,
+    "err_ppm": 303.0490329636757,
+    "snr": 9.085173491851588
    },
    {
-    "data": "FFI cutouts, other sectors",
+    "data": "QLP, other sectors",
     "sectors": [
-     75
+     75,
+     81
     ],
-    "n_transits": 1,
-    "depth_ppm": 2879.608221701191,
-    "err_ppm": 376.9408362913685,
-    "snr": 7.639416970665671,
-    "period_shift_sigma": 2.0
+    "n_transits": 2,
+    "depth_ppm": 3375.2337209845273,
+    "err_ppm": 325.161724126926,
+    "snr": 10.38016922209151,
+    "period_shift_sigma": 0.0
    }
   ],
   "other_periods": {
    "n_periods": 374,
-   "snr": 11.860640599589852,
-   "max_snr_other": 10.036626310265735,
-   "p99_snr_other": 10.036626310265731,
+   "snr": 11.947950315580043,
+   "max_snr_other": 9.89261658893795,
+   "p99_snr_other": 9.89261658893795,
    "n_other_above": 0
   },
   "half_period": [
@@ -426,9 +427,9 @@
      54
     ],
     "n_transits": 2,
-    "depth_ppm": 2767.4449814142545,
-    "err_ppm": 255.82342611047284,
-    "snr": 10.81779344249413
+    "depth_ppm": 2807.844988410137,
+    "err_ppm": 257.63145820190095,
+    "snr": 10.89868841331357
    },
    {
     "data": "TESS-SPOC PDCSAP",
@@ -438,32 +439,34 @@
      41
     ],
     "n_transits": 2,
-    "depth_ppm": -203.77748259258954,
-    "err_ppm": 249.34202751163667,
-    "snr": -0.8172608710462151
+    "depth_ppm": -173.94210712116444,
+    "err_ppm": 251.19538171706827,
+    "snr": -0.6924574247033036
    },
    {
     "data": "QLP",
     "at": "transits",
     "sectors": [
      15,
-     54
+     54,
+     75
     ],
-    "n_transits": 2,
-    "depth_ppm": 2703.0653364754257,
-    "err_ppm": 300.9425996726732,
-    "snr": 8.981996365471268
+    "n_transits": 3,
+    "depth_ppm": 2948.315607147337,
+    "err_ppm": 272.5958798462374,
+    "snr": 10.815701282097102
    },
    {
     "data": "QLP",
     "at": "half a period later",
     "sectors": [
-     14
+     14,
+     74
     ],
-    "n_transits": 1,
-    "depth_ppm": 122.68532696002588,
-    "err_ppm": 1079.9191591219023,
-    "snr": 0.11360602867698269
+    "n_transits": 2,
+    "depth_ppm": 259.1502807009683,
+    "err_ppm": 304.6120330267235,
+    "snr": 0.850755231584148
    }
   ],
   "difference_images": [
@@ -471,33 +474,34 @@
     "sectors": [
      15
     ],
-    "detection_sigma": 6.4200888136542975,
-    "depth_at_target_ppm": 3207.4510538535437,
-    "depth_at_target_err_ppm": 509.4692866515317,
-    "best_offset_arcsec": 9.0,
-    "radius_1sigma_arcsec": 11.227230955528665,
-    "dchi2_at_target": 1.582066034252911
+    "detection_sigma": 6.532525668667732,
+    "depth_at_target_ppm": 3234.331203990552,
+    "depth_at_target_err_ppm": 504.40819596406436,
+    "best_offset_arcsec": 9.486832980505138,
+    "radius_1sigma_arcsec": 11.354096349090721,
+    "dchi2_at_target": 1.558473396669335
    },
    {
     "sectors": [
      54
     ],
-    "detection_sigma": 6.821506731805331,
-    "depth_at_target_ppm": 2753.7341921421457,
-    "depth_at_target_err_ppm": 403.78426474582534,
+    "detection_sigma": 6.87359530171086,
+    "depth_at_target_ppm": 2829.267525861804,
+    "depth_at_target_err_ppm": 411.8355039782657,
     "best_offset_arcsec": 3.0,
-    "radius_1sigma_arcsec": 10.433694507453072,
-    "dchi2_at_target": 0.0230704768137997
+    "radius_1sigma_arcsec": 10.295493776366547,
+    "dchi2_at_target": 0.05082649387987459
    }
   ],
   "not_searched": {
    "sectors": [
-    75
+    75,
+    81
    ],
-   "n_transits": 1,
-   "depth_ppm": 2879.6082217011913,
-   "err_ppm": 376.9408362913685,
-   "snr": 7.639416970665672
+   "n_transits": 2,
+   "depth_ppm": 3375.2337209845273,
+   "err_ppm": 325.161724126926,
+   "snr": 10.380169222091508
   }
  }
 }

@@ -119,9 +119,9 @@ tic,toi,sample,tce,kind,period_d,t0_btjd,duration_h,depth_ppm,depth_unc_ppm,n_tr
 260708537,486.01,2min,3,periodic,460.32774,1378.7752,9.49,336.0,170.0,3,17.9,7.6,FA,NT,,,pass,fail,n/a,pass,pass,fail,fail,pass,pass,n/a,n/a,n/a,,,,,,,,"failed: transit_snr, sector_consistency, systematics"
 260708537,486.01,2min,4,periodic,375.48762,1681.9261,10.82,251.0,38.0,2,19.8,9.4,FP,SS,,,pass,warn,n/a,fail,pass,pass,pass,n/a,pass,n/a,n/a,n/a,,,,,,,,failed: secondary
 260708537,486.01,2min,5,periodic,100.38471,1370.6054,7.44,184.0,58.0,8,12.2,7.3,FA,NT,,,pass,fail,pass,pass,warn,warn,fail,pass,pass,n/a,n/a,n/a,,,,,,,,"failed: transit_snr, systematics"
-269130683,7263.01,ffi,1,single,,1728.1385,3.0,3349.0,261.0,1,,9.4,APC,,,,pass,,,,,,pass,pass,,,pass,,pass,pass,pass,pass,pass,pass,pass,Transit of the signal at P = 81.464 d
-269130683,7263.01,ffi,1+2,periodic,81.46299,1728.1256,4.76,2740.0,144.0,2,,,APC,,0.42,0.088,pass,pass,n/a,pass,pass,pass,warn,pass,warn,n/a,pass,warn,,,,,,,,Three transits (S15 S54 S75); grazing: giant planet or eclipsing binary
-269130683,7263.01,ffi,2,single,,2787.1589,3.0,3261.0,250.0,1,,8.8,APC,,,,pass,,,,,,pass,pass,,,pass,,pass,pass,pass,pass,pass,pass,pass,Transit of the signal at P = 81.464 d
+269130683,7263.01,ffi,1,single,,1728.1385,3.0,3349.0,261.0,1,,9.4,APC,,,,pass,,,,,,pass,pass,,,pass,,pass,pass,pass,pass,pass,pass,pass,Transit of the signal at P = 81.463 d
+269130683,7263.01,ffi,1+2,periodic,81.46299,1728.1256,4.76,2740.0,144.0,2,,,APC,,0.42,0.088,pass,pass,n/a,pass,pass,pass,warn,pass,warn,n/a,pass,warn,,,,,,,,Four transits (S15 S54 S75 S81); grazing: giant planet or eclipsing binary
+269130683,7263.01,ffi,2,single,,2787.1589,3.0,3261.0,250.0,1,,8.8,APC,,,,pass,,,,,,pass,pass,,,pass,,pass,pass,pass,pass,pass,pass,pass,Transit of the signal at P = 81.463 d
 271017537,7336.01,ffi,1,periodic,27.75143,1792.4708,6.1,340.0,108.0,4,11.6,9.9,FA,NT,,,pass,fail,n/a,pass,warn,fail,fail,pass,warn,n/a,n/a,n/a,,,,,,,,"failed: transit_snr, sector_consistency, systematics"
 279475441,7871.01,ffi,1,periodic,3.28989,1327.2162,9.18,217.0,29.0,151,19.1,9.4,FP,SS,,,pass,pass,pass,n/a,fail,warn,pass,pass,pass,n/a,n/a,n/a,,,,,,,,failed: shape
 283605976,4679.01,ffi,1,single,,2463.6644,3.0,16071.0,373.0,1,,46.7,FP,NT CO,,,pass,,,,,,pass,fail,,,n/a,,pass,pass,fail,pass,pass,pass,pass,"failed: background, centroid"

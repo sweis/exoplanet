@@ -5,9 +5,9 @@ tic,tce,disposition,comment
 198206613,1,PC,Also a SPOC TCE; centroid offset towards a red giant in the SPOC DV reports
 468350765,1,PC,RAVEN detection (candidate 2); detected in seven sectors that were not searched (7.6 sigma)
 172463434,1,PC,RAVEN vetted candidate 4; TLS S/N 6.96; detected in five sectors that were not searched (3.5 sigma)
-269130683,1,APC,Transit of the signal at P = 81.464 d
-269130683,2,APC,Transit of the signal at P = 81.464 d
-269130683,1+2,APC,Three transits (S15 S54 S75); grazing: giant planet or eclipsing binary
+269130683,1,APC,Transit of the signal at P = 81.463 d
+269130683,2,APC,Transit of the signal at P = 81.463 d
+269130683,1+2,APC,Four transits (S15 S54 S75 S81); grazing: giant planet or eclipsing binary
 395745531,2,APC,TLS period of 25.709 d is half the adopted period (intermediate transits missing at 3 sigma); TIC 395745533 at 13 arcsec not excluded
 260004324,1,APC,Mean depth of the individual transits below 7 sigma; not detected in the difference images; not listed in ten SPOC multi-sector searches
 141770198,1,FA,Three events of unequal depth; not detected in the difference images; stronger peak in the inverted light curve
