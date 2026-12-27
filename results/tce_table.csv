@@ -27,7 +27,7 @@ tic,toi,sample,tce,kind,period_d,t0_btjd,duration_h,depth_ppm,depth_unc_ppm,n_tr
 122629761,6062.01,ffi,5,periodic,7.45752,1817.7112,12.98,720.0,373.0,6,9.1,8.8,FA,NT,,,pass,fail,pass,pass,warn,warn,fail,pass,warn,n/a,n/a,n/a,,,,,,,,"failed: transit_snr, systematics"
 141524447,7526.01,ffi,1,periodic,9.15997,1819.9882,3.25,290.0,41.0,23,14.3,7.3,PC,,0.035,0.00056,pass,pass,pass,pass,pass,pass,warn,pass,pass,pass,pass,warn,,,,,,,,Deeper in S73 to S86 (505 +- 89 ppm) than in S19 to S60 (254 +- 50 ppm)
 141610717,7890.01,ffi,1,periodic,96.7297,1421.8469,8.31,820.0,281.0,5,10.0,7.4,FP,NT SS,,,pass,fail,n/a,pass,fail,warn,pass,pass,pass,n/a,n/a,n/a,,,,,,,,"failed: transit_snr, shape"
-141770198,4555.01,2min,1,periodic,247.00049,1421.5431,8.33,149.0,27.0,3,19.3,8.6,FA,,0.096,0.0024,pass,warn,n/a,pass,pass,pass,warn,pass,pass,warn,n/a,warn,,,,,,,,Three events of unequal depth; not detected in the difference images; stronger peak in the inverted light curve
+141770198,4555.01,2min,1,periodic,247.00049,1421.5431,8.33,149.0,27.0,3,19.3,8.6,FA,,0.12,0.0022,pass,warn,n/a,pass,pass,pass,warn,pass,pass,warn,n/a,warn,,,,,,,,Three events of unequal depth; not detected in the difference images; stronger peak in the inverted light curve
 141770198,4555.01,2min,2,single,,3111.9612,1.5,,,1,,9.1,FA,NT,,,pass,,,,,,fail,pass,,,n/a,,fail,n/a,pass,fail,pass,pass,pass,"failed: systematics, coverage, coincident_events"
 144006874,6058.01,ffi,1,periodic,23.0345,1816.4967,19.09,1040.0,57.0,1,12.3,15.1,FP,NT CO,,,pass,pass,n/a,pass,warn,warn,fail,fail,pass,n/a,n/a,n/a,,,,,,,,"failed: systematics, centroid"
 144006874,6058.01,ffi,2,periodic,7.31577,1820.0378,6.64,489.0,207.0,5,9.1,11.4,FA,NT,,,pass,fail,n/a,pass,warn,warn,fail,pass,pass,n/a,n/a,n/a,,,,,,,,"failed: transit_snr, systematics"
@@ -111,7 +111,7 @@ tic,toi,sample,tce,kind,period_d,t0_btjd,duration_h,depth_ppm,depth_unc_ppm,n_tr
 247906954,5125.01,ffi,1,periodic,1.87401,1469.8264,5.4,305.0,35.0,56,14.5,21.1,FP,NT SS,,,pass,pass,pass,n/a,fail,warn,fail,pass,pass,n/a,n/a,n/a,,,,,,,,"failed: shape, systematics"
 247906954,5125.01,ffi,2,periodic,2.81093,1468.9654,7.84,273.0,61.0,21,12.9,16.3,FP,NT SS,,,pass,fail,n/a,n/a,fail,warn,fail,pass,pass,n/a,n/a,n/a,,,,,,,,"failed: transit_snr, shape, systematics"
 247906954,5125.01,ffi,3,periodic,4.74105,1469.6212,7.47,391.0,74.0,10,10.1,14.0,FP,NT SS,,,pass,warn,pass,pass,fail,warn,fail,pass,pass,n/a,n/a,n/a,,,,,,,,"failed: shape, systematics"
-260004324,704.01,2min,1,periodic,2.4734,1325.7532,1.47,65.0,12.0,351,14.3,7.8,APC,,0.12,0.012,pass,warn,pass,pass,pass,pass,pass,pass,pass,pass,n/a,warn,,,,,,,,Mean depth of the individual transits below 7 sigma; not detected in the difference images; not listed in ten SPOC multi-sector searches
+260004324,704.01,2min,1,periodic,2.4734,1325.7532,1.47,65.0,12.0,351,14.3,7.8,APC,,0.13,0.014,pass,warn,pass,pass,pass,pass,pass,pass,pass,pass,n/a,warn,,,,,,,,Mean depth of the individual transits below 7 sigma; not detected in the difference images; not listed in ten SPOC multi-sector searches
 260004324,704.01,2min,2,periodic,319.93576,1350.3234,14.91,637.0,219.0,4,15.7,8.2,FA,NT,,,pass,fail,pass,pass,warn,warn,fail,pass,pass,n/a,n/a,n/a,,,,,,,,"failed: transit_snr, systematics"
 260004324,704.01,2min,3,periodic,62.51433,1348.6745,5.69,216.0,61.0,14,10.9,7.4,FA,NT,,,pass,fail,pass,pass,pass,warn,pass,n/a,pass,n/a,n/a,n/a,,,,,,,,failed: transit_snr
 260708537,486.01,2min,1,periodic,390.77764,1663.8494,14.41,430.0,57.0,3,23.7,11.2,FA,NT,,,pass,pass,n/a,pass,warn,pass,fail,pass,pass,n/a,n/a,n/a,,,,,,,,All three events next to momentum dumps or segment edges
@@ -127,7 +127,7 @@ tic,toi,sample,tce,kind,period_d,t0_btjd,duration_h,depth_ppm,depth_unc_ppm,n_tr
 283605976,4679.01,ffi,1,single,,2463.6644,3.0,16071.0,373.0,1,,46.7,FP,NT CO,,,pass,,,,,,pass,fail,,,n/a,,pass,pass,fail,pass,pass,pass,pass,"failed: background, centroid"
 294781547,1218.01,2min,1,periodic,584.64913,1421.3193,18.34,434.0,65.0,1,16.8,8.7,FP,NT CO,,,pass,warn,n/a,pass,warn,warn,fail,fail,pass,n/a,n/a,n/a,,,,,,,,"failed: systematics, centroid"
 294781547,1218.01,2min,2,periodic,87.15725,1334.8759,12.22,205.0,57.0,10,11.0,7.9,FP,NT CO,,,pass,fail,pass,pass,warn,warn,pass,fail,pass,n/a,n/a,n/a,,,,,,,,"failed: transit_snr, centroid"
-296882354,7733.01,ffi,1,periodic,1.18819,1546.7433,3.42,544.0,35.0,44,18.8,16.5,FA,SS,,,pass,pass,pass,n/a,fail,pass,pass,pass,pass,n/a,n/a,n/a,,,,,,,,Stellar variability at 1.18 d; close to the period of the known TOI
+296882354,7733.01,ffi,1,periodic,1.18819,1546.7433,3.42,544.0,35.0,44,18.8,16.5,FA,SS,,,pass,pass,pass,n/a,fail,pass,pass,pass,pass,n/a,n/a,n/a,,,,,,,,Stellar variability at 1.188 d; close to the period of the known TOI (1.184 d)
 298297931,4492.01,ffi,1,periodic,0.87254,1684.5159,0.49,1262.0,129.0,66,30.5,9.5,FA,NT EC,,,pass,pass,pass,pass,warn,fail,pass,pass,fail,n/a,n/a,n/a,,,,,,,,Alias of stellar pulsation at 27.5 28.7 and 25.3 cycles/d
 298297931,4492.01,ffi,2,periodic,0.86998,1684.2401,0.49,1247.0,126.0,68,27.4,8.3,FA,NT EC,,,pass,pass,pass,pass,warn,fail,pass,pass,fail,n/a,n/a,n/a,,,,,,,,Alias of stellar pulsation at 27.5 28.7 and 25.3 cycles/d
 298297931,4492.01,ffi,3,periodic,0.8706,1684.0656,0.54,1069.0,119.0,70,25.2,7.8,FA,NT EC,,,pass,pass,pass,pass,pass,fail,pass,pass,fail,n/a,n/a,n/a,,,,,,,,Alias of stellar pulsation at 27.5 28.7 and 25.3 cycles/d

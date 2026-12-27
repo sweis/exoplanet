@@ -64,10 +64,12 @@ def tce_table(targets) -> pd.DataFrame:
                 fpp=_sig(fpp.get("fpp")), nfpp=_sig(fpp.get("nfpp")), **{k: v["status"] for k, v in r["tests"].items()}))
     if unreviewed:
         print("passed all automated tests, but not listed in dispositions.csv: " + "; ".join(unreviewed))
-    t = pd.DataFrame(rows).merge(targets[["tic", "toi", "sample"]], on="tic")
     cols = ["tic", "toi", "sample", "tce", "kind", "period_d", "t0_btjd", "duration_h", "depth_ppm", "depth_unc_ppm", "n_transits", "sde",
             "snr", "disposition", "flags", "fpp", "nfpp", *TESTS, "comment"]
-    return t[cols].sort_values(["tic", "tce"], kind="stable")
+    if not rows:
+        return pd.DataFrame(columns=cols)
+    t = pd.DataFrame(rows).merge(targets.reindex(columns=["tic", "toi", "sample"]), on="tic")
+    return t.reindex(columns=cols).sort_values(["tic", "tce"], kind="stable")
 
 
 def _round(x, n):

@@ -46,7 +46,7 @@ fitted model. Orbits are assumed to be circular; Teq is for zero albedo and full
 | 172463434 | TOI-7570 | .01, 11.81 d | 11.2 | 1.01 | 5629 | 13 / 3 | 16.3 | 7.5 | 0.13 | 0.044 | 369 ± 107 | RAVEN |
 | 269130683 | TOI-7263 | .01, 49.21 d | 10.8 | 1.55 | 6657 | 3 / 3 | – | 10.8 | 0.42 | 0.088 | 2880 ± 377 | – |
 | 395745531 | TOI-7844 | .01, 20.26 d | 10.7 | 0.86 | 5364 | 3 / 3 | 11.7 | 5.2 | 0.10 | 0.073 | 743 ± 294 | – |
-| 260004324 | TOI-704 | b, 3.81 d | 10.1 | 0.50 | 3596 | 351 / 42 | 14.3 | 6.0 | 0.12 | 0.012 | – | – |
+| 260004324 | TOI-704 | b, 3.81 d | 10.1 | 0.50 | 3596 | 351 / 42 | 14.3 | 6.0 | 0.13 | 0.014 | – | – |
 
 Stellar parameters are from the TIC. SDE is the signal detection efficiency of the TLS search
 (TIC 269130683 was found as two single transits). S/N is that of the mean transit depth, including

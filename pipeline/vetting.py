@@ -90,7 +90,7 @@ def dispositions():
 
 def candidates(tics=None) -> list[dict]:
     """Vetting reports of the periodic signals with disposition PC or APC in dispositions.csv."""
-    recs = []
+    recs, missing = [], []
     for r in dispositions().itertuples():
         if r.disposition not in ("PC", "APC") or (tics and r.tic not in tics):
             continue
@@ -98,7 +98,9 @@ def candidates(tics=None) -> list[dict]:
         if path.exists():
             recs.append(dict(read_json(path), disposition=r.disposition, tce=r.tce, comment=r.comment))
         else:
-            print(f"TIC {r.tic} TCE {r.tce}: skipped, no vetting report in {path.parent}")
+            missing.append(f"TIC {r.tic} TCE {r.tce}")
+    if missing:
+        print("skipped, no vetting report in data/vetting/: " + ", ".join(missing))
     return [r for r in recs if r["kind"] == "periodic"]
 
 

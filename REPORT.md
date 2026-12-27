@@ -101,7 +101,7 @@ detected at 4σ.
 **False-positive probabilities.** FPP and nearby FPP (NFPP) were calculated with TRICERATOPS
 (Giacalone et al. 2021) for signals that failed no other test, with the photometric
 apertures of up to three sectors and TRILEGAL star counts (Girardi et al. 2005). The values are the
-mean and scatter of five runs of 10⁶ draws.
+mean and scatter of five runs of 10⁶ draws (10⁵ for some of the rejected signals).
 
 **Review.** Signals without a failed test, and those worth a comment for another reason, were
 examined individually; the outcome is in [dispositions.csv](dispositions.csv). Dispositions
