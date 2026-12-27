@@ -1,0 +1,10 @@
+case,test,expected,result,note
+planet (b = 0.3),odd_even,pass,pass,"odd 399+-15 ppm, even 410+-13 ppm (0.6 sigma)"
+planet (b = 0.3),secondary,pass,pass,depth at phase 0.5: -17 ppm (-1.7 sigma); deepest event at any other phase: 14 ppm at phase -0.09 (1.5 sigma; about 2.9 expected from noise)
+planet (b = 0.3),shape,pass,pass,"not V-shaped: a non-grazing fit (b=0.62, Rp/Rs=0.021) is as good as any (dchi2=0.0); duration consistent with the TIC stellar density (5.42 rho_sun; fit with rho=2.96, b=0.62 within dchi2=0.0 of the best)"
+planet (b = 0.3),sector_consistency,pass,pass,"positive depth in 44 of 44 sectors; chi2_red=0.76; largest share of one sector 5%; S/N 44.7, 43.6 without the strongest sector"
+planet (b = 0.3),systematics,pass,pass,"3% of the signal near momentum dumps, 8% near segment edges (13% of the transits are near either)"
+eclipsing binary at 2P (400 and 150 ppm),odd_even,fail,fail,"odd 155+-14 ppm, even 439+-13 ppm (14.8 sigma)"
+grazing eclipsing binary with secondary,secondary,fail,fail,depth at phase 0.5: 83 ppm (+8.1 sigma); deepest event at any other phase: 83 ppm at phase -0.50 (8.1 sigma; about 3.0 expected from noise)
+grazing eclipsing binary with secondary,shape,fail,fail,"V-shaped: grazing fit (b=1.10) preferred by dchi2=23.4; no fit with stellar density within x2 of TIC (5.42 rho_sun) is acceptable (dchi2=19.0; non-grazing fit wants 12.97): large eccentricity, or the transit is on a different star"
+transit three times too long for the star,shape,warn,warn,"not V-shaped: a non-grazing fit (b=0.49, Rp/Rs=0.020) is as good as any (dchi2=0.0); no fit with stellar density within x2 of TIC (5.42 rho_sun) is acceptable (dchi2=3077.0; non-grazing fit wants 0.15): large eccentricity, or the transit is on a different star"

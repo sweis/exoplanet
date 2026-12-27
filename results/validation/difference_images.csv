@@ -1,0 +1,43 @@
+tic,case,phase_shift,east_arcsec,north_arcsec,depth_ppm,result,detection_sigma,best_offset_arcsec
+198356533,"known TOI, real transits",0.0,,,331.0,pass,6.6,7.0
+198356533,no source,0.2,,,331.0,n/a,1.8,63.0
+198356533,source on target,0.2,0.0,0.0,331.0,n/a,3.8,9.0
+198356533,source off target,0.2,21.0,0.0,331.0,fail,9.1,21.0
+198356533,source off target,0.2,-15.0,15.0,331.0,fail,10.7,23.0
+198356533,source off target,0.2,40.0,10.0,331.0,fail,35.6,43.0
+198356533,no source,0.37,,,331.0,n/a,2.5,57.0
+198356533,source on target,0.37,0.0,0.0,331.0,pass,4.5,0.0
+198356533,source off target,0.37,21.0,0.0,331.0,pass,4.5,0.0
+198356533,source off target,0.37,-15.0,15.0,331.0,pass,7.4,22.0
+198356533,source off target,0.37,40.0,10.0,331.0,fail,25.3,44.0
+198356533,no source,0.63,,,331.0,n/a,1.5,73.0
+198356533,source on target,0.63,0.0,0.0,331.0,pass,5.8,7.0
+198356533,source off target,0.63,21.0,0.0,331.0,fail,10.1,21.0
+198356533,source off target,0.63,-15.0,15.0,331.0,fail,11.8,21.0
+198356533,source off target,0.63,40.0,10.0,331.0,fail,29.4,40.0
+198356533,no source,0.8,,,331.0,n/a,2.9,33.0
+198356533,source on target,0.8,0.0,0.0,331.0,pass,6.5,12.0
+198356533,source off target,0.8,21.0,0.0,331.0,fail,15.3,24.0
+198356533,source off target,0.8,-15.0,15.0,331.0,fail,14.9,23.0
+198356533,source off target,0.8,40.0,10.0,331.0,fail,44.3,40.0
+391904697,"known TOI, real transits",0.0,,,1252.0,n/a,3.9,17.0
+391904697,no source,0.2,,,1252.0,n/a,1.7,63.0
+391904697,source on target,0.2,0.0,0.0,1252.0,pass,4.8,7.0
+391904697,source off target,0.2,21.0,0.0,1252.0,fail,5.9,19.0
+391904697,source off target,0.2,-15.0,15.0,1252.0,pass,5.5,19.0
+391904697,source off target,0.2,40.0,10.0,1252.0,fail,10.5,42.0
+391904697,no source,0.37,,,1252.0,n/a,1.6,63.0
+391904697,source on target,0.37,0.0,0.0,1252.0,n/a,3.5,12.0
+391904697,source off target,0.37,21.0,0.0,1252.0,fail,5.2,24.0
+391904697,source off target,0.37,-15.0,15.0,1252.0,fail,4.5,23.0
+391904697,source off target,0.37,40.0,10.0,1252.0,fail,9.8,39.0
+391904697,no source,0.63,,,1252.0,n/a,1.5,65.0
+391904697,source on target,0.63,0.0,0.0,1252.0,n/a,2.1,13.0
+391904697,source off target,0.63,21.0,0.0,1252.0,n/a,2.9,22.0
+391904697,source off target,0.63,-15.0,15.0,1252.0,fail,5.3,35.0
+391904697,source off target,0.63,40.0,10.0,1252.0,fail,9.8,43.0
+391904697,no source,0.8,,,1252.0,n/a,1.3,30.0
+391904697,source on target,0.8,0.0,0.0,1252.0,n/a,3.2,13.0
+391904697,source off target,0.8,21.0,0.0,1252.0,fail,4.8,21.0
+391904697,source off target,0.8,-15.0,15.0,1252.0,fail,4.1,22.0
+391904697,source off target,0.8,40.0,10.0,1252.0,fail,9.7,42.0

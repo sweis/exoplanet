@@ -1,11 +1,10 @@
-"""Catalog access with on-disk caching.
+"""ExoFOP, NASA Exoplanet Archive, MAST and TIC queries, cached in data/catalogs/.
 
-Everything here writes to data/catalogs/ and re-reads from there on later
-calls, so a rerun makes no network requests unless refresh=True.
+Cached tables are reused unless refresh=True.
 """
 from __future__ import annotations
 
-import io
+import json
 import time
 import warnings
 
@@ -17,12 +16,11 @@ from . import config as cfg
 
 EXOFOP_TOI_URL = "https://exofop.ipac.caltech.edu/tess/download_toi.php?sort=toi&output=csv"
 EXOFOP_CTOI_URL = "https://exofop.ipac.caltech.edu/tess/download_ctoi.php?sort=ctoi&output=csv"
-UA = {"User-Agent": "tess-residual-search/0.1 (python-requests)"}
 
 
 def _fetch_csv(url: str, path, refresh: bool = False) -> pd.DataFrame:
     if refresh or not path.exists():
-        r = requests.get(url, headers=UA, timeout=180)
+        r = requests.get(url, headers=cfg.USER_AGENT, timeout=180)
         r.raise_for_status()
         path.write_bytes(r.content)
     return pd.read_csv(path, low_memory=False)
@@ -62,12 +60,8 @@ def nea_planets(refresh: bool = False) -> pd.DataFrame:
 
 
 def mast_spoc_sectors(tics: list[int], refresh: bool = False) -> pd.DataFrame:
-    """One row per (TIC, sector, product) for SPOC 2-min/20-s light curves and
-    TESS-SPOC FFI (HLSP) light curves.
-
-    Uses batched CAOM metadata queries (cfg.MAST_BATCH names per request, with
-    a pause between requests) rather than one request per star.
-    """
+    """One row per (TIC, sector, product) for the SPOC target light curves and the
+    TESS-SPOC full-frame-image light curves, from batched CAOM queries."""
     from astroquery.mast import Observations
 
     path = cfg.CATALOGS / "mast_spoc_obs.csv"
@@ -100,8 +94,7 @@ def mast_spoc_sectors(tics: list[int], refresh: bool = False) -> pd.DataFrame:
             ].to_pandas()
             d.columns = cols
             if prov == "SPOC":
-                # keep single-sector light-curve observations only; the same
-                # query also returns multi-sector DV time series (sXXXX-sYYYY)
+                # keep single-sector light curves; the query also returns multi-sector DV time series
                 d = d[d["obs_id"].str.contains(r"-s\d{4}-\d{16}-\d{4}-(?:s|a_fast)$", regex=True)]
             rows.append(d)
         if rows:
@@ -116,32 +109,16 @@ def mast_spoc_sectors(tics: list[int], refresh: bool = False) -> pd.DataFrame:
     return have[have["tic"].isin([int(t) for t in tics])].reset_index(drop=True)
 
 
-MULTISECTOR = r"-s\d{4}-s\d{4}[-_]"      # obs_id of a multi-sector Data Validation product, not a light curve
+MULTISECTOR = r"-s\d{4}-s\d{4}[-_]"      # obs_id of a multi-sector Data Validation (DV) product
 
 
 def single_sector(obs: pd.DataFrame) -> pd.DataFrame:
-    """Drop multi-sector Data Validation products from a MAST listing. The
-    TESS-SPOC (HLSP) query returns them next to the light curves, labelled
-    with the last sector of the run."""
+    """Drop multi-sector DV products from a MAST listing."""
     return obs[~obs["obs_id"].astype(str).str.contains(MULTISECTOR, regex=True)]
-
-
-def tess_spoc_dv_runs(tic: int) -> list[str]:
-    """Sector ranges (e.g. 's0056-s0069') of the TESS-SPOC full-frame Data
-    Validation products MAST lists for this star: multi-sector transit
-    searches of the FFI light curves that produced a threshold-crossing event."""
-    import re
-
-    obs = mast_spoc_sectors([tic])
-    obs = obs[(obs["tic"] == int(tic)) & (obs["provenance"] == "TESS-SPOC")]
-    runs = [re.search(r"-(s\d{4}-s\d{4})[-_]", str(o)) for o in obs["obs_id"]]
-    return sorted({m.group(1) for m in runs if m})
 
 
 def tic_params(tic: int, refresh: bool = False) -> dict:
     """TIC-8 stellar parameters for one star (cached as JSON)."""
-    import json
-
     path = cfg.CATALOGS / "tic" / f"{tic}.json"
     path.parent.mkdir(exist_ok=True)
     if path.exists() and not refresh:
@@ -153,7 +130,7 @@ def tic_params(tic: int, refresh: bool = False) -> dict:
         tab = Catalogs.query_criteria(catalog="TIC", ID=int(tic))
     time.sleep(cfg.MAST_SLEEP_S)
     keys = ["ID", "ra", "dec", "Tmag", "Teff", "logg", "rad", "mass", "rho", "lumclass",
-            "contratio", "d", "GAIA", "plx", "Vmag", "e_rad", "e_mass", "e_rho"]
+            "contratio", "d", "GAIA", "plx", "Vmag", "e_rad", "e_mass", "e_rho", "e_Teff"]
     out = {}
     if len(tab):
         row = tab[0]

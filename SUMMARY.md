@@ -1,162 +1,102 @@
-# Summary for reviewers
+# Candidate summary
 
-Status 2026-12-21. One page; the long reports are linked at the end.
+27 December 2026
 
-**What this is.** A residual transit search in public TESS light curves of
-125 single-TOI host stars (Tmag < 12): the known signal is masked and the
-residuals are searched for further periodic transits (TLS) and single dips.
-25 stars have many sectors of SPOC 2-min data; 100 have little or no 2-min
-data and were searched in TESS-SPOC full-frame (FFI) light curves. The work
-was done by an AI model (Claude) directed by a non-astronomer. **No expert
-has checked it, nothing is validated, nothing has been submitted anywhere.**
+Nine transit signals found in TESS light curves of 125 stars with exactly one known planet or
+TOI, in addition to that planet or TOI. None of them is listed as a TOI or community TOI (CTOI)
+on ExoFOP. The search and the vetting tests are described in [REPORT.md](REPORT.md).
 
-**Read these caveats first.**
+- TESS photometry is the only source of data. No signal is validated or confirmed.
+- The work was done by an AI model (Claude) directed by a non-astronomer. It has not been
+  reviewed by an expert.
 
-- TESS is the only data. Nothing here separates the target from a star
-  closer than about 10 arcsec.
-- All TRICERATOPS numbers are **lower bounds**: the TRILEGAL service was
-  unreachable, so background-star scenarios (DTP, DEB, BTP, BEB) are missing.
-- Most signals are weak (7 to 8 sigma). The strongest are TIC 269130683
-  (three events of 7 to 8 sigma each) and TIC 198206613 (11 sigma).
-- Novelty was checked against the ExoFOP TOI and CTOI tables (2026-12-17 and
-  2026-12-21), SPOC and TESS-SPOC Data Validation products at MAST, the NASA
-  Exoplanet Archive, the RAVEN catalogue (Lafarga et al. 2026) and a web
-  search. Not against unpublished TFOP material.
+Dispositions follow TFOPWG usage: PC planet candidate, APC ambiguous planet candidate.
+All values are also in [results/candidates.csv](results/candidates.csv).
 
-**Inclusion criteria for this page.** A signal is listed in A or B if it (1)
-fails none of the automated light-curve and pixel tests (odd/even,
-secondary, shape and stellar density, per-sector consistency, momentum
-dumps and gap edges, centroid, difference image with every neighbour able
-to cause it excluded or none within the error circle, catalogue
-cross-match, inverted-light-curve control); (2) is at least 7 sigma,
-counting out-of-sample data where they exist; (3) is seen at more than 5
-sigma in a second reduction of the same images (QLP, or 2-min against FFI);
-(4) is not a harmonic of the known signal. The TRICERATOPS result is not a
-criterion; it is given for each (one signal in A has FPP 0.50). Table C
-lists signals that miss one criterion but are not explained away. Of 365
-flagged peaks and dips, nine signals are on this page. The latest batch of
-25 stars added none: its two survivors of the automated tests were rejected
-by hand (see the end of section C).
+## Transit and planet parameters
 
-Epochs are BTJD = BJD - 2457000. Depth errors include the transit-to-transit
-scatter. N = transits with data / sectors.
+| TIC | Disp. | P (d) | T0 (BTJD) | T14 (h) | Depth (ppm) | Rp/Rs | b | Rp (R⊕) | S (S⊕) | Teq (K) |
+|---|---|---|---|---|---|---|---|---|---|---|
+| 459189798 | PC | 2.922085 ± 0.000013 | 2701.9534 ± 0.0022 | 1.08 ± 0.14 | 735 ± 95 | 0.0289 ± 0.0028 | 0.87 +0.04/−0.07 | 2.10 ± 0.28 | 105 ± 25 | 892 ± 53 |
+| 141524447 | PC | 9.16013 ± 0.00012 | 2800.1151 ± 0.0063 | 3.91 ± 0.36 | 317 ± 41 | 0.0168 ± 0.0012 | 0.49 +0.15/−0.25 | 2.29 ± 0.20 | 251 ± 38 | 1108 ± 42 |
+| 229155120 | PC | 7.73487 ± 0.00009 | 2174.3777 ± 0.0063 | 4.06 ± 0.25 | 570 ± 60 | 0.0222 ± 0.0013 | 0.32 ± 0.19 | 2.88 ± 0.22 | 225 ± 37 | 1079 ± 44 |
+| 198206613 | PC | 198.315 ± 0.004 | 2658.5254 ± 0.0098 | 7.73 ± 0.43 | 621 ± 72 | 0.0226 ± 0.0014 | 0.22 ± 0.16 | 1.51 ± 0.16 | 0.34 ± 0.08 | 213 ± 12 |
+| 468350765 | PC | 9.12996 ± 0.00011 | 2223.2964 ± 0.0045 | 2.89 ± 0.18 | 1077 ± 115 | 0.0300 ± 0.0017 | 0.22 ± 0.16 | 2.19 ± 0.20 | 33 ± 7 | 668 ± 36 |
+| 172463434 | PC | 5.19523 ± 0.00004 | 1948.3198 ± 0.0029 | 1.84 ± 0.15 | 832 ± 91 | 0.0300 ± 0.0021 | 0.85 ± 0.04 | 3.29 ± 0.29 | 267 ± 42 | 1125 ± 45 |
+| 269130683 | APC | 81.4635 ± 0.0005 | 2868.6167 ± 0.0048 | 5.68 ± 0.28 | 3963 ± 307 | 0.0753 +0.0237/−0.0086 | 0.95 +0.04/−0.02 | 12.7 +4.0/−1.5 | 25 ± 4 | 623 ± 25 |
+| 395745531 | APC | 51.4171 ± 0.0008 | 2558.747 ± 0.012 | 5.70 ± 0.46 | 892 ± 101 | 0.0277 ± 0.0018 | 0.34 ± 0.21 | 2.60 ± 0.22 | 8 ± 1 | 468 ± 20 |
+| 260004324 | APC | 2.473409 ± 0.000004 | 2559.9829 ± 0.0016 | 1.39 ± 0.09 | 83 ± 10 | 0.0086 ± 0.0006 | 0.47 +0.09/−0.15 | 0.47 ± 0.04 | 47 ± 9 | 730 ± 34 |
 
-## A. Candidates not found in any list checked
+T0 is BJD (TDB) − 2457000 near the middle of the data. The depth is the mid-transit depth of the
+fitted model. Orbits are assumed to be circular; Teq is for zero albedo and full heat redistribution.
 
-| Host (known signal) | P (d) | T0 (BTJD) | T14 (h) | Depth (ppm) | Rp (R_Earth) | N | S/N | FPP / NFPP | Star: Tmag, R_Sun, Teff |
-|---|---|---|---|---|---|---|---|---|---|
-| **TIC 269130683**, TOI-7263 (.01 PC, 49.22 d) | 81.4637 +- 0.0005 | 3357.3985 +- 0.0060 | 5.1 | 4030 (box 2700-2900) | 10.7 (b = 0.89) | 3 + 1 partial / 9 | 8.3, 7.4, 7.2 per event | 0.50 / 0.13 | 10.8, 1.55, 6657 K |
-| **TIC 459189798**, TOI-5777 (b validated, 6.917 d) | 2.92207 +- 0.00016 | 1819.4865 | 1.18 | 611 +- 73 | 1.8 | 60 / 10 | 8.4 | 0.15 / 0.010 | 11.9, 0.67, 4208 K |
-| **TIC 141524447**, TOI-7526 (.01 PC, 33.02 d) | 9.1600 +- 0.0011 | 1819.9882 | 3.25 | 290 +- 41 | 2.3 | 23 / 13 | 7.1 | 0.033 / 0.0006 | 11.0, 1.25, 6185 K |
-| **TIC 229155120**, TOI-7874 (.01 PC, 29.54 d) | 7.73493 +- 0.00074 | 1362.2068 | 3.66 | 550 +- 74 | 3.1 | 12 / 5 | 7.4 | 0.029 / 0.006 | 11.4, 1.19, 5676 K |
+![Folded transits](results/candidates.png)
 
-- **TIC 269130683.** Found as two single dips 1059.013 d apart (sectors 15
-  and 54, TESS-SPOC and QLP). Light curves cut from the FFIs of sectors 74,
-  75 and 81 (no pipeline light curve for 74-75) show a third full transit
-  0.7 h from the spacing/13 prediction, the egress of a fourth right after a
-  gap, and flat light curves at the two other predicted times, which
-  excludes the competing aliases that the data cover. Timing residuals of the
-  three full transits +0.09, -0.24, +0.18 h. Difference images on target
-  within 10 arcsec; nearest star able to cause it is 25 arcsec away and
-  excluded at 3 sigma. Period ratio to TOI-7263.01 is 1.655 (5:3 within
-  0.7 %). **TRICERATOPS puts most weight on eclipsing-binary scenarios on
-  the target** (EB at 2P 23 %, EB on a bound companion 16 %, planet
-  scenarios 36 %): a 0.4 %, short, high-b dip of a Jupiter-size object is
-  equally a grazing or low-mass stellar companion. Reconnaissance
-  spectroscopy would decide. Next transits (UT): 2027-04-02 09:22,
-  2027-06-22 20:29, 2027-09-12 07:37 (+- 15 min); on 2027-01-10 22:14 the
-  star is badly placed.
-- **TIC 459189798.** Fit to sectors 19-60 predicts the sector 73-74 transits
-  (6.7 sigma, 0.1 h from prediction). QLP 5.3 sigma; SPOC 2-min data of
-  sectors 73-74 agree with the FFI data. Source within 8 arcsec. **Caveat:
-  480 +- 84 ppm in sectors 19-60 against 1065 +- 159 ppm in sectors 73-74**
-  (p = 0.05 for a constant depth over ten sectors). FPP is mostly "planet on
-  an unresolved bound companion" (29 %).
-- **TIC 141524447.** Fit to sectors 19-53 predicts sectors 59-86 (6.1 sigma,
-  0.2 h from prediction). QLP 5.2 sigma. All 13 sectors consistent with one
-  depth. Source within 11 arcsec. The existing CTOI on this star is the 33 d
-  signal.
-- **TIC 229155120.** Fit to sectors 2-30 predicts sector 69 (4.1 sigma). QLP
-  5.1 sigma; one transit in QLP sector 96, not used in the search, 2.2
-  sigma. Source 11 arcsec from target (1 sigma 9 arcsec). TRICERATOPS used
-  two sectors only. The weakest of the four.
+*Folded and binned light curves (blue) and fitted models (orange).*
 
-## B. Real signals that are already known elsewhere, but are not TOIs or CTOIs
+## Host stars, detection and false-positive probabilities
 
-| Host (known signal) | P (d) | T0 (BTJD) | T14 (h) | Depth (ppm) | Rp (R_Earth) | N | S/N | FPP / NFPP | Known from |
-|---|---|---|---|---|---|---|---|---|---|
-| **TIC 198206613**, TOI-1741 (.01, 10.94 d) | 198.311 +- 0.036 | 1865.2679 | 8.25 | 548 +- 49 | 1.6 | 4 + 1 partial / 5 (2-min) | 11.1 | 0.041 / 0.0005 | SPOC threshold-crossing event (TCE 2, MES 7.6-9.0) |
-| **TIC 468350765**, TOI-7155 (b validated, 3.895 d) | 9.12999 +- 0.00013 | 2917.182 +- 0.009 | 2.5-3.1 | 1060 +- 86 | 2.4 | 20 / 9 (5 TESS-SPOC, 4 QLP) | 9 (TESS-SPOC), 7.4 (QLP, out of sample) | 0.026 / 0.004 | RAVEN detection table, candidate 2; not vetted there |
-| **TIC 172463434**, TOI-7570 (.01 PC, 11.81 d) | 5.19519 (RAVEN 5.19523) | 1470.3607 | 2.07 | 621 +- 78 | 2.7 | 13 / 3 | 8.0 | 0.14 / 0.044 | RAVEN vetted candidate |
+| TIC | Host | Known planet or TOI | Tmag | Rs (R☉) | Teff (K) | Transits / sectors | SDE | S/N | FPP | NFPP | Depth in sectors not searched (ppm) | Other detections |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| 459189798 | TOI-5777 | b, 6.92 d | 11.9 | 0.67 | 4208 | 60 / 10 | 15.6 | 8.3 | 0.16 | 0.0091 | – | – |
+| 141524447 | TOI-7526 | .01, 33.02 d | 11.0 | 1.25 | 6185 | 23 / 13 | 14.3 | 7.2 | 0.035 | 0.00056 | – | – |
+| 229155120 | TOI-7874 | .01, 29.54 d | 11.4 | 1.19 | 5676 | 12 / 5 | 19.3 | 8.1 | 0.027 | 0.0063 | 357 ± 73 | – |
+| 198206613 | TOI-1741 | .01, 10.94 d | 10.6 | 0.61 | 4324 | 4 / 4 | 23.5 | 7.0 | 0.055 | 0.00091 | – | SPOC |
+| 468350765 | TOI-7155 | b, 3.89 d | 11.8 | 0.67 | 4718 | 12 / 5 | 21.3 | 7.1 | 0.027 | 0.0037 | 938 ± 123 | RAVEN |
+| 172463434 | TOI-7570 | .01, 11.81 d | 11.2 | 1.01 | 5629 | 13 / 3 | 16.3 | 7.5 | 0.13 | 0.044 | 369 ± 107 | RAVEN |
+| 269130683 | TOI-7263 | .01, 49.21 d | 10.8 | 1.55 | 6657 | 3 / 3 | – | 10.8 | 0.42 | 0.088 | 2880 ± 377 | – |
+| 395745531 | TOI-7844 | .01, 20.26 d | 10.7 | 0.86 | 5364 | 3 / 3 | 11.7 | 5.2 | 0.10 | 0.073 | 743 ± 294 | – |
+| 260004324 | TOI-704 | b, 3.81 d | 10.1 | 0.50 | 3596 | 351 / 42 | 14.3 | 6.0 | 0.12 | 0.012 | – | – |
 
-- **TIC 198206613.** SPOC's own difference-image centroid points 37-80
-  arcsec away, towards a brighter red giant (TIC 198206610). This work
-  finds the giant is not the source (details in `REPORT.md`); the signal is
-  on or within about 20 arcsec of the target. 0.3 times Earth's insolation
-  if on the K dwarf.
-- **TIC 468350765.** What this work adds to RAVEN's listing: confirmation in
-  QLP sectors 58, 59, 73, 85 that neither search used, a source position
-  (within 8 arcsec; a Tmag 18.3 star at 3.4 arcsec is not excluded), an FPP
-  and a five-year ephemeris.
-- **TIC 172463434.** This search had it at S/N 6.96, under its own cut of
-  7; it was vetted only after the RAVEN cross-match and then passed every
-  light-curve and pixel test.
+Stellar parameters are from the TIC. SDE is the signal detection efficiency of the TLS search
+(TIC 269130683 was found as two single transits). S/N is that of the mean transit depth, including
+time-correlated noise. FPP and NFPP were calculated with TRICERATOPS.
 
-## C. Marginal or unresolved: listed for completeness
+## Vetting tests
 
-| Host | P (d) | Depth (ppm) | S/N | Why it is not in A |
-|---|---|---|---|---|
-| TIC 395745531, TOI-7844 | 25.709 | 839 +- 123 | 6.8 (4 transits) | NFPP 0.29: a star 13 arcsec away (Tmag 15.3) is not excluded. Seen in QLP (5.7 sigma) and at 3.6 sigma in an unsearched QLP sector, so probably a real dimming somewhere in the aperture. |
-| TIC 260004324, LHS 1815 / TOI-704 | 2.4734 | 65 +- 12 | 5.7 (351 transits) | Below 7 sigma, depth shrinks with time, not recovered in the second half of the data alone, SPOC does not flag it. 0.44 R_Earth if real. |
+| TIC | Significance | Odd–even | Secondary | Shape | Sectors | Systematics | Centroid | Ephemeris match | Inversion | Difference image | TRICERATOPS |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| 459189798 | pass | pass | pass | pass | pass | pass | pass | pass | pass | pass | warn |
+| 141524447 | pass | pass | pass | pass | pass | warn | pass | pass | pass | pass | warn |
+| 229155120 | pass | pass | pass | pass | pass | pass | pass | pass | pass | pass | warn |
+| 198206613 | pass | – | pass | pass | pass | pass | pass | warn | warn | – | warn |
+| 468350765 | warn | pass | pass | pass | pass | warn | pass | pass | pass | warn | warn |
+| 172463434 | pass | pass | pass | pass | pass | pass | pass | pass | pass | pass | warn |
+| 269130683 | pass | – | pass | pass | pass | warn | pass | warn | – | pass | warn |
+| 395745531 | warn | – | pass | pass | pass | pass | pass | pass | pass | warn | warn |
+| 260004324 | warn | pass | pass | pass | pass | pass | pass | pass | pass | – | warn |
 
-Rejected by hand in the fourth FFI batch, for the record: TIC 380671216
-(TOI-5495 host), 5.576 d, 321 +- 55 ppm: control periods reach 7.5 sigma
-against 7.1 for the signal, and sectors 22-49 predict only 2.7 sigma in
-sector 72. TIC 6785559 (TOI-5085 host), single 985 ppm dip at BTJD 2527.508
-in TESS-SPOC: 194 +- 176 ppm in QLP and 408 +- 178 ppm in cutout photometry.
+The criteria are listed in [Section 4 of the report](REPORT.md#4-vetting). A dash means that the
+test does not apply or that the signal is too weak for it. Diagnostic plots are in `results/<TIC>/vetting.png`.
 
-## D. Notes on known TOIs (by-products, not candidates)
+## Notes
 
-- **TOI-5122.01** (TIC 116668723): a second dip of 458 +- 53 ppm at phase
-  0.55 of the TOI period. Looks like an eccentric eclipsing binary, as the
-  TOI's own ExoFOP comment already suspects.
-- **TOI-3128.01** (TIC 453677947): the star varies at half the TOI period
-  with matching epochs; the TOI may be part of that variability.
-- **TOI-7733.01** (TIC 296882354): a 300-400 ppm modulation at 1.18 d,
-  within 0.4 % of the 1.184 d TOI period, drifting in phase. No secondary,
-  no odd/even difference. A hint of a stellar companion, no more.
-- **TOI-7050.01** (TIC 50592053, 1.418 d, V-shaped): out of transit the
-  star varies at half the TOI period, 290-350 ppm semi-amplitude, minimum
-  at transit phase in all four sectors. Read as ellipsoidal variation this
-  needs a companion of very roughly 25 Jupiter masses or more (TIC stellar
-  parameters, no dilution): a grazing eclipsing binary or a brown-dwarf or
-  low-mass-star companion rather than a planet. No secondary (97 +- 41 ppm).
-- **Pulsators.** TOI-4492 (TIC 298297931): modes at 25.27, 27.51 and 28.74
-  cycles/day, 900-2100 ppm semi-amplitude (ExoFOP notes "underlying
-  variability"; host or visual companion not separated). TOI-6283 host
-  (TIC 361218772, 7100 K): 14.02 cycles/day, 620-940 ppm. Around both, the
-  residual search is blind to shallow transits.
+**Planet candidates without a previous detection**
 
-## Method in six lines
+- **TIC 459189798.** The depth increases from 528 ± 80 ppm (sectors 19 to 60) to 1119 ± 215 ppm
+  (sectors 73 and 74; 2.6σ), which is not expected for a planet. The source is at the
+  position of the target in both parts.
+- **TIC 141524447.** Also deeper in the later sectors (505 ± 89 against 254 ± 50 ppm), but not
+  significantly in the difference images. The CTOI listed for this star is the 33.02 d signal.
+- **TIC 229155120.** Detected at 4.9σ in five sectors that were not searched.
 
-1. PDCSAP flux; biweight detrending (1.5 d window) per segment; known signal
-   masked at 1.5 times its duration; 10-min bins.
-2. TLS in two period regimes, up to three passes; candidate threshold SDE > 9,
-   S/N > 7, at least 3 transits. Single dips by a box matched filter, S/N >= 7.
-3. Validation: blind recovery of the known planets and injection-recovery
-   on 2-min and FFI light curves (`results/validation/`).
-4. Vetting tests as listed under the inclusion criteria; TRICERATOPS on
-   survivors.
-5. Follow-up of survivors by hand: SAP flux, other detrending windows, QLP
-   light curves, QLP sectors the search never used, early-sectors-predict-
-   late-sectors test, control periods; single dips also against photometry
-   on FFI cutouts; a fast-variability periodogram for very strong peaks.
-6. Cross-match with ExoFOP, MAST Data Validation products, NEA, RAVEN.
+**Planet candidates detected before, but not listed as TOI or CTOI**
 
-## Where the details are
+- **TIC 198206613.** SPOC TCE (MES 7.6 to 9.0) with a centroid offset towards the red giant
+  TIC 198206610 at 93″. The pixel data exclude the giant as the source.
+- **TIC 468350765.** RAVEN detection that was not vetted. Detected at 7.6σ in seven sectors that
+  were not searched. A star of Tmag 18.3 at 3″ is not excluded.
+- **TIC 172463434.** RAVEN vetted candidate. The TLS S/N of 6.96 is just below the threshold of 7. Detected at
+  3.5σ in five sectors that were not searched.
 
-[`REPORT.md`](REPORT.md) (2-min list), [`REPORT_FFI.md`](REPORT_FFI.md),
-[`REPORT_FFI2.md`](REPORT_FFI2.md), [`REPORT_FFI3.md`](REPORT_FFI3.md),
-[`REPORT_FFI4.md`](REPORT_FFI4.md) (FFI lists): every signal with pass/fail per test and a verdict. Plots and JSON
-per signal under `results/<TIC>/<signal>/`. For TIC 269130683:
-`results/269130683/duo_t1728.14_t2787.16/period.png`.
+**Ambiguous planet candidates**
+
+- **TIC 269130683.** Two single transits (sectors 15 and 54) and a third in an FFI cutout of sector 75, which
+  fixes the period. Grazing: Rp = 12.7 +4.0/−1.5 R⊕, so a brown dwarf or low-mass star is possible. Radial
+  velocities would distinguish between a planet and a binary. Next transits: 2027-01-10 22:08,
+  2027-04-02 09:16, 2027-06-22 20:23 UT (±0.3 h).
+- **TIC 395745531.** Three transits, and one in a sector that was not searched. The TLS period of 25.71 d is
+  disfavoured at 3.1σ because the intermediate transits are missing. Three nearby stars are not
+  excluded, among them TIC 395745533 (Tmag 15.3, 13″ away).
+- **TIC 260004324.** Low significance. Not detected in the difference images or by the SPOC multi-sector
+  searches.

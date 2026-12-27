@@ -1,4 +1,4 @@
-"""Detrending, masking, clipping and binning."""
+"""Transit masks, biweight detrending, outlier clipping and binning."""
 from __future__ import annotations
 
 import numpy as np
@@ -6,22 +6,18 @@ from wotan import flatten
 
 MAD = 1.4826
 
-# Longest transit duration searched is 12 h -> biweight window 3 x 12 h = 1.5 d
-WINDOW_D = 1.5
-EDGE_CUT_D = 0.25      # drop this much data next to every gap > BREAK_D
-BREAK_D = 0.5
-# Full-frame (TESS-SPOC) light curves: PDCSAP is NaN wherever scattered light is
-# flagged, and the PDC fit ramps by ~0.5 % over the ~0.5 d next to those gaps.
-# A 1.5 d biweight cannot follow that, so the ramp is left behind as a fake dip
-# (checked on TIC 198206613: three dips of 1200-2600 ppm that are absent from the
-# 2-min light curve of the same star). Hence for those light curves: shorter
-# gaps count as breaks, more is cut next to each, and short islands are dropped.
+WINDOW_D = 1.5         # biweight window: three times the longest transit duration searched (12 h)
+BREAK_D = 0.5          # gaps longer than this split the light curve into segments
+EDGE_CUT_D = 0.25      # removed at both ends of every segment
+# TESS-SPOC FFI light curves often ramp by up to ~0.5 % within ~0.5 d of gaps left by
+# scattered light, which a 1.5 d biweight does not follow. They get shorter gaps, a wider
+# edge cut and a minimum segment length.
 FFI_BREAK_D = 0.2
 FFI_EDGE_CUT_D = 0.5
 FFI_MIN_SEGMENT_D = 1.5
-FFI_CADENCE_D = 2.5 / 1440.0   # native cadence above this = full-frame light curve
+FFI_CADENCE_D = 2.5 / 1440.0   # light curves with a longer native cadence are treated as FFI data
 CLIP_SIGMA = 4.0
-BIN_MIN = 10.0         # search cadence (minutes)
+BIN_MIN = 10.0         # cadence of the searched light curve (minutes)
 
 
 def transit_mask(time, period, t0, duration_d, pad=1.0):
@@ -38,27 +34,22 @@ def robust_sigma(x):
 
 
 def gap_params(time):
-    """(break_d, edge_cut, min_segment_d) for one sector's time array: the 2-min
-    values, or the wider full-frame ones when the native cadence is > 2.5 min."""
+    """(gap length, edge cut, minimum segment length) in days for one sector."""
     if len(time) > 2 and np.median(np.diff(time)) > FFI_CADENCE_D:
         return FFI_BREAK_D, FFI_EDGE_CUT_D, FFI_MIN_SEGMENT_D
     return BREAK_D, EDGE_CUT_D, 2 * EDGE_CUT_D + 0.2
 
 
 def detrend(time, flux, sector, mask=None, window=WINDOW_D, edge_cut=None):
-    """Biweight detrend, one continuous data segment at a time.
+    """Divide out a biweight trend, one continuous data segment at a time.
 
-    Segments are delimited by REAL gaps (> BREAK_D, or > FFI_BREAK_D for
-    full-frame light curves; see gap_params) in the full time array.
-    wotan's own gap splitting is disabled on purpose: it would see a masked
-    transit wider than BREAK_D as a gap and its edge cut would then throw away
-    the data either side of every such transit.
+    mask: True for cadences excluded from the trend estimate (known or candidate
+    transits); the trend is interpolated linearly across them.
 
-    mask: boolean array, True = cadence excluded from the trend estimate (known
-    or candidate transits). The trend is interpolated linearly across masked
-    cadences, so the transits themselves are preserved in the flattened flux.
+    Segments are split at gaps in the full time array. wotan's own gap splitting is
+    switched off because it would treat a long masked transit as a gap.
 
-    Returns (flat, trend); cadences within edge_cut of a real gap are NaN.
+    Returns (flat, trend); cadences within edge_cut of a gap are NaN.
     """
     flat = np.full_like(flux, np.nan)
     trend = np.full_like(flux, np.nan)
@@ -73,7 +64,7 @@ def detrend(time, flux, sector, mask=None, window=WINDOW_D, edge_cut=None):
         for i in np.split(isec, breaks):
             t, f, m = time[i], flux[i], mask[i]
             use = ~m
-            # minimum segment: 60 points at 2-min cadence (2 h), 30 points at FFI cadences
+            # minimum number of points: 60 at 2-min cadence (2 h), 30 at FFI cadences
             need = 60 if len(t) < 2 or np.median(np.diff(t)) < 0.004 else 30
             if use.sum() < need or (t[-1] - t[0]) < min_seg:
                 continue
@@ -83,9 +74,8 @@ def detrend(time, flux, sector, mask=None, window=WINDOW_D, edge_cut=None):
             if ok.sum() < need // 2:
                 continue
             full = np.interp(t, t[use][ok], tr[ok], left=np.nan, right=np.nan)
-            # edge cut at the real segment boundaries
             full[(t < t[0] + ec) | (t > t[-1] - ec)] = np.nan
-            # a masked stretch longer than the biweight window cannot be bridged reliably
+            # do not interpolate across masked stretches longer than two windows
             tu = t[use][ok]
             idx = np.clip(np.searchsorted(tu, t), 1, len(tu) - 1)
             full[(tu[idx] - tu[idx - 1]) > 2.0 * window] = np.nan
@@ -95,8 +85,8 @@ def detrend(time, flux, sector, mask=None, window=WINDOW_D, edge_cut=None):
 
 
 def clip_upward(time, flat, sector, sigma=CLIP_SIGMA):
-    """Boolean keep-mask: drops NaNs and points more than `sigma` robust-sigma
-    ABOVE the sector median. Downward points are never clipped."""
+    """True for cadences to keep: finite and less than `sigma` robust standard
+    deviations above the sector median. Low points are never clipped."""
     keep = np.isfinite(flat)
     for s in np.unique(sector):
         i = (sector == s) & keep
@@ -108,8 +98,7 @@ def clip_upward(time, flat, sector, sigma=CLIP_SIGMA):
 
 
 def sector_cadence(lc: dict) -> dict:
-    """{sector: native cadence in days}; 2 min for light curves stitched before
-    cadence was recorded (all of those are 2-min data)."""
+    """{sector: native cadence in days} (2 min if not recorded)."""
     if "sector_cadence_d" in lc:
         return {int(s): float(c) for s, c in zip(lc["sectors"], lc["sector_cadence_d"])}
     return {int(s): 2.0 / 1440.0 for s in np.unique(lc["sector"])}
@@ -126,13 +115,12 @@ def point_cadence(lc: dict, sector=None) -> np.ndarray:
 
 
 def bin_lc(time, flux, sector, bin_min=BIN_MIN, min_frac=0.5, cadence_min=2.0):
-    """Fixed-width time bins. Returns (t, f, e, sector) with the error taken
-    from the sector's robust point-to-point scatter / sqrt(n).
+    """Fixed-width time bins: (t, f, e, sector), with errors from the robust
+    scatter of each sector divided by sqrt(n).
 
-    cadence_min: native cadence in minutes, a number or a {sector: minutes}
-    dict for mixed-cadence (FFI) light curves. A bin needs at least min_frac
-    of the points it can hold; where the native cadence is as long as the bin
-    (10- and 30-min FFI sectors) every point passes through as its own bin.
+    cadence_min: native cadence in minutes, one number or {sector: minutes}. A bin
+    needs min_frac of the points it can hold. Data with a cadence as long as the
+    bin (10- and 30-min FFI sectors) are passed through unbinned.
     """
     width = bin_min / 1440.0
     k = np.floor((time - time[0]) / width).astype(np.int64)
@@ -158,8 +146,7 @@ def bin_lc(time, flux, sector, bin_min=BIN_MIN, min_frac=0.5, cadence_min=2.0):
 
 
 def binned_cadence(sb, lc: dict, bin_min=BIN_MIN) -> np.ndarray:
-    """Effective cadence (days) of each binned point: the bin width, or the
-    native cadence where that is longer."""
+    """Cadence (days) of each binned point: the bin width or the native cadence, whichever is longer."""
     cad = sector_cadence(lc)
     out = np.full(len(sb), bin_min / 1440.0)
     for s, c in cad.items():
@@ -169,11 +156,11 @@ def binned_cadence(sb, lc: dict, bin_min=BIN_MIN) -> np.ndarray:
 
 def prepare(lc: dict, known: list[dict] | None = None, mask_known=True,
             pad=1.5, window=WINDOW_D, bin_min=BIN_MIN, flux=None):
-    """Full pre-search chain: detrend -> clip upward -> mask known -> bin.
+    """Detrend, clip, mask the known transits and bin.
 
-    known: list of dicts with period, t0 (BTJD), duration_d.
-    Returns dict with 2-min arrays (t, f, sector, in_known) and binned arrays
-    (tb, fb, eb, sb).
+    known: list of dicts with period, t0 (BTJD) and duration_d.
+    Returns native-cadence arrays (t, flat, trend, keep, in_known, sector) and
+    binned arrays (tb, fb, eb, sb, cb = time, flux, error, sector, cadence).
     """
     t, sec = lc["time"], lc["sector"]
     f = lc["flux"] if flux is None else flux

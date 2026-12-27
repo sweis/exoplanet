@@ -1,0 +1,179 @@
+tic,toi,sample,tce,kind,period_d,t0_btjd,duration_h,depth_ppm,depth_unc_ppm,n_transits,sde,snr,disposition,flags,fpp,nfpp,period_alias,transit_snr,odd_even,secondary,shape,sector_consistency,systematics,centroid,ephemeris_match,inversion,difference_image,triceratops,coverage,sap,background,coincident_events,sector_noise,duration,periodic_overlap,comment
+5972036,6976.01,ffi,1,periodic,1.52161,1545.9633,4.38,186.0,36.0,61,9.2,12.2,FP,SS,,,pass,warn,pass,n/a,fail,warn,pass,pass,pass,n/a,n/a,n/a,,,,,,,,failed: shape
+6785559,5085.01,ffi,1,single,,2549.8563,3.0,2943.0,159.0,1,,23.1,FA,NT,,,pass,,,,,,fail,pass,,,n/a,,fail,pass,fail,fail,pass,pass,pass,"failed: systematics, coverage, background, coincident_events"
+6785559,5085.01,ffi,2,single,,2527.5082,3.0,985.0,137.0,1,,7.2,FA,,,,pass,,,,,,pass,pass,,,n/a,,pass,pass,pass,pass,pass,pass,pass,Only in the TESS-SPOC light curve (985 +- 137 ppm); QLP 194 +- 176 ppm; FFI cutouts 408 +- 178 ppm
+22038430,7052.01,ffi,1,periodic,37.17437,2020.0326,13.89,623.0,242.0,4,10.4,10.9,FP,NT SS,,,pass,fail,pass,pass,fail,warn,pass,pass,pass,n/a,n/a,n/a,,,,,,,,"failed: transit_snr, shape"
+22038430,7052.01,ffi,2,periodic,23.31327,2019.5226,8.68,811.0,162.0,4,16.5,11.6,FA,NT,,,pass,fail,pass,pass,warn,pass,fail,pass,pass,n/a,n/a,n/a,,,,,,,,"failed: transit_snr, systematics"
+22038430,7052.01,ffi,3,single,,3485.9332,3.0,1357.0,158.0,1,,7.1,FP,NT CO,,,pass,,,,,,fail,fail,,,n/a,,fail,pass,pass,fail,pass,pass,pass,"failed: systematics, coverage, centroid, coincident_events"
+23326828,7752.01,ffi,1,periodic,1.25368,1545.9283,3.61,206.0,35.0,45,10.6,10.3,FA,CO,0.12,0.11,pass,warn,pass,n/a,pass,pass,pass,pass,pass,warn,n/a,fail,,,,,,,,Noise: equal peak in the inverted light curve
+26999884,7175.01,ffi,1,periodic,2.46189,1766.7409,0.72,2007.0,225.0,27,16.0,8.7,FA,SS,0.95,0.054,pass,pass,pass,pass,warn,pass,pass,pass,pass,warn,n/a,fail,,,,,,,,Pulsating star; stronger peak in the inverted light curve
+30037565,1209.01,2min,1,single,,3995.501,12.0,4300.0,83.0,1,,16.0,FP,NT CO,,,pass,,,,,,fail,fail,,,n/a,,fail,pass,pass,warn,fail,pass,pass,"failed: systematics, coverage, centroid, sector_noise"
+30037565,1209.01,2min,2,single,,4035.3352,10.0,,,1,,9.0,FP,NT CO,,,pass,,,,,,fail,fail,,,n/a,,fail,n/a,pass,pass,fail,pass,pass,"failed: systematics, coverage, centroid, sector_noise"
+38571020,721.01,2min,1,periodic,463.33467,1685.848,15.28,689.0,313.0,3,17.0,11.5,FP,NT SS,,,pass,fail,n/a,pass,fail,fail,fail,n/a,pass,n/a,n/a,n/a,,,,,,,,"failed: transit_snr, shape, sector_consistency, systematics"
+38571020,721.01,2min,2,single,,1682.0225,10.0,,,1,,9.6,TOI,NT CO,,,fail,,,,,,fail,fail,,,n/a,,fail,n/a,fail,fail,pass,pass,pass,"failed: period_alias, systematics, coverage, background, centroid, coincident_events"
+38571020,721.01,2min,3,single,,3122.7784,6.0,1075.0,113.0,1,,8.1,FA,NT,,,pass,,,,,,fail,pass,,,n/a,,fail,fail,pass,pass,pass,pass,pass,"failed: systematics, coverage, sap"
+38846515,106.01,2min,1,periodic,188.98979,1504.7587,5.95,567.0,93.0,4,16.2,8.9,FP,NT SS,,,pass,warn,pass,fail,pass,warn,fail,pass,warn,n/a,n/a,n/a,,,,,,,,"failed: secondary, systematics"
+38846515,106.01,2min,2,periodic,69.89094,1332.2707,7.2,323.0,61.0,10,9.5,8.0,FP,SS,,,pass,warn,pass,pass,fail,warn,pass,pass,warn,n/a,n/a,n/a,,,,,,,,V-shaped; duration inconsistent with the stellar density
+38846515,106.01,2min,3,single,,3083.1346,12.0,2898.0,91.0,1,,12.3,TOI,NT CO,,,fail,,,,,,fail,fail,,,n/a,,fail,pass,pass,fail,fail,pass,warn,"failed: period_alias, systematics, coverage, centroid, coincident_events, sector_noise"
+50592053,7050.01,ffi,1,periodic,1.4183,2012.166,4.09,704.0,26.0,50,36.7,18.9,TOI,SS EC,,,fail,pass,pass,n/a,fail,pass,pass,pass,fail,n/a,n/a,n/a,,,,,,,,TOI-7050.01 with variability at half its period
+95079513,5504.01,ffi,1,periodic,32.43841,2504.0127,10.46,452.0,72.0,5,21.9,7.6,FA,NT,,,pass,warn,n/a,pass,pass,pass,fail,n/a,pass,n/a,n/a,n/a,,,,,,,,failed: systematics
+115899725,6372.01,ffi,1,single,,1820.9121,12.0,2230.0,176.0,1,,7.0,FA,NT,,,pass,,,,,,fail,pass,,,n/a,,pass,pass,pass,fail,pass,pass,pass,"failed: systematics, coincident_events"
+116668723,5122.01,ffi,1,periodic,3.3886,1818.6623,0.79,458.0,53.0,33,20.4,13.8,TOI,SS,0.7,0.0086,pass,pass,pass,pass,pass,pass,pass,pass,pass,pass,warn,fail,,,,,,,,Secondary eclipse of TOI-5122.01 at phase 0.554
+116668723,5122.01,ffi,2,single,,1824.9747,4.0,1168.0,122.0,1,,11.4,FA,NT,,,pass,,,,,,pass,pass,,,n/a,,fail,pass,fail,pass,pass,pass,pass,"failed: coverage, background"
+122629761,6062.01,ffi,1,periodic,18.31484,1830.8275,16.84,5392.0,2896.0,3,10.2,23.5,FP,NT SS,,,pass,fail,n/a,fail,warn,fail,fail,pass,warn,n/a,n/a,n/a,,,,,,,,"failed: transit_snr, secondary, sector_consistency, systematics"
+122629761,6062.01,ffi,2,periodic,6.38585,1820.3351,12.45,2061.0,935.0,6,9.6,22.9,FA,NT,,,pass,fail,n/a,pass,warn,fail,fail,pass,warn,n/a,n/a,n/a,,,,,,,,"failed: transit_snr, sector_consistency, systematics"
+122629761,6062.01,ffi,3,periodic,4.80732,1819.2028,6.34,650.0,234.0,10,9.0,10.9,FA,NT,,,pass,fail,pass,pass,warn,warn,fail,pass,warn,n/a,n/a,n/a,,,,,,,,"failed: transit_snr, systematics"
+122629761,6062.01,ffi,4,periodic,11.46168,1825.1658,14.06,1118.0,496.0,5,9.3,9.6,FP,NT SS,,,pass,fail,pass,fail,warn,fail,fail,pass,warn,n/a,n/a,n/a,,,,,,,,"failed: transit_snr, secondary, sector_consistency, systematics"
+122629761,6062.01,ffi,5,periodic,7.45752,1817.7112,12.98,720.0,373.0,6,9.1,8.8,FA,NT,,,pass,fail,pass,pass,warn,warn,fail,pass,warn,n/a,n/a,n/a,,,,,,,,"failed: transit_snr, systematics"
+141524447,7526.01,ffi,1,periodic,9.15997,1819.9882,3.25,290.0,41.0,23,14.3,7.3,PC,,0.035,0.00056,pass,pass,pass,pass,pass,pass,warn,pass,pass,pass,pass,warn,,,,,,,,Deeper in S73 to S86 (505 +- 89 ppm) than in S19 to S60 (254 +- 50 ppm)
+141610717,7890.01,ffi,1,periodic,96.7297,1421.8469,8.31,820.0,281.0,5,10.0,7.4,FP,NT SS,,,pass,fail,n/a,pass,fail,warn,pass,pass,pass,n/a,n/a,n/a,,,,,,,,"failed: transit_snr, shape"
+141770198,4555.01,2min,1,periodic,247.00049,1421.5431,8.33,149.0,27.0,3,19.3,8.6,FA,,0.096,0.0024,pass,warn,n/a,pass,pass,pass,warn,pass,pass,warn,n/a,warn,,,,,,,,Three events of unequal depth; not detected in the difference images; stronger peak in the inverted light curve
+141770198,4555.01,2min,2,single,,3111.9612,1.5,,,1,,9.1,FA,NT,,,pass,,,,,,fail,pass,,,n/a,,fail,n/a,pass,fail,pass,pass,pass,"failed: systematics, coverage, coincident_events"
+144006874,6058.01,ffi,1,periodic,23.0345,1816.4967,19.09,1040.0,57.0,1,12.3,15.1,FP,NT CO,,,pass,pass,n/a,pass,warn,warn,fail,fail,pass,n/a,n/a,n/a,,,,,,,,"failed: systematics, centroid"
+144006874,6058.01,ffi,2,periodic,7.31577,1820.0378,6.64,489.0,207.0,5,9.1,11.4,FA,NT,,,pass,fail,n/a,pass,warn,warn,fail,pass,pass,n/a,n/a,n/a,,,,,,,,"failed: transit_snr, systematics"
+144006874,6058.01,ffi,3,periodic,10.54588,1827.1631,8.03,605.0,305.0,3,13.0,11.4,FA,NT,,,pass,fail,n/a,pass,warn,pass,fail,pass,pass,n/a,n/a,n/a,,,,,,,,"failed: transit_snr, systematics"
+144006874,6058.01,ffi,4,periodic,7.6793,1824.7787,9.43,455.0,152.0,5,11.9,8.0,FA,NT,,,pass,fail,pass,pass,warn,fail,fail,pass,pass,n/a,n/a,n/a,,,,,,,,"failed: transit_snr, sector_consistency, systematics"
+144006874,6058.01,ffi,5,periodic,12.55326,1824.6431,15.47,674.0,245.0,5,9.8,7.6,FP,NT CO,,,pass,fail,pass,pass,warn,pass,fail,fail,pass,n/a,n/a,n/a,,,,,,,,"failed: transit_snr, systematics, centroid"
+157768969,5744.01,ffi,1,single,,3317.886,6.0,677.0,81.0,1,,8.1,FA,NT,,,pass,,,,,,fail,pass,,,n/a,,fail,pass,pass,warn,pass,pass,pass,"failed: systematics, coverage"
+160428500,7069.01,ffi,1,periodic,15.66665,1725.6224,2.13,689.0,228.0,3,11.5,7.0,FA,NT,,,pass,fail,n/a,pass,pass,fail,pass,pass,pass,n/a,n/a,n/a,,,,,,,,"failed: transit_snr, sector_consistency"
+160428500,7069.01,ffi,2,periodic,7.67675,1716.4772,4.6,295.0,77.0,12,9.2,7.9,FA,NT,,,pass,fail,pass,pass,pass,warn,pass,pass,pass,n/a,n/a,n/a,,,,,,,,failed: transit_snr
+167719618,4503.01,2min,1,periodic,92.4231,1369.2883,8.85,426.0,186.0,9,13.3,17.8,FA,NT,,,pass,fail,pass,pass,warn,warn,fail,pass,pass,n/a,n/a,n/a,,,,,,,,"failed: transit_snr, systematics"
+167719618,4503.01,2min,10,single,,3876.0438,1.5,985.0,129.0,1,,8.0,FA,NT,,,pass,,,,,,fail,pass,,,n/a,,fail,pass,fail,fail,pass,pass,pass,"failed: systematics, coverage, background, coincident_events"
+167719618,4503.01,2min,11,single,,1421.537,8.0,,,1,,7.6,FP,NT CO,,,pass,,,,,,fail,fail,,,n/a,,fail,n/a,pass,fail,pass,pass,pass,"failed: systematics, coverage, centroid, coincident_events"
+167719618,4503.01,2min,12,single,,3111.9463,1.5,,,1,,7.5,FA,NT,,,pass,,,,,,fail,pass,,,n/a,,fail,n/a,pass,fail,fail,pass,pass,"failed: systematics, coverage, coincident_events, sector_noise"
+167719618,4503.01,2min,13,single,,2969.5773,3.0,945.0,92.0,1,,7.3,FP,NT CO,,,pass,,,,,,fail,fail,,,n/a,,fail,fail,pass,warn,fail,pass,pass,"failed: systematics, coverage, sap, centroid, sector_noise"
+167719618,4503.01,2min,2,periodic,376.21896,1412.6528,15.85,967.0,343.0,3,20.2,17.7,FP,NT SS,,,pass,fail,n/a,fail,fail,pass,fail,n/a,pass,n/a,n/a,n/a,,,,,,,,"failed: transit_snr, secondary, shape, systematics"
+167719618,4503.01,2min,3,periodic,92.26959,1334.5708,18.37,413.0,122.0,11,11.2,13.5,FA,NT,,,pass,fail,pass,pass,warn,warn,fail,n/a,pass,n/a,n/a,n/a,,,,,,,,"failed: transit_snr, systematics"
+167719618,4503.01,2min,4,periodic,92.26401,1369.1824,8.57,326.0,137.0,12,12.5,13.0,FP,NT SS,,,pass,fail,pass,pass,fail,warn,fail,n/a,pass,n/a,n/a,n/a,,,,,,,,"failed: transit_snr, shape, systematics"
+167719618,4503.01,2min,5,single,,3862.5439,1.0,1814.0,161.0,1,,13.3,FA,NT,,,pass,,,,,,fail,pass,,,n/a,,fail,pass,pass,fail,pass,pass,pass,"failed: systematics, coverage, coincident_events"
+167719618,4503.01,2min,6,single,,1348.9466,1.5,1040.0,146.0,1,,10.6,FA,NT,,,pass,,,,,,pass,pass,,,n/a,,fail,fail,pass,fail,pass,pass,pass,"failed: coverage, sap, coincident_events"
+167719618,4503.01,2min,7,single,,1571.5364,6.0,989.0,64.0,1,,8.6,FA,NT,,,pass,,,,,,fail,pass,,,n/a,,fail,fail,pass,pass,pass,pass,pass,"failed: systematics, coverage, sap"
+167719618,4503.01,2min,8,single,,3703.8141,8.0,921.0,61.0,1,,8.4,FA,NT,,,pass,,,,,,fail,pass,,,n/a,,fail,pass,pass,warn,fail,pass,pass,"failed: systematics, coverage, sector_noise"
+167719618,4503.01,2min,9,single,,3683.3834,3.0,1058.0,85.0,1,,8.1,FA,NT,,,pass,,,,,,pass,pass,,,n/a,,fail,pass,pass,warn,fail,pass,pass,"failed: coverage, sector_noise"
+172463434,7570.01,ffi,1,periodic,5.19519,1470.3607,2.07,621.0,78.0,13,16.3,7.0,PC,,0.13,0.044,pass,pass,pass,pass,pass,pass,pass,pass,pass,pass,pass,warn,,,,,,,,RAVEN vetted candidate 4; TLS S/N 6.96; detected in five sectors that were not searched (3.5 sigma)
+172463434,7570.01,ffi,2,periodic,17.2974,1474.1494,2.81,1166.0,139.0,3,15.4,7.5,FA,NT,,,pass,pass,n/a,pass,pass,pass,fail,pass,pass,n/a,n/a,n/a,,,,,,,,Three events; 73 % of the signal next to segment edges
+177077336,723.01,2min,1,periodic,102.9856,1442.6177,8.26,659.0,465.0,8,10.3,16.6,FA,NT,,,pass,fail,pass,pass,pass,warn,fail,n/a,pass,n/a,n/a,n/a,,,,,,,,"failed: transit_snr, systematics"
+177077336,723.01,2min,10,single,,3175.0087,1.5,1580.0,205.0,1,,7.1,FA,NT,,,pass,,,,,,pass,pass,,,n/a,,fail,fail,pass,pass,pass,pass,pass,"failed: coverage, sap"
+177077336,723.01,2min,2,periodic,101.33577,1361.3575,15.68,522.0,154.0,9,10.2,10.4,FP,NT SS,,,pass,fail,pass,pass,fail,warn,fail,n/a,pass,n/a,n/a,n/a,,,,,,,,"failed: transit_snr, shape, systematics"
+177077336,723.01,2min,3,periodic,87.79942,1369.0718,6.37,338.0,159.0,10,9.2,11.6,FP,NT SS,,,pass,fail,pass,pass,fail,warn,pass,n/a,pass,n/a,n/a,n/a,,,,,,,,"failed: transit_snr, shape"
+177077336,723.01,2min,4,single,,3768.1544,4.0,1973.0,124.0,1,,13.6,FA,NT,,,pass,,,,,,pass,pass,,,n/a,,fail,fail,pass,fail,pass,pass,pass,"failed: coverage, sap, coincident_events"
+177077336,723.01,2min,5,single,,4024.2102,8.0,2168.0,107.0,1,,10.2,TOI,NT,,,fail,,,,,,fail,pass,,,n/a,,fail,pass,pass,fail,pass,pass,pass,"failed: period_alias, systematics, coverage, coincident_events"
+177077336,723.01,2min,6,single,,3034.0302,3.0,1981.0,141.0,1,,10.0,TOI,NT,,,fail,,,,,,pass,pass,,,n/a,,fail,fail,pass,fail,pass,pass,pass,"failed: period_alias, coverage, sap, coincident_events"
+177077336,723.01,2min,7,single,,3683.8078,12.0,1235.0,69.0,1,,8.4,TOI,NT CO,,,fail,,,,,,fail,fail,,,n/a,,fail,fail,pass,fail,pass,pass,pass,"failed: period_alias, systematics, coverage, sap, centroid, coincident_events"
+177077336,723.01,2min,8,single,,3876.043,1.5,1192.0,200.0,1,,8.2,FP,NT CO,,,pass,,,,,,fail,fail,,,n/a,,fail,pass,pass,fail,pass,pass,pass,"failed: systematics, coverage, centroid, coincident_events"
+177077336,723.01,2min,9,single,,4009.7796,3.0,1796.0,176.0,1,,7.9,FA,NT,,,pass,,,,,,fail,pass,,,n/a,,fail,fail,pass,fail,fail,pass,pass,"failed: systematics, coverage, sap, coincident_events, sector_noise"
+177308364,2327.01,2min,1,periodic,95.17143,1409.3446,6.14,1763.0,1100.0,5,11.3,28.4,FP,NT SS,,,pass,fail,pass,pass,fail,fail,fail,n/a,pass,n/a,n/a,n/a,,,,,,,,"failed: transit_snr, shape, sector_consistency, systematics"
+177308364,2327.01,2min,10,single,,2322.2668,6.0,3668.0,92.0,1,,8.6,FA,NT,,,pass,,,,,,fail,pass,,,n/a,,pass,fail,pass,warn,fail,pass,pass,"failed: systematics, sap, sector_noise"
+177308364,2327.01,2min,11,single,,3739.9347,1.5,2915.0,175.0,1,,8.3,FP,NT CO,,,pass,,,,,,fail,fail,,,n/a,,fail,pass,pass,fail,pass,pass,pass,"failed: systematics, coverage, centroid, coincident_events"
+177308364,2327.01,2min,12,single,,2248.1826,8.0,4932.0,89.0,1,,8.1,FP,NT CO,,,pass,,,,,,fail,fail,,,n/a,,pass,fail,pass,warn,pass,pass,pass,"failed: systematics, sap, centroid"
+177308364,2327.01,2min,13,single,,3874.6701,3.0,2314.0,,1,,7.5,,,,,,,,,,,,,,,,,,,,,,,,not vetted: more than 10 single events in this star
+177308364,2327.01,2min,14,single,,2286.7387,1.0,4658.0,,1,,7.4,,,,,,,,,,,,,,,,,,,,,,,,not vetted: more than 10 single events in this star
+177308364,2327.01,2min,15,single,,2982.1059,1.5,2057.0,,1,,7.4,,,,,,,,,,,,,,,,,,,,,,,,not vetted: more than 10 single events in this star
+177308364,2327.01,2min,16,single,,1668.8906,1.0,2678.0,,1,,7.4,,,,,,,,,,,,,,,,,,,,,,,,not vetted: more than 10 single events in this star
+177308364,2327.01,2min,17,single,,2136.6753,1.0,2621.0,,1,,7.3,,,,,,,,,,,,,,,,,,,,,,,,not vetted: more than 10 single events in this star
+177308364,2327.01,2min,18,single,,3147.469,1.0,3696.0,,1,,7.3,,,,,,,,,,,,,,,,,,,,,,,,not vetted: more than 10 single events in this star
+177308364,2327.01,2min,19,single,,2285.6137,3.0,4128.0,,1,,7.2,,,,,,,,,,,,,,,,,,,,,,,,not vetted: more than 10 single events in this star
+177308364,2327.01,2min,2,periodic,94.03998,1328.5001,10.59,1280.0,523.0,7,9.9,24.0,FA,NT,,,pass,fail,pass,pass,warn,warn,fail,pass,pass,n/a,n/a,n/a,,,,,,,,"failed: transit_snr, systematics"
+177308364,2327.01,2min,20,single,,4009.7461,8.0,2142.0,,1,,7.2,,,,,,,,,,,,,,,,,,,,,,,,not vetted: more than 10 single events in this star
+177308364,2327.01,2min,3,single,,3876.0453,1.0,6332.0,242.0,1,,14.6,FA,NT,,,pass,,,,,,fail,pass,,,n/a,,fail,fail,pass,fail,fail,pass,pass,"failed: systematics, coverage, sap, coincident_events, sector_noise"
+177308364,2327.01,2min,4,single,,1682.0724,4.0,2523.0,139.0,1,,14.0,FA,NT,,,pass,,,,,,fail,pass,,,n/a,,fail,fail,pass,fail,fail,pass,pass,"failed: systematics, coverage, sap, coincident_events, sector_noise"
+177308364,2327.01,2min,5,single,,3936.7868,2.0,2861.0,186.0,1,,12.6,FA,NT,,,pass,,,,,,fail,pass,,,n/a,,fail,fail,pass,pass,pass,pass,pass,"failed: systematics, coverage, sap"
+177308364,2327.01,2min,6,single,,1654.4671,1.0,3158.0,278.0,1,,11.3,FP,NT CO,,,pass,,,,,,fail,fail,,,n/a,,fail,fail,fail,pass,fail,pass,pass,"failed: systematics, coverage, sap, background, centroid, sector_noise"
+177308364,2327.01,2min,7,single,,3862.5572,1.5,4637.0,207.0,1,,11.2,FP,NT CO,,,pass,,,,,,fail,fail,,,n/a,,fail,fail,pass,fail,fail,pass,pass,"failed: systematics, coverage, sap, centroid, coincident_events, sector_noise"
+177308364,2327.01,2min,8,single,,3121.5026,3.0,2319.0,107.0,1,,10.3,FA,NT,,,pass,,,,,,pass,pass,,,n/a,,pass,fail,pass,pass,pass,pass,pass,failed: sap
+177308364,2327.01,2min,9,single,,1562.7043,2.0,291.0,182.0,1,,8.6,TOI,NT,,,fail,,,,,,fail,pass,,,n/a,,fail,fail,pass,pass,pass,pass,pass,"failed: period_alias, systematics, coverage, sap"
+195933415,7089.01,ffi,1,periodic,3.06057,1712.0419,8.81,270.0,26.0,52,12.3,14.3,FA,NT,,,pass,pass,pass,n/a,warn,warn,fail,pass,pass,n/a,n/a,n/a,,,,,,,,failed: systematics
+195933415,7089.01,ffi,2,periodic,3.14092,1714.4662,9.0,233.0,30.0,37,11.5,9.9,TOI,NT SS,,,fail,pass,pass,n/a,fail,warn,fail,pass,pass,n/a,n/a,n/a,,,,,,,,"failed: period_alias, shape, systematics"
+198206613,1741.01,2min,1,periodic,198.31136,1865.2679,8.25,548.0,49.0,4,23.5,10.3,PC,,0.055,0.00091,pass,pass,n/a,pass,pass,pass,pass,pass,warn,warn,n/a,warn,,,,,,,,Also a SPOC TCE; centroid offset towards a red giant in the SPOC DV reports
+198206613,1741.01,2min,2,periodic,191.93556,1692.5208,3.85,640.0,256.0,3,11.8,7.4,FA,NT,,,pass,fail,n/a,pass,pass,fail,fail,pass,warn,n/a,n/a,n/a,,,,,,,,"failed: transit_snr, sector_consistency, systematics"
+198206613,1741.01,2min,3,single,,3655.6995,12.0,1265.0,95.0,1,,8.4,FA,NT,,,pass,,,,,,fail,pass,,,n/a,,fail,pass,pass,fail,pass,pass,pass,"failed: systematics, coverage, coincident_events"
+198356533,1437.01,2min,1,periodic,308.72747,1891.2727,12.49,398.0,354.0,3,14.0,8.5,FA,NT,,,pass,fail,n/a,pass,pass,fail,fail,n/a,pass,n/a,n/a,n/a,,,,,,,,"failed: transit_snr, sector_consistency, systematics"
+198356533,1437.01,2min,2,periodic,368.52604,1761.5667,8.53,232.0,30.0,3,15.8,7.6,FA,NT,,,pass,pass,n/a,pass,warn,pass,fail,n/a,pass,n/a,n/a,n/a,,,,,,,,Period within 1 % of one year; all events next to segment edges or momentum dumps
+198356533,1437.01,2min,3,single,,3441.8816,10.0,474.0,40.0,1,,8.0,FA,NT,,,pass,,,,,,pass,pass,,,n/a,,pass,fail,pass,warn,fail,pass,pass,"failed: sap, sector_noise"
+198360694,2071.01,2min,1,periodic,65.81485,1722.4017,7.1,488.0,196.0,7,10.7,7.3,FA,NT,,,pass,fail,pass,pass,pass,warn,fail,pass,pass,n/a,n/a,n/a,,,,,,,,"failed: transit_snr, systematics"
+198360694,2071.01,2min,2,periodic,145.59096,1775.7,12.36,369.0,104.0,6,15.9,9.4,FA,NT,,,pass,fail,pass,pass,pass,warn,pass,n/a,pass,n/a,n/a,n/a,,,,,,,,failed: transit_snr
+198360694,2071.01,2min,3,periodic,36.9917,1691.5561,4.79,256.0,48.0,23,10.0,7.1,FA,,0.075,0.0028,pass,warn,pass,pass,pass,pass,pass,n/a,pass,warn,n/a,warn,,,,,,,,Noise: stronger peak in the inverted light curve (SDE 11.0 and S/N 8.0)
+198360694,2071.01,2min,4,periodic,385.43145,2030.4065,11.26,857.0,315.0,3,17.2,9.7,FA,NT,,,pass,fail,n/a,pass,pass,fail,fail,n/a,pass,n/a,n/a,n/a,,,,,,,,"failed: transit_snr, sector_consistency, systematics"
+198360694,2071.01,2min,5,single,,2835.3737,6.0,1316.0,167.0,1,,8.1,TOI,NT,,,fail,,,,,,pass,pass,,,n/a,,fail,fail,fail,pass,pass,pass,pass,"failed: period_alias, coverage, sap, background"
+229155120,7874.01,ffi,1,periodic,7.73493,1362.2068,3.66,550.0,74.0,12,19.3,7.9,PC,,0.027,0.0063,pass,pass,pass,pass,pass,pass,pass,pass,pass,pass,pass,warn,,,,,,,,Detected in five sectors that were not searched (4.9 sigma)
+229944666,1464.01,2min,1,periodic,366.40496,1791.0891,7.76,1086.0,662.0,2,14.7,10.1,FP,NT SS,,,pass,fail,n/a,pass,fail,fail,warn,n/a,pass,n/a,n/a,n/a,,,,,,,,"failed: transit_snr, shape, sector_consistency"
+229944666,1464.01,2min,2,periodic,101.53769,1693.8892,6.59,612.0,234.0,8,10.4,8.6,FA,NT,,,pass,fail,pass,pass,warn,warn,pass,n/a,pass,n/a,n/a,n/a,,,,,,,,failed: transit_snr
+229944666,1464.01,2min,3,periodic,166.20454,1775.9656,2.91,950.0,231.0,4,12.1,9.3,FA,NT,,,pass,fail,n/a,pass,pass,warn,fail,pass,pass,n/a,n/a,n/a,,,,,,,,"failed: transit_snr, systematics"
+229944666,1464.01,2min,4,periodic,91.96655,1704.3701,5.29,363.0,100.0,10,9.1,7.5,FA,NT,,,pass,fail,pass,pass,pass,warn,warn,n/a,pass,n/a,n/a,n/a,,,,,,,,failed: transit_snr
+230017324,1280.01,2min,1,periodic,494.14794,1952.9894,17.04,972.0,534.0,3,18.2,10.4,FP,NT SS,,,pass,fail,n/a,pass,fail,fail,pass,n/a,warn,n/a,n/a,n/a,,,,,,,,"failed: transit_snr, shape, sector_consistency"
+230017324,1280.01,2min,2,periodic,201.63081,1876.3952,7.57,1080.0,208.0,3,15.2,8.2,FP,CO,,,pass,warn,n/a,pass,warn,pass,pass,pass,warn,warn,fail,n/a,,,,,,,,Source 44 arcsec from the target in the difference images
+230017324,1280.01,2min,3,periodic,97.23493,1736.242,12.02,400.0,136.0,10,12.6,7.5,FA,NT,,,pass,fail,pass,pass,warn,warn,pass,n/a,warn,n/a,n/a,n/a,,,,,,,,failed: transit_snr
+230017324,1280.01,2min,4,periodic,202.64068,1825.6905,8.25,821.0,261.0,4,13.2,9.1,FA,NT,,,pass,fail,pass,pass,pass,warn,pass,n/a,warn,n/a,n/a,n/a,,,,,,,,failed: transit_snr
+232982558,1439.01,2min,1,single,,2867.172,8.0,884.0,82.0,1,,12.7,FA,NT,,,pass,,,,,,fail,pass,,,n/a,,fail,pass,pass,fail,pass,pass,pass,"failed: systematics, coverage, coincident_events"
+235057120,7552.01,ffi,1,periodic,125.07322,1382.953,15.34,961.0,377.0,2,11.6,8.3,FA,NT,,,pass,fail,n/a,pass,warn,pass,fail,pass,pass,n/a,n/a,n/a,,,,,,,,"failed: transit_snr, systematics"
+239823606,6061.01,ffi,1,periodic,11.65616,1820.366,11.27,128.0,47.0,9,10.9,8.7,FA,NT,,,pass,fail,pass,pass,warn,fail,fail,pass,pass,n/a,n/a,n/a,,,,,,,,"failed: transit_snr, sector_consistency, systematics"
+239823606,6061.01,ffi,2,periodic,19.63387,1816.6429,17.83,296.0,82.0,6,9.2,8.8,FP,NT SS,,,pass,fail,pass,fail,warn,warn,fail,n/a,pass,n/a,n/a,n/a,,,,,,,,"failed: transit_snr, secondary, systematics"
+247906954,5125.01,ffi,1,periodic,1.87401,1469.8264,5.4,305.0,35.0,56,14.5,21.1,FP,NT SS,,,pass,pass,pass,n/a,fail,warn,fail,pass,pass,n/a,n/a,n/a,,,,,,,,"failed: shape, systematics"
+247906954,5125.01,ffi,2,periodic,2.81093,1468.9654,7.84,273.0,61.0,21,12.9,16.3,FP,NT SS,,,pass,fail,n/a,n/a,fail,warn,fail,pass,pass,n/a,n/a,n/a,,,,,,,,"failed: transit_snr, shape, systematics"
+247906954,5125.01,ffi,3,periodic,4.74105,1469.6212,7.47,391.0,74.0,10,10.1,14.0,FP,NT SS,,,pass,warn,pass,pass,fail,warn,fail,pass,pass,n/a,n/a,n/a,,,,,,,,"failed: shape, systematics"
+260004324,704.01,2min,1,periodic,2.4734,1325.7532,1.47,65.0,12.0,351,14.3,7.8,APC,,0.12,0.012,pass,warn,pass,pass,pass,pass,pass,pass,pass,pass,n/a,warn,,,,,,,,Mean depth of the individual transits below 7 sigma; not detected in the difference images; not listed in ten SPOC multi-sector searches
+260004324,704.01,2min,2,periodic,319.93576,1350.3234,14.91,637.0,219.0,4,15.7,8.2,FA,NT,,,pass,fail,pass,pass,warn,warn,fail,pass,pass,n/a,n/a,n/a,,,,,,,,"failed: transit_snr, systematics"
+260004324,704.01,2min,3,periodic,62.51433,1348.6745,5.69,216.0,61.0,14,10.9,7.4,FA,NT,,,pass,fail,pass,pass,pass,warn,pass,n/a,pass,n/a,n/a,n/a,,,,,,,,failed: transit_snr
+260708537,486.01,2min,1,periodic,390.77764,1663.8494,14.41,430.0,57.0,3,23.7,11.2,FA,NT,,,pass,pass,n/a,pass,warn,pass,fail,pass,pass,n/a,n/a,n/a,,,,,,,,All three events next to momentum dumps or segment edges
+260708537,486.01,2min,2,periodic,102.01025,1357.9161,6.69,191.0,65.0,10,11.1,7.7,FA,NT,,,pass,fail,pass,pass,pass,warn,fail,n/a,pass,n/a,n/a,n/a,,,,,,,,"failed: transit_snr, systematics"
+260708537,486.01,2min,3,periodic,460.32774,1378.7752,9.49,336.0,170.0,3,17.9,7.6,FA,NT,,,pass,fail,n/a,pass,pass,fail,fail,pass,pass,n/a,n/a,n/a,,,,,,,,"failed: transit_snr, sector_consistency, systematics"
+260708537,486.01,2min,4,periodic,375.48762,1681.9261,10.82,251.0,38.0,2,19.8,9.4,FP,SS,,,pass,warn,n/a,fail,pass,pass,pass,n/a,pass,n/a,n/a,n/a,,,,,,,,failed: secondary
+260708537,486.01,2min,5,periodic,100.38471,1370.6054,7.44,184.0,58.0,8,12.2,7.3,FA,NT,,,pass,fail,pass,pass,warn,warn,fail,pass,pass,n/a,n/a,n/a,,,,,,,,"failed: transit_snr, systematics"
+269130683,7263.01,ffi,1,single,,1728.1385,3.0,3349.0,261.0,1,,9.4,APC,,,,pass,,,,,,pass,pass,,,pass,,pass,pass,pass,pass,pass,pass,pass,Transit of the signal at P = 81.464 d
+269130683,7263.01,ffi,1+2,periodic,81.46299,1728.1256,4.76,2740.0,144.0,2,,,APC,,0.42,0.088,pass,pass,n/a,pass,pass,pass,warn,pass,warn,n/a,pass,warn,,,,,,,,Three transits (S15 S54 S75); grazing: giant planet or eclipsing binary
+269130683,7263.01,ffi,2,single,,2787.1589,3.0,3261.0,250.0,1,,8.8,APC,,,,pass,,,,,,pass,pass,,,pass,,pass,pass,pass,pass,pass,pass,pass,Transit of the signal at P = 81.464 d
+271017537,7336.01,ffi,1,periodic,27.75143,1792.4708,6.1,340.0,108.0,4,11.6,9.9,FA,NT,,,pass,fail,n/a,pass,warn,fail,fail,pass,warn,n/a,n/a,n/a,,,,,,,,"failed: transit_snr, sector_consistency, systematics"
+279475441,7871.01,ffi,1,periodic,3.28989,1327.2162,9.18,217.0,29.0,151,19.1,9.4,FP,SS,,,pass,pass,pass,n/a,fail,warn,pass,pass,pass,n/a,n/a,n/a,,,,,,,,failed: shape
+283605976,4679.01,ffi,1,single,,2463.6644,3.0,16071.0,373.0,1,,46.7,FP,NT CO,,,pass,,,,,,pass,fail,,,n/a,,pass,pass,fail,pass,pass,pass,pass,"failed: background, centroid"
+294781547,1218.01,2min,1,periodic,584.64913,1421.3193,18.34,434.0,65.0,1,16.8,8.7,FP,NT CO,,,pass,warn,n/a,pass,warn,warn,fail,fail,pass,n/a,n/a,n/a,,,,,,,,"failed: systematics, centroid"
+294781547,1218.01,2min,2,periodic,87.15725,1334.8759,12.22,205.0,57.0,10,11.0,7.9,FP,NT CO,,,pass,fail,pass,pass,warn,warn,pass,fail,pass,n/a,n/a,n/a,,,,,,,,"failed: transit_snr, centroid"
+296882354,7733.01,ffi,1,periodic,1.18819,1546.7433,3.42,544.0,35.0,44,18.8,16.5,FA,SS,,,pass,pass,pass,n/a,fail,pass,pass,pass,pass,n/a,n/a,n/a,,,,,,,,Stellar variability at 1.18 d; close to the period of the known TOI
+298297931,4492.01,ffi,1,periodic,0.87254,1684.5159,0.49,1262.0,129.0,66,30.5,9.5,FA,NT EC,,,pass,pass,pass,pass,warn,fail,pass,pass,fail,n/a,n/a,n/a,,,,,,,,Alias of stellar pulsation at 27.5 28.7 and 25.3 cycles/d
+298297931,4492.01,ffi,2,periodic,0.86998,1684.2401,0.49,1247.0,126.0,68,27.4,8.3,FA,NT EC,,,pass,pass,pass,pass,warn,fail,pass,pass,fail,n/a,n/a,n/a,,,,,,,,Alias of stellar pulsation at 27.5 28.7 and 25.3 cycles/d
+298297931,4492.01,ffi,3,periodic,0.8706,1684.0656,0.54,1069.0,119.0,70,25.2,7.8,FA,NT EC,,,pass,pass,pass,pass,pass,fail,pass,pass,fail,n/a,n/a,n/a,,,,,,,,Alias of stellar pulsation at 27.5 28.7 and 25.3 cycles/d
+299945285,794.01,2min,1,single,,2266.3914,1.5,1331.0,196.0,1,,8.5,FP,NT CO,,,pass,,,,,,fail,fail,,,n/a,,fail,fail,pass,fail,pass,pass,pass,"failed: systematics, coverage, sap, centroid, coincident_events"
+302201081,6199.01,ffi,1,periodic,13.92751,1774.5965,3.73,1710.0,297.0,4,19.0,13.2,FA,NT,,,pass,warn,n/a,pass,warn,pass,fail,pass,pass,n/a,n/a,n/a,,,,,,,,Not in the 2-min light curves of the same sectors
+302201081,6199.01,ffi,2,periodic,12.3662,1770.8522,11.59,629.0,324.0,10,9.4,8.0,FP,NT SS,,,pass,fail,pass,pass,fail,warn,fail,pass,pass,n/a,n/a,n/a,,,,,,,,"failed: transit_snr, shape, systematics"
+302201081,6199.01,ffi,3,periodic,10.54341,1765.6991,9.72,803.0,609.0,7,10.3,7.7,FA,NT,,,pass,fail,pass,pass,warn,warn,fail,pass,pass,n/a,n/a,n/a,,,,,,,,"failed: transit_snr, systematics"
+323407659,7337.01,ffi,1,periodic,5.81036,1740.8238,3.94,1072.0,173.0,25,10.3,17.8,FP,NT SS,,,pass,warn,pass,pass,fail,warn,fail,pass,pass,n/a,n/a,n/a,,,,,,,,"failed: shape, systematics"
+348899056,7615.01,ffi,1,periodic,50.67947,1360.9212,11.07,606.0,173.0,13,12.5,7.9,FP,NT SS,,,pass,fail,pass,pass,fail,warn,pass,pass,pass,n/a,n/a,n/a,,,,,,,,"failed: transit_snr, shape"
+350299588,4348.01,2min,1,periodic,150.34259,1421.5212,2.88,347.0,99.0,3,15.8,8.0,FA,NT,,,pass,fail,n/a,pass,pass,pass,pass,n/a,pass,n/a,n/a,n/a,,,,,,,,3.5 sigma from the scatter between three events; half of the signal next to segment edges
+350584963,787.01,2min,1,periodic,67.34371,1343.4509,15.04,599.0,102.0,14,13.2,18.7,FA,CO,1.0,0.79,pass,warn,pass,pass,warn,warn,pass,n/a,pass,warn,n/a,fail,,,,,,,,Stellar variability: 15 h duration; depths inconsistent between transits
+350584963,787.01,2min,2,periodic,158.14032,1436.5254,20.57,1120.0,230.0,5,12.4,17.7,FP,NT SS,,,pass,fail,pass,pass,fail,warn,pass,n/a,pass,n/a,n/a,n/a,,,,,,,,"failed: transit_snr, shape"
+350584963,787.01,2min,3,periodic,43.84358,1330.9692,17.62,402.0,115.0,20,12.7,16.5,FA,NT,,,pass,fail,pass,pass,warn,warn,pass,pass,pass,n/a,n/a,n/a,,,,,,,,failed: transit_snr
+350584963,787.01,2min,4,periodic,266.83775,1563.9442,24.67,922.0,269.0,2,10.1,16.4,FP,NT SS CO,,,pass,fail,n/a,pass,fail,pass,pass,fail,pass,n/a,n/a,n/a,,,,,,,,"failed: transit_snr, shape, centroid"
+350584963,787.01,2min,5,periodic,53.98797,1372.7386,14.93,727.0,96.0,13,16.6,19.5,FA,CO,1.0,0.13,pass,pass,pass,pass,warn,warn,pass,pass,pass,warn,n/a,fail,,,,,,,,Stellar variability: 15 h duration; depths inconsistent between transits
+350584963,787.01,2min,6,periodic,307.42823,1426.4577,24.94,1104.0,169.0,3,11.5,15.3,FP,SS,,,pass,warn,n/a,pass,fail,pass,pass,n/a,pass,n/a,n/a,n/a,,,,,,,,failed: shape
+361218772,6283.01,ffi,1,periodic,1.49789,1545.5953,0.73,839.0,117.0,85,17.2,12.8,FA,EC,,,pass,pass,pass,pass,pass,warn,warn,pass,fail,n/a,n/a,n/a,,,,,,,,Alias of stellar pulsation at 14.02 cycles/d
+361218772,6283.01,ffi,2,periodic,1.49789,1545.676,1.9,-62.0,38.0,108,22.8,10.6,FA,NT EC,,,pass,fail,pass,pass,warn,fail,warn,pass,fail,n/a,n/a,n/a,,,,,,,,Alias of stellar pulsation at 14.02 cycles/d
+361218772,6283.01,ffi,3,periodic,1.42671,1545.5913,0.7,843.0,106.0,76,15.1,11.3,FA,CO,0.96,0.28,pass,pass,pass,pass,pass,pass,pass,pass,warn,warn,n/a,fail,,,,,,,,Alias of stellar pulsation at 14.02 cycles/d
+364393429,1207.01,2min,1,single,,4024.2509,4.0,725.0,84.0,1,,8.5,FA,NT,,,pass,,,,,,pass,pass,,,n/a,,fail,pass,pass,fail,fail,pass,pass,"failed: coverage, coincident_events, sector_noise"
+380671216,5495.01,ffi,1,periodic,5.57585,1904.6926,4.56,321.0,55.0,18,9.7,9.4,FA,,0.084,0.064,pass,warn,pass,pass,pass,warn,pass,pass,pass,pass,n/a,warn,,,,,,,,Noise: the same box reaches 7.5 sigma at other periods
+380671216,5495.01,ffi,2,single,,2643.8563,8.0,2288.0,147.0,1,,10.7,FA,NT,,,pass,,,,,,fail,pass,,,n/a,,pass,fail,pass,fail,pass,pass,pass,"failed: systematics, sap, coincident_events"
+391904697,705.01,2min,1,periodic,106.59455,1338.6969,3.81,862.0,475.0,9,13.0,10.0,FA,NT,,,pass,fail,pass,pass,pass,warn,fail,pass,pass,n/a,n/a,n/a,,,,,,,,"failed: transit_snr, systematics"
+391904697,705.01,2min,2,periodic,97.09873,1380.8204,8.07,583.0,257.0,7,9.3,7.5,FA,NT,,,pass,fail,pass,pass,warn,warn,fail,n/a,pass,n/a,n/a,n/a,,,,,,,,"failed: transit_snr, systematics"
+391904697,705.01,2min,3,periodic,53.04468,1332.7888,4.44,487.0,152.0,15,10.1,7.1,FA,NT,,,pass,fail,pass,pass,pass,warn,fail,pass,pass,n/a,n/a,n/a,,,,,,,,"failed: transit_snr, systematics"
+391904697,705.01,2min,4,single,,4024.2239,6.0,3373.0,252.0,1,,11.8,FA,NT,,,pass,,,,,,fail,pass,,,n/a,,fail,fail,pass,fail,pass,pass,pass,"failed: systematics, coverage, sap, coincident_events"
+391904697,705.01,2min,5,single,,2081.044,8.0,1520.0,166.0,1,,7.0,TOI,NT,,,fail,,,,,,fail,pass,,,n/a,,pass,pass,pass,fail,pass,pass,pass,"failed: period_alias, systematics, coincident_events"
+395745531,7844.01,ffi,1,periodic,0.68249,1599.9188,1.97,314.0,19.0,190,23.5,15.2,FP,EC,,,pass,pass,pass,n/a,warn,warn,pass,pass,fail,n/a,n/a,n/a,,,,,,,,RR Lyrae star Gaia DR3 5786533747698479104 (P = 0.68311 d) at 93 arcsec
+395745531,7844.01,ffi,2,periodic,51.4187,1633.22,4.3,906.0,136.0,3,11.7,7.1,APC,,0.1,0.073,pass,warn,n/a,pass,pass,pass,pass,pass,pass,pass,warn,warn,,,,,,,,TLS period of 25.709 d is half the adopted period (intermediate transits missing at 3 sigma); TIC 395745533 at 13 arcsec not excluded
+397522142,4973.01,ffi,1,periodic,24.53972,1592.6549,19.32,2139.0,1069.0,4,13.4,15.6,FP,NT SS,,,pass,fail,n/a,fail,warn,warn,fail,pass,warn,n/a,n/a,n/a,,,,,,,,"failed: transit_snr, secondary, systematics"
+397522142,4973.01,ffi,2,periodic,15.24713,1581.2071,14.5,2051.0,607.0,3,11.9,12.5,FA,NT,,,pass,fail,n/a,pass,warn,fail,fail,pass,warn,n/a,n/a,n/a,,,,,,,,"failed: transit_snr, sector_consistency, systematics"
+397522142,4973.01,ffi,3,periodic,7.43009,1573.3485,11.39,1061.0,276.0,10,9.1,9.2,FA,NT,,,pass,fail,pass,pass,warn,warn,fail,pass,warn,n/a,n/a,n/a,,,,,,,,"failed: transit_snr, systematics"
+410399327,7925.01,ffi,1,single,,3134.1927,4.0,1476.0,137.0,1,,9.8,FA,NT,,,pass,,,,,,fail,pass,,,n/a,,fail,pass,pass,warn,pass,pass,warn,"failed: systematics, coverage"
+410449566,7546.01,ffi,1,periodic,5.7367,1329.0417,11.41,2186.0,258.0,49,16.0,34.3,FA,CO,1.0,0.6,pass,pass,pass,pass,warn,warn,pass,pass,pass,pass,pass,fail,,,,,,,,Stellar variability at 5.7 d: duration 11.4 h; equal peak in the inverted light curve
+410449566,7546.01,ffi,2,periodic,2.86793,1326.2813,8.25,953.0,197.0,48,12.9,13.2,FA,NT,,,pass,fail,n/a,n/a,warn,warn,pass,pass,pass,n/a,n/a,n/a,,,,,,,,Half the period of the 5.7 d stellar variability
+410449566,7546.01,ffi,3,periodic,60.21553,1378.1217,19.81,6192.0,706.0,3,12.5,12.3,FA,CO,0.8,0.4,pass,pass,n/a,pass,warn,pass,pass,pass,pass,pass,n/a,fail,,,,,,,,Stellar variability: 19.8 h events of unequal depth
+411930845,5109.01,ffi,1,single,,3245.2572,12.0,1162.0,79.0,1,,9.2,TOI,NT,,,fail,,,,,,pass,pass,,,n/a,,pass,fail,pass,pass,fail,pass,pass,"failed: period_alias, sap, sector_noise"
+411930845,5109.01,ffi,2,single,,3244.2571,12.0,521.0,81.0,1,,7.1,TOI,NT,,,fail,,,,,,pass,pass,,,n/a,,fail,pass,pass,pass,fail,pass,pass,"failed: period_alias, coverage, sector_noise"
+430930679,7030.01,ffi,1,periodic,35.2812,1760.2638,10.27,910.0,236.0,4,14.5,17.7,FP,NT SS,,,pass,fail,n/a,pass,fail,fail,fail,pass,pass,n/a,n/a,n/a,,,,,,,,"failed: transit_snr, shape, sector_consistency, systematics"
+430930679,7030.01,ffi,2,periodic,18.64898,1755.5386,14.12,400.0,71.0,7,10.5,9.8,FA,CO,1.0,1.0,pass,warn,pass,pass,warn,warn,pass,pass,pass,pass,n/a,fail,,,,,,,,Seven 14 h events of unequal depth; no transit fit at the stellar density
+430930679,7030.01,ffi,3,periodic,9.28084,1739.903,6.52,244.0,60.0,15,9.4,10.8,FA,NT,,,pass,fail,pass,pass,warn,warn,pass,pass,pass,n/a,n/a,n/a,,,,,,,,failed: transit_snr
+445276138,7341.01,ffi,1,periodic,10.80301,1765.5479,13.07,557.0,135.0,5,10.4,8.9,FP,NT SS CO,,,pass,fail,fail,pass,warn,warn,pass,fail,warn,n/a,n/a,n/a,,,,,,,,"failed: transit_snr, odd_even, centroid"
+453677947,3128.01,ffi,1,periodic,1.15954,1572.7216,3.34,503.0,49.0,65,23.1,12.8,TOI,,,,fail,pass,pass,n/a,warn,pass,pass,pass,pass,n/a,n/a,n/a,,,,,,,,Variability at half the period of TOI-3128.01
+453677947,3128.01,ffi,2,periodic,1.15788,1571.6225,3.33,522.0,49.0,81,25.1,7.7,TOI,NT SS,,,fail,pass,fail,n/a,warn,pass,fail,pass,pass,n/a,n/a,n/a,,,,,,,,"failed: period_alias, odd_even, systematics"
+457039843,6947.01,ffi,1,single,,2204.2869,3.0,3251.0,405.0,1,,8.2,FA,NT,,,pass,,,,,,fail,pass,,,n/a,,pass,pass,fail,pass,fail,pass,pass,"failed: systematics, background, sector_noise"
+458331312,4882.01,ffi,1,single,,3067.4252,1.0,7975.0,1327.0,1,,7.9,FA,NT,,,pass,,,,,,fail,pass,,,n/a,,pass,fail,pass,pass,fail,pass,pass,"failed: systematics, sap, sector_noise"
+459189798,5777.01,ffi,1,periodic,2.92207,1819.4865,1.18,611.0,73.0,60,15.6,8.0,PC,,0.16,0.0091,pass,pass,pass,pass,pass,pass,pass,pass,pass,pass,pass,warn,,,,,,,,Deeper in S73 and S74 (1119 +- 215 ppm) than in S19 to S60 (528 +- 80 ppm)
+459189798,5777.01,ffi,2,periodic,68.33503,1829.3521,8.4,1251.0,160.0,3,10.7,7.2,FA,NT,,,pass,pass,n/a,pass,warn,fail,fail,n/a,pass,n/a,n/a,n/a,,,,,,,,"failed: sector_consistency, systematics"
+468350765,7155.01,ffi,1,periodic,9.12983,1794.1964,3.14,883.0,141.0,12,21.3,7.8,PC,,0.027,0.0037,pass,warn,pass,pass,pass,pass,warn,pass,pass,pass,warn,warn,,,,,,,,RAVEN detection (candidate 2); detected in seven sectors that were not searched (7.6 sigma)

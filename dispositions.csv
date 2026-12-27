@@ -1,0 +1,42 @@
+tic,tce,disposition,comment
+459189798,1,PC,Deeper in S73 and S74 (1119 +- 215 ppm) than in S19 to S60 (528 +- 80 ppm)
+141524447,1,PC,Deeper in S73 to S86 (505 +- 89 ppm) than in S19 to S60 (254 +- 50 ppm)
+229155120,1,PC,Detected in five sectors that were not searched (4.9 sigma)
+198206613,1,PC,Also a SPOC TCE; centroid offset towards a red giant in the SPOC DV reports
+468350765,1,PC,RAVEN detection (candidate 2); detected in seven sectors that were not searched (7.6 sigma)
+172463434,1,PC,RAVEN vetted candidate 4; TLS S/N 6.96; detected in five sectors that were not searched (3.5 sigma)
+269130683,1,APC,Transit of the signal at P = 81.464 d
+269130683,2,APC,Transit of the signal at P = 81.464 d
+269130683,1+2,APC,Three transits (S15 S54 S75); grazing: giant planet or eclipsing binary
+395745531,2,APC,TLS period of 25.709 d is half the adopted period (intermediate transits missing at 3 sigma); TIC 395745533 at 13 arcsec not excluded
+260004324,1,APC,Mean depth of the individual transits below 7 sigma; not detected in the difference images; not listed in ten SPOC multi-sector searches
+141770198,1,FA,Three events of unequal depth; not detected in the difference images; stronger peak in the inverted light curve
+198360694,3,FA,Noise: stronger peak in the inverted light curve (SDE 11.0 and S/N 8.0)
+380671216,1,FA,Noise: the same box reaches 7.5 sigma at other periods
+430930679,2,FA,Seven 14 h events of unequal depth; no transit fit at the stellar density
+410449566,1,FA,Stellar variability at 5.7 d: duration 11.4 h; equal peak in the inverted light curve
+410449566,2,FA,Half the period of the 5.7 d stellar variability
+410449566,3,FA,Stellar variability: 19.8 h events of unequal depth
+6785559,2,FA,Only in the TESS-SPOC light curve (985 +- 137 ppm); QLP 194 +- 176 ppm; FFI cutouts 408 +- 178 ppm
+26999884,1,FA,Pulsating star; stronger peak in the inverted light curve
+23326828,1,FA,Noise: equal peak in the inverted light curve
+350584963,1,FA,Stellar variability: 15 h duration; depths inconsistent between transits
+350584963,5,FA,Stellar variability: 15 h duration; depths inconsistent between transits
+361218772,1,FA,Alias of stellar pulsation at 14.02 cycles/d
+361218772,2,FA,Alias of stellar pulsation at 14.02 cycles/d
+361218772,3,FA,Alias of stellar pulsation at 14.02 cycles/d
+298297931,1,FA,Alias of stellar pulsation at 27.5 28.7 and 25.3 cycles/d
+298297931,2,FA,Alias of stellar pulsation at 27.5 28.7 and 25.3 cycles/d
+298297931,3,FA,Alias of stellar pulsation at 27.5 28.7 and 25.3 cycles/d
+296882354,1,FA,Stellar variability at 1.18 d; close to the period of the known TOI
+302201081,1,FA,Not in the 2-min light curves of the same sectors
+350299588,1,FA,3.5 sigma from the scatter between three events; half of the signal next to segment edges
+260708537,1,FA,All three events next to momentum dumps or segment edges
+198356533,2,FA,Period within 1 % of one year; all events next to segment edges or momentum dumps
+172463434,2,FA,Three events; 73 % of the signal next to segment edges
+230017324,2,FP,Source 44 arcsec from the target in the difference images
+38846515,2,FP,V-shaped; duration inconsistent with the stellar density
+395745531,1,FP,RR Lyrae star Gaia DR3 5786533747698479104 (P = 0.68311 d) at 93 arcsec
+116668723,1,TOI,Secondary eclipse of TOI-5122.01 at phase 0.554
+453677947,1,TOI,Variability at half the period of TOI-3128.01
+50592053,1,TOI,TOI-7050.01 with variability at half its period
